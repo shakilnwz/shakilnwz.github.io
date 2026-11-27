@@ -1,274 +1,217 @@
 <script setup>
-import Button from "../../components/atoms/Button.vue";
-import Section from "../../components/atoms/Section.vue";
-import avatar from "../../assets/images/avatar-formal.webp";
-import SocialLink from "../../components/atoms/SocialLink.vue";
-import { inject } from "vue";
-import bioContent from "../../assets/biodataContent.json";
+import { inject } from 'vue';
+import Button from '../../components/atoms/Button.vue';
+import Section from '../../components/atoms/Section.vue';
+import SocialLink from '../../components/atoms/SocialLink.vue';
+import avatar from '../../assets/images/avatar-formal.webp';
+import bioContent from '../../assets/biodataContent.json';
 
-const iconList = inject("icons");
-
+const iconList = inject('icons');
 const printPage = () => window.print();
 </script>
 
 <template>
-  <Section contained class="print:max-w-5xl print:p-0">
-    <div
-      class="flex flex-wrap justify-between pt-2 pb-4 items-center print:hidden"
-    >
-      <h2 class="bioheader">Bio-Data</h2>
-      <Button
-        @click.prevent="printPage"
-        secondary
-        :svgd="iconList.pdf"
-        text="Print"
-      />
-    </div>
-
-    <!-- biodata -->
-    <div class="biodata">
-      <!-- aside section -->
-      <div class="px-6">
-        <!-- avatar -->
-        <div class="w-full grid place-items-center pb-8">
-          <div
-            class="bg-radial from-brand-x/90 to-brand-y/30 to-45% dark:from-brand-y/90 dark:to-brand-x/90 max-w-40 aspect-square overflow-hidden rounded-full"
-          >
-            <img
-              class="relative z-10 w-40 object-contain"
-              :src="avatar"
-              alt="avatar"
+    <Section contained class="print:max-w-5xl print:p-0">
+        <div class="flex flex-wrap justify-between gap-4 pb-6 items-center print:hidden">
+            <h1 class="font-sans text-3xl sm:text-4xl font-semibold tracking-tight text-ink">
+                Bio-Data
+            </h1>
+            <Button
+                secondary
+                :svgd="iconList.pdf"
+                text="Print / Save PDF"
+                @click="printPage"
             />
-          </div>
         </div>
 
-        <!-- social / contact links -->
-        <ul class="gap-2 flex flex-col pb-4">
-          <li>
-            <SocialLink
-              :textHighlight="bioContent.contact.email"
-              :href="'mailto:' + bioContent.contact.email"
-              :svgd="iconList.email"
-              ariaLebel="Email me"
-            />
-          </li>
-          <li>
-            <SocialLink
-              :textHighlight="bioContent.contact.phone"
-              :href="bioContent.contact.whatsappUrl"
-              :svgd="iconList.whatsapp"
-              ariaLebel="Connect on WhatsApp"
-            />
-          </li>
-          <li>
-            <SocialLink
-              :textHighlight="bioContent.contact.linkedin"
-              :href="bioContent.contact.linkedinUrl"
-              :svgd="iconList.linkedin"
-              ariaLebel="LinkedIn"
-            />
-          </li>
-          <li>
-            <SocialLink
-              :textHighlight="bioContent.contact.github"
-              :href="bioContent.contact.githubUrl"
-              :svgd="iconList.github"
-              ariaLebel="GitHub"
-            />
-          </li>
-        </ul>
+        <div class="biodata glass-panel-strong rounded-2xl print:rounded-none">
+            <!-- Aside Section -->
+            <aside class="px-6 space-y-6">
+                <div class="grid place-items-center pb-2">
+                    <div class="relative h-36 w-36 overflow-hidden rounded-full border border-brand-y/35 bg-gradient-to-b from-brand-y/25 to-base-x print:border-indigo-900/20 print:bg-indigo-50">
+                        <img
+                            class="h-full w-full object-contain object-bottom"
+                            :src="avatar"
+                            alt="Shakil Nawaz"
+                        />
+                    </div>
+                </div>
 
-        <!-- address -->
-        <ul class="info-list address-list mt-4">
-          <li>
-            <span class="label">Present Address:</span>
-            <p class="value">{{ bioContent.address.present }}</p>
-          </li>
-          <li>
-            <span class="label">Permanent Address:</span>
-            <p class="value">{{ bioContent.address.permanent }}</p>
-          </li>
-        </ul>
-      </div>
+                <ul class="space-y-2.5">
+                    <li>
+                        <SocialLink
+                            :textHighlight="bioContent.contact.email"
+                            :href="'mailto:' + bioContent.contact.email"
+                            :svgd="iconList.email"
+                            ariaLabel="Email me"
+                        />
+                    </li>
+                    <li>
+                        <SocialLink
+                            :textHighlight="bioContent.contact.phone"
+                            :href="bioContent.contact.whatsappUrl"
+                            :svgd="iconList.whatsapp"
+                            ariaLabel="Connect on WhatsApp"
+                        />
+                    </li>
+                    <li>
+                        <SocialLink
+                            :textHighlight="bioContent.contact.linkedin"
+                            :href="bioContent.contact.linkedinUrl"
+                            :svgd="iconList.linkedin"
+                            ariaLabel="LinkedIn profile"
+                        />
+                    </li>
+                    <li>
+                        <SocialLink
+                            :textHighlight="bioContent.contact.github"
+                            :href="bioContent.contact.githubUrl"
+                            :svgd="iconList.github"
+                            ariaLabel="GitHub profile"
+                        />
+                    </li>
+                </ul>
 
-      <!-- main section -->
-      <div class="col-span-2 px-6">
-        <h1 class="text-4xl font-bold text-brand-y">{{ bioContent.name }}</h1>
-        <h3 class="font-bold">{{ bioContent.title }}</h3>
-        <a class="hover:text-brand-y inline-block pb-2.5" :href="bioContent.website.url">
-          🌏
-          <span class="underline underline-offset-1">{{ bioContent.website.label }}</span>
-        </a>
+                <div class="space-y-3 border-t border-hairline print:border-slate-200 pt-4 text-sm">
+                    <div>
+                        <p class="font-semibold text-brand-x print:text-[#0e2f73]">Present Address</p>
+                        <p class="text-ink-muted print:text-slate-700">{{ bioContent.address.present }}</p>
+                    </div>
+                    <div>
+                        <p class="font-semibold text-brand-x print:text-[#0e2f73]">Permanent Address</p>
+                        <p class="text-ink-muted print:text-slate-700">{{ bioContent.address.permanent }}</p>
+                    </div>
+                </div>
+            </aside>
 
-        <!-- bio summary -->
-        <p class="text-justify pb-5 pt-1">
-          {{ bioContent.bio }}
-        </p>
+            <!-- Main Column -->
+            <div class="md:col-span-2 print:col-span-2 px-6 space-y-6">
+                <div>
+                    <h2 class="font-sans text-3xl sm:text-4xl font-bold text-brand-x print:text-[#0e2f73]">
+                        {{ bioContent.name }}
+                    </h2>
+                    <p class="font-medium text-brand-y print:text-[#485cc7]">
+                        {{ bioContent.title }}
+                    </p>
+                    <a
+                        class="inline-block mt-1 text-sm text-ink-muted hover:text-brand-x underline underline-offset-2 print:text-slate-800"
+                        :href="bioContent.website.url"
+                    >
+                        {{ bioContent.website.label }}
+                    </a>
+                </div>
 
-        <!-- work history (history only, no detail) -->
-        <h2>Work History</h2>
-        <ul class="workhistory">
-          <li v-for="(wexp, index) in bioContent.workHistory" :key="index">
-            <div class="flex flex-row justify-between items-baseline">
-              <p>
-                <strong>{{ wexp.jobtitle }}</strong>
-              </p>
-              <p class="text-right text-xs shrink-0 pl-2">
-                <i>
-                  {{ wexp.startdate ? wexp.startdate + " - " : "" }}{{ wexp.enddate }}
-                </i>
-              </p>
+                <p class="text-sm text-ink-muted leading-relaxed print:text-slate-800">
+                    {{ bioContent.bio }}
+                </p>
+
+                <div>
+                    <h2 class="bio-section-heading">Work History</h2>
+                    <ul class="space-y-3">
+                        <li
+                            v-for="(wexp, index) in bioContent.workHistory"
+                            :key="index"
+                            class="border-b border-hairline print:border-slate-200 pb-2.5 last:border-b-0 break-inside-avoid"
+                        >
+                            <div class="flex flex-row justify-between items-baseline gap-2">
+                                <strong class="text-ink print:text-slate-900">{{ wexp.jobtitle }}</strong>
+                                <span class="font-mono text-xs text-ink-muted print:text-slate-600 shrink-0">
+                                    {{ wexp.startdate ? wexp.startdate + ' - ' : '' }}{{ wexp.enddate }}
+                                </span>
+                            </div>
+                            <div class="flex flex-row justify-between text-sm text-ink-muted print:text-slate-700">
+                                <p v-html="wexp.company" />
+                                <p class="text-right shrink-0 pl-2" v-html="wexp.location" />
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h2 class="bio-section-heading">Personal Info</h2>
+                    <table class="w-full text-sm border-collapse">
+                        <caption class="visually-hidden">Personal information</caption>
+                        <tbody>
+                            <tr
+                                v-for="(row, key) in bioContent.personalInfoRows"
+                                :key="key"
+                                class="border-b border-hairline print:border-slate-200 last:border-b-0"
+                            >
+                                <th
+                                    scope="row"
+                                    class="py-2 pr-4 text-left font-medium text-ink-muted print:text-slate-700 whitespace-nowrap"
+                                >
+                                    {{ bioContent.personalInfoLabels[key] }}
+                                </th>
+                                <td
+                                    class="py-2 text-right text-ink print:text-slate-900"
+                                    :class="key === 'bloodGroup' ? 'font-semibold text-brand-x print:text-[#0e2f73]' : ''"
+                                    v-html="row"
+                                />
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div>
+                    <h2 class="bio-section-heading">Family</h2>
+                    <ul class="space-y-2 text-sm">
+                        <li class="flex justify-between border-b border-hairline print:border-slate-200 pb-2">
+                            <span class="font-medium text-ink-muted print:text-slate-700">Father's Name</span>
+                            <span class="text-ink print:text-slate-900">{{ bioContent.family.fatherName }}</span>
+                        </li>
+                        <li class="flex justify-between">
+                            <span class="font-medium text-ink-muted print:text-slate-700">Mother's Name</span>
+                            <span class="text-ink print:text-slate-900">{{ bioContent.family.motherName }}</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h2 class="bio-section-heading">Education</h2>
+                    <ul class="space-y-3 text-sm">
+                        <li
+                            v-for="(education, index) in bioContent.education"
+                            :key="index"
+                            class="break-inside-avoid"
+                        >
+                            <div class="flex flex-wrap justify-between gap-2">
+                                <strong class="text-ink print:text-slate-900">
+                                    {{ education.class }} - {{ education.major }}
+                                </strong>
+                                <span class="font-mono text-xs text-ink-muted print:text-slate-600">
+                                    {{ education.passYear }}
+                                </span>
+                            </div>
+                            <p class="text-ink-muted print:text-slate-700">{{ education.institute }}</p>
+                        </li>
+                    </ul>
+                </div>
             </div>
-            <div class="flex flex-row justify-between pb-1 text-sm">
-              <p v-html="wexp.company"></p>
-              <p class="text-right shrink-0 pl-2 text-brand-x/80" v-html="wexp.location"></p>
-            </div>
-          </li>
-        </ul>
-
-        <h2 class="!mb-2">Personal Info</h2>
-        <table class="personal-info-table w-full text-sm border-separate border-spacing-2 pb-4">
-          <tbody>
-            <tr
-              v-for="(row, key) in bioContent.personalInfoRows"
-              :key="key"
-              class="[&_td]:border-b  [&_td]:border-dashed [&_td]:border-brand-x/20 last:[&_td]:border-b-0 hover:bg-base-x/30 transition-colors"
-            >
-              <td
-                class="py-1.5 pr-4 font-bold text-brand-x/90 whitespace-nowrap label-cell"
-                v-text="bioContent.personalInfoLabels[key]"
-              ></td>
-              <td
-                class="py-1.5 text-right value-cell"
-                :class="key === 'bloodGroup' ? 'font-bold text-brand-x' : ''"
-                v-html="row"
-              ></td>
-            </tr>
-          </tbody>
-        </table>
-
-        <!-- Family Details -->
-        <h2>Family</h2>
-        <ul class="info-list">
-          <li class="border-b pb-1.5 mb-1.5 border-brand-x/20 border-dashed">
-            <span class="label">Father's Name:</span>
-            <span class="value">{{ bioContent.family.fatherName }}</span>
-          </li>
-          <li>
-            <span class="label">Mother's Name:</span>
-            <span class="value">{{ bioContent.family.motherName }}</span>
-          </li>
-        </ul>
-
-        <!-- education -->
-        <h2>Education</h2>
-        <ul class="education">
-          <li
-            v-for="(education, index) in bioContent.education"
-            :key="index"
-          >
-            <span class="flex flex-col justify-between">
-              <strong>{{ education.class }} - {{ education.major }}</strong> 
-              <span>{{ education.passYear }}</span> 
-            </span>
-            <p>{{ education.institute }}</p>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </Section>
+        </div>
+    </Section>
 </template>
 
 <style scoped>
-@import "tailwindcss/theme" theme(reference);
-@import "../../assets/styles/theme.css" theme(reference);
+@import 'tailwindcss/theme' theme(reference);
+@import '../../assets/styles/theme.css' theme(reference);
 
 @media print {
-  * {
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
-  }
-  @page {
-    size: 210mm 297mm;
-    margin: 0;
-  }
+    * {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+    @page {
+        size: 210mm 297mm;
+        margin: 0;
+    }
 }
 
 .biodata {
-  @apply mx-auto max-w-[211mm] print:max-w-[210mm] grid-cols-1 sm:grid-cols-3 print:w-[210mm] print:grid-cols-3 overflow-x-auto print:overflow-visible gap-4 sm:gap-0 grid divide-brand-y sm:divide-x-2 bg-surface w-full border-1 print:border-0 border-brand-y/40 py-9;
+    @apply mx-auto max-w-[211mm] print:max-w-[210mm] grid grid-cols-1 md:grid-cols-3 print:w-[210mm] print:grid-cols-3 gap-6 md:gap-0 divide-y md:divide-y-0 md:divide-x print:divide-y-0 print:divide-x divide-hairline print:divide-indigo-900/20 py-8 print:bg-white print:border-0 print:shadow-none;
 }
 
-ul.info-list {
-  @apply pb-5;
-  & > li {
-    @apply flex flex-row justify-between items-baseline text-xs sm:text-sm;
-    & .label {
-      @apply font-bold text-brand-x/90;
-    }
-    & .value {
-      @apply text-right;
-    }
-  }
-}
-
-ul.address-list {
-  & > li {
-    @apply flex flex-col text-left;
-    & .value {
-      @apply text-left pt-0.5;
-    }
-  }
-}
-
-ul.workhistory {
-  @apply space-y-2 pb-5;
-  & > li {
-    @apply border-b border-dashed border-brand-y/20 pb-2 last:border-b-0 break-inside-avoid;
-  }
-  & strong {
-    @apply text-base sm:text-lg text-brand-x/90;
-  }
-}
-
-ul.education {
-  @apply space-y-2;
-  & > li {
-    @apply break-inside-avoid;
-  }
-  & strong {
-    @apply text-base text-brand-x/90;
-  }
-}
-
-ul {
-  @apply pt-2;
-
-  &:not(:last-of-type) {
-    @apply pb-5;
-  }
-}
-
-a,
-p,
-li {
-  @apply text-sm;
-}
-
-i {
-  @apply text-brand-x/80;
-}
-
-h2:not(.bioheader) {
-  @apply text-2xl;
-  &::before {
-    @apply content-['❖\0020'];
-  }
-}
-
-.personal-info-table {
-  border-spacing: 0;
-}
-.personal-info-table td {
-  vertical-align: top;
+.bio-section-heading {
+    @apply text-base font-semibold text-brand-y print:text-[#0e2f73] mb-2;
 }
 </style>

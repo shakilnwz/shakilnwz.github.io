@@ -1,21 +1,21 @@
 <script setup>
-const setup = defineProps(
-    {
-        "contained" : Boolean
-    }
-)
+defineProps({
+    contained: Boolean,
+    compact: Boolean,
+});
 </script>
+
 <template>
-    <div class="border-dashed border-b border-brand-y/50 print:border-b-0">
-        <section 
+    <div class="border-b arch-grid-line print:border-b-0">
+        <section
             :class="[
-                {
-                'mx-auto sm:py-10 md:py-16 py-6' : true,
-                'max-w-6xl px-5 sm:px-8' : setup.contained,
-                }, 
+                'mx-auto',
+                compact ? 'py-4 sm:py-6 md:py-8' : 'py-14 sm:py-20 md:py-24',
+                contained ? 'max-w-[1360px] px-5 sm:px-8 lg:px-12' : '',
                 $attrs.class,
-            ]">
-            <slot></slot>
+            ]"
+        >
+            <slot />
         </section>
     </div>
 </template>

@@ -1,21 +1,30 @@
 <script setup>
-import Section from '../components/atoms/Section.vue'
+import { ref, inject, onMounted, onUnmounted } from 'vue';
+import Section from '../components/atoms/Section.vue';
 import SocialLink from '../components/atoms/SocialLink.vue';
-import { inject, ref } from 'vue'
-const iconList = inject('icons')
+import { gsap } from '../plugins/gsap';
+
+const iconList = inject('icons');
 
 const name = ref('');
 const email = ref('');
 const message = ref('');
 const isLoading = ref(false);
 
+const containerRef = ref(null);
+const formRef = ref(null);
+const announcement = ref('');
+const fieldInvalid = ref({ name: false, email: false, message: false });
+
 const toast = ref({
     show: false,
     type: 'success',
-    message: ''
+    message: '',
 });
 
 let toastTimeout = null;
+let announceTimer = null;
+let ctx = null;
 
 const showToast = (type, msg) => {
     if (toastTimeout) clearTimeout(toastTimeout);
@@ -30,8 +39,57 @@ const closeToast = () => {
     toast.value.show = false;
 };
 
+const errorMessages = {
+    name: 'Please enter your name.',
+    email: 'Please enter a valid email address.',
+    message: 'Please write a message before sending.',
+};
+
+const syncFieldState = (fieldEl, announce = false) => {
+    if (!fieldEl || !fieldEl.name) return;
+    const key = fieldEl.name;
+    const isInvalid = fieldEl.matches(':user-invalid') || (fieldEl.dataset.touched === 'true' && !fieldEl.validity.valid);
+    fieldInvalid.value[key] = isInvalid;
+
+    if (isInvalid && announce) {
+        clearTimeout(announceTimer);
+        announcement.value = '';
+        announceTimer = setTimeout(() => {
+            announcement.value = errorMessages[key];
+        }, 400);
+    } else if (!isInvalid) {
+        clearTimeout(announceTimer);
+        announcement.value = '';
+    }
+};
+
+const handleBlur = (e) => {
+    e.target.dataset.touched = 'true';
+    syncFieldState(e.target, true);
+};
+
+const handleInput = (e) => {
+    if (fieldInvalid.value[e.target.name]) {
+        syncFieldState(e.target, false);
+    }
+};
+
 const submitForm = async () => {
-    if (isLoading.value) return;
+    if (isLoading.value || !formRef.value) return;
+
+    const controls = [...formRef.value.querySelectorAll('input, textarea')];
+    let firstInvalid = null;
+    controls.forEach((el) => {
+        el.dataset.touched = 'true';
+        const valid = el.checkValidity();
+        fieldInvalid.value[el.name] = !valid;
+        if (!valid && !firstInvalid) firstInvalid = el;
+    });
+
+    if (firstInvalid) {
+        firstInvalid.focus();
+        return;
+    }
 
     isLoading.value = true;
 
@@ -54,191 +112,301 @@ const submitForm = async () => {
             throw new Error(data.error || 'Failed to send message. Please try again.');
         }
 
-        showToast('success', data.message || 'Message sent successfully!');
+        showToast('success', data.message || 'Message sent.');
         name.value = '';
         email.value = '';
         message.value = '';
+        controls.forEach((el) => {
+            delete el.dataset.touched;
+            fieldInvalid.value[el.name] = false;
+        });
     } catch (error) {
-        showToast('error', error.message || 'There was an error sending your message. Please try again.');
+        showToast('error', error.message || 'Unable to send your message right now. Please try again.');
     } finally {
         isLoading.value = false;
     }
 };
 
+onMounted(() => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced || !containerRef.value) return;
+
+    ctx = gsap.context(() => {
+        gsap.from('.contact-reveal', {
+            y: 22,
+            autoAlpha: 0,
+            duration: 0.65,
+            stagger: 0.09,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity,visibility',
+        });
+    }, containerRef.value);
+});
+
+onUnmounted(() => {
+    if (toastTimeout) clearTimeout(toastTimeout);
+    if (announceTimer) clearTimeout(announceTimer);
+    ctx?.revert();
+});
 </script>
+
 <template>
-        <Section contained class="min-h-[76vh]">
-            <h2>Connect</h2>
-            <div class="w-full justify-between flex flex-col gap-2 sm:flex-row">
-                <div class="sm:py-10 py-5 max-w-6xl grow space-y-2.5 sm:space-y-4">
-                    <p>Let's get connected and plan on building your next dream WebSite.</p>
-                    <!-- social links with text -->
-                    <ul class="space-y-2.5 sm:space-y-4 ">
+    <Section contained class="min-h-[76vh]">
+        <div ref="containerRef" class="space-y-8 sm:space-y-12">
+            <div class="space-y-3 max-w-2xl">
+                <h1 class="contact-reveal font-sans text-4xl sm:text-5xl font-semibold tracking-tight text-ink">
+                    Get in Touch
+                </h1>
+                <p class="contact-reveal text-sm sm:text-base text-ink-muted leading-relaxed">
+                    Open to conversations about engineering, interesting side projects, or front-end work.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Direct Channels -->
+                <div class="lg:col-span-5 contact-reveal glass-panel rounded-2xl p-6 sm:p-7 space-y-5">
+                    <h2 class="text-xl font-semibold text-brand-x">
+                        Direct Channels
+                    </h2>
+                    <ul class="space-y-3.5">
                         <li>
-                            <SocialLink text="Email me at" textHighlight="shakilnwz@gmail.com" href="mailto:shakilnwz@gmail.com"
-                                :svgd="iconList.email" ariaLebel="Email me at shakilnwz@gmail.com" />
+                            <SocialLink
+                                text="Email"
+                                textHighlight="shakilnwz@gmail.com"
+                                href="mailto:shakilnwz@gmail.com"
+                                :svgd="iconList.email"
+                                ariaLabel="Email shakilnwz@gmail.com"
+                            />
                         </li>
                         <li>
-                            <SocialLink text="Let's connect on" textHighlight="WhatsApp" href="https://wa.me/8801791907711"
-                                :svgd="iconList.whatsapp" ariaLebel="Let's connect on whatsapp" />
+                            <SocialLink
+                                text="WhatsApp"
+                                textHighlight="+880 179 190 7711"
+                                href="https://wa.me/8801791907711"
+                                :svgd="iconList.whatsapp"
+                                ariaLabel="Connect on WhatsApp"
+                            />
                         </li>
                         <li>
-                            <SocialLink text="Find me on" textHighlight="Discord"
-                                href="https://discord.com/channels/@me/shakilnwz" :svgd="iconList.discord"
-                                ariaLebel="find me on discord" />
+                            <SocialLink
+                                text="Discord"
+                                textHighlight="@shakilnwz"
+                                href="https://discord.com/channels/@me/shakilnwz"
+                                :svgd="iconList.discord"
+                                ariaLabel="Find me on Discord"
+                            />
                         </li>
                         <li>
-                            <SocialLink text="Let's connect on" textHighlight="LinkedIn"
-                                href="https://www.linkedin.com/in/shakilnwz/" :svgd="iconList.linkedin"
-                                ariaLebel="connect on linkedin" />
+                            <SocialLink
+                                text="LinkedIn"
+                                textHighlight="in/shakilnwz"
+                                href="https://www.linkedin.com/in/shakilnwz/"
+                                :svgd="iconList.linkedin"
+                                ariaLabel="Connect on LinkedIn"
+                            />
                         </li>
                         <li>
-                            <SocialLink text="View My Timeline on" textHighlight="GitHub" href="https://github.com/shakilnwz"
-                                :svgd="iconList.github" ariaLebel="view github" />
+                            <SocialLink
+                                text="GitHub"
+                                textHighlight="github.com/shakilnwz"
+                                href="https://github.com/shakilnwz"
+                                :svgd="iconList.github"
+                                ariaLabel="View GitHub profile"
+                            />
                         </li>
                         <li>
-                            <SocialLink text="Find Me On" textHighlight="X" href="https://x.com/shakilnwz"
-                                :svgd="iconList.twitter" ariaLebel="find me on x" />
+                            <SocialLink
+                                text="X"
+                                textHighlight="@shakilnwz"
+                                href="https://x.com/shakilnwz"
+                                :svgd="iconList.twitter"
+                                ariaLabel="Find me on X"
+                            />
                         </li>
                     </ul>
-
                 </div>
-                <div class="bg-brand-y/20 grow p-8 shadow hover:bg-brand-y/15 transition-all">
-                    <h3 class="text-2xl text-brand-y font-bold pb-4">Or Send a Message</h3>
-                    <form @submit.prevent="submitForm">
-                        <label>
-                            Your Name
-                            <input type='text' v-model="name" name="name" required>
-                        </label>
-                        <label>
-                            Your Email
-                            <input type='email' v-model="email" name="email" required>
-                        </label>
-                        <label>
-                            Message
-                            <textarea type='email' v-model="message" name="message" required></textarea>
-                        </label>
+
+                <!-- Message Form -->
+                <div class="lg:col-span-7 contact-reveal glass-panel-strong rounded-2xl p-6 sm:p-8 space-y-6">
+                    <h2 class="text-xl font-semibold text-brand-x">
+                        Send a Message
+                    </h2>
+
+                    <div aria-live="polite" class="visually-hidden">
+                        {{ announcement }}
+                    </div>
+
+                    <form ref="formRef" class="space-y-5" novalidate @submit.prevent="submitForm">
+                        <div class="space-y-1.5">
+                            <label for="contact-name" class="block text-sm font-medium text-ink">
+                                Name
+                            </label>
+                            <input
+                                id="contact-name"
+                                v-model="name"
+                                type="text"
+                                name="name"
+                                autocomplete="name"
+                                required
+                                :aria-invalid="fieldInvalid.name ? 'true' : 'false'"
+                                :aria-describedby="fieldInvalid.name ? 'contact-name-error' : undefined"
+                                @blur="handleBlur"
+                                @input="handleInput"
+                                class="contact-input"
+                            />
+                            <p
+                                v-show="fieldInvalid.name"
+                                id="contact-name-error"
+                                class="text-xs text-red-400"
+                            >
+                                {{ errorMessages.name }}
+                            </p>
+                        </div>
+
+                        <div class="space-y-1.5">
+                            <label for="contact-email" class="block text-sm font-medium text-ink">
+                                Email
+                            </label>
+                            <input
+                                id="contact-email"
+                                v-model="email"
+                                type="email"
+                                name="email"
+                                autocomplete="email"
+                                required
+                                :aria-invalid="fieldInvalid.email ? 'true' : 'false'"
+                                :aria-describedby="fieldInvalid.email ? 'contact-email-error' : undefined"
+                                @blur="handleBlur"
+                                @input="handleInput"
+                                class="contact-input"
+                            />
+                            <p
+                                v-show="fieldInvalid.email"
+                                id="contact-email-error"
+                                class="text-xs text-red-400"
+                            >
+                                {{ errorMessages.email }}
+                            </p>
+                        </div>
+
+                        <div class="space-y-1.5">
+                            <label for="contact-message" class="block text-sm font-medium text-ink">
+                                Message
+                            </label>
+                            <textarea
+                                id="contact-message"
+                                v-model="message"
+                                name="message"
+                                rows="5"
+                                required
+                                :aria-invalid="fieldInvalid.message ? 'true' : 'false'"
+                                :aria-describedby="fieldInvalid.message ? 'contact-message-error' : undefined"
+                                @blur="handleBlur"
+                                @input="handleInput"
+                                class="contact-input resize-y"
+                            />
+                            <p
+                                v-show="fieldInvalid.message"
+                                id="contact-message-error"
+                                class="text-xs text-red-400"
+                            >
+                                {{ errorMessages.message }}
+                            </p>
+                        </div>
+
                         <button
                             type="submit"
                             :disabled="isLoading"
-                            class="cursor-pointer bg-brand-y hover:bg-surface text-surface hover:text-brand-y text-lg/4.5 uppercase justify-center font-bold border-brand-y border-1 w-fit flex flex-row flex-wrap items-center gap-x-2  px-6 py-3 transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed" 
+                            class="inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2.5 rounded-xl bg-brand-y px-6 py-2.5 text-sm font-semibold text-[#06070d] shadow-[0_10px_30px_-10px_rgba(114,135,253,0.55)] transition-colors hover:bg-brand-x disabled:opacity-60 disabled:cursor-not-allowed"
                         >
-                            <svg v-if="isLoading" class="animate-spin h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                            <svg
+                                v-if="isLoading"
+                                class="h-4 w-4 animate-spin"
+                                xmlns="http://www.w3.org/2000/svg"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                                aria-hidden="true"
+                            >
+                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" />
+                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
                             </svg>
-                            <svg v-else class="fill-current h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16">
-                                <path
-                                    fill-rule="evenodd"
-                                    :d="iconList.email"
-                                    clip-rule="evenodd"
-                                />
+                            <svg
+                                v-else
+                                class="h-4 w-4 fill-current"
+                                xmlns="http://www.w3.org/2000/svg"
+                                viewBox="0 0 16 16"
+                                aria-hidden="true"
+                            >
+                                <path fill-rule="evenodd" :d="iconList.email" clip-rule="evenodd" />
                             </svg>
                             <span>{{ isLoading ? 'Sending...' : 'Send Message' }}</span>
                         </button>
                     </form>
                 </div>
             </div>
+        </div>
 
-            <!-- Toast notification -->
-            <Teleport to="body">
-                <Transition
-                    enter-active-class="transition-all duration-300 ease-out"
-                    enter-from-class="opacity-0 translate-y-4 sm:translate-y-0 sm:translate-x-4"
-                    enter-to-class="opacity-100 translate-y-0 sm:translate-x-0"
-                    leave-active-class="transition-all duration-200 ease-in"
-                    leave-from-class="opacity-100 translate-y-0 sm:translate-x-0"
-                    leave-to-class="opacity-0 translate-y-4 sm:translate-y-0 sm:translate-x-4"
+        <Teleport to="body">
+            <Transition
+                enter-active-class="transition-all duration-300 ease-out"
+                enter-from-class="opacity-0 translate-y-4"
+                enter-to-class="opacity-100 translate-y-0"
+                leave-active-class="transition-all duration-200 ease-in"
+                leave-from-class="opacity-100 translate-y-0"
+                leave-to-class="opacity-0 translate-y-4"
+            >
+                <div
+                    v-if="toast.show"
+                    class="fixed bottom-20 md:bottom-6 right-4 sm:right-6 z-50 glass-panel-strong flex items-center gap-3 rounded-2xl px-5 py-4 max-w-sm w-[calc(100vw-2rem)] sm:w-auto"
+                    :class="toast.type === 'success' ? 'border-brand-y/60' : 'border-red-500/70'"
+                    role="status"
                 >
-                    <div
-                        v-if="toast.show"
-                        class="fixed bottom-6 right-6 z-50 flex items-center gap-3 px-5 py-4 border shadow-2xl backdrop-blur-md max-w-sm w-[calc(100vw-3rem)] sm:w-auto"
-                        :class="toast.type === 'success' 
-                            ? 'bg-surface/95 border-brand-y text-brand-x' 
-                            : 'bg-surface/95 border-red-500 text-brand-x'"
-                        role="alert"
+                    <svg
+                        v-if="toast.type === 'success'"
+                        class="h-5 w-5 shrink-0 text-brand-y"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke-width="2"
+                        stroke="currentColor"
+                        aria-hidden="true"
                     >
-                        <svg v-if="toast.type === 'success'" class="h-5 w-5 shrink-0 text-brand-y" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                        </svg>
-                        <svg v-else class="h-5 w-5 shrink-0 text-red-500" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
-                        </svg>
-                        <p class="text-sm font-medium leading-snug">{{ toast.message }}</p>
-                        <button
-                            type="button"
-                            @click="closeToast"
-                            class="ml-auto text-brand-x/60 hover:text-brand-x cursor-pointer p-1 text-lg leading-none"
-                            aria-label="Close"
-                        >
-                            &times;
-                        </button>
-                    </div>
-                </Transition>
-            </Teleport>
-
-
-            <!-- TODO: add contact detail -->
-            <!-- TODO: add skype detail -->
-            <!-- TODO: add linkedin detail -->
-            <!-- TODO: add github detail -->
-            <!-- TODO: add twitter detail -->
-            <!-- TODO: add gmail detail -->
-            <!-- TODO: add gmail detail -->
-            <!-- TODO: add qr for easier access -->
-        </Section>
-
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <svg
+                        v-else
+                        class="h-5 w-5 shrink-0 text-red-400"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke-width="2"
+                        stroke="currentColor"
+                        aria-hidden="true"
+                    >
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
+                    </svg>
+                    <p class="text-sm font-medium text-ink leading-snug">{{ toast.message }}</p>
+                    <button
+                        type="button"
+                        @click="closeToast"
+                        class="ml-auto cursor-pointer text-ink-muted hover:text-ink px-1 text-lg leading-none"
+                        aria-label="Dismiss notification"
+                    >
+                        &times;
+                    </button>
+                </div>
+            </Transition>
+        </Teleport>
+    </Section>
 </template>
+
 <style scoped>
-    @import 'tailwindcss/theme' theme(reference);
-    @import '../assets/styles/theme.css' theme(reference);
-    form{
-        @apply space-y-5 w-full;
-        & label{
-            @apply block w-full;
-            & input, textarea{
-              @apply block w-full mt-1 border-b-2 border-brand-y/30 focus:outline-none focus:border-brand-y py-1 px-2 bg-surface/40 transition-all;  
-            }
-        }
-    }
-    #logo{
-        height: 160px;
-        width: 180px;
-        & img{
-            height: 100%;
-        }
-        & span{
-            position: absolute;
-            width: 42px;
-        }
-        & #logoA{
-            height: 160px;
-            background-color: red;
-            top: 0;
-            transform: skew(-30deg);
-            transform-origin: bottom right;
-    
-        }
-        & #logoB{
-            height: 85px;
-            width: 60px;
-            background-color: blue;
-            top: 0;
-            left:0;
-            transform: skew(56deg);
-            transform-origin: top left;
-        }
-        & #logoC{
-            height: 75px;
-            width: 60px;
-            background-color: green;
-            bottom: 0;
-            right:0;
-            transform: skew(-40deg);
-            transform-origin: top left;
-        }
-    }
-    
-    
-    
+@import 'tailwindcss/theme' theme(reference);
+@import '../assets/styles/theme.css' theme(reference);
+
+.contact-input {
+    @apply block w-full rounded-xl border border-hairline bg-white/[0.03] px-3.5 py-2.5 text-sm text-ink transition-colors focus:border-brand-y focus:bg-white/[0.05] focus:outline-none;
+}
+
+.contact-input[aria-invalid='true'] {
+    @apply border-red-400/80;
+}
 </style>

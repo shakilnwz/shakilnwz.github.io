@@ -1,12 +1,36 @@
-@theme{
-    --font-sans: "Phudu", system-ui;
-    --font-body: "Open Sans", sans-serif;
+@theme {
+    --font-sans: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+    --font-body: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, monospace;
 
-    --color-* : initial;
-    --color-brand-x: var(--color-brand-x);
-    --color-brand-y: var(--color-brand-y);
-    --color-base-x: var(--color-base-x);
-    --color-base-y: var(--color-base-y);
-    --color-surface: var(--color-surface);
+    --color-*: initial;
+    --color-white: #ffffff;
+    --color-black: #000000;
 
+    /* 2 Brand Colors: #0E2F73 (Primary) & #7287FD (Accent) */
+    --color-brand-primary: #0e2f73;
+    --color-brand-accent: #7287fd;
+    --color-brand-x: #f4f4f5;
+    --color-brand-y: #7287fd;
+
+    /* Pure Black & Neutral Ink System */
+    --color-base-x: #09090b;
+    --color-base-y: #000000;
+    --color-surface: #0a0a0d;
+    --color-ink: #ffffff;
+    --color-ink-muted: #a1a1aa;
+    --color-hairline: rgba(255, 255, 255, 0.08);
+
+    --color-red-400: #f87171;
+    --color-red-500: #ef4444;
+
+    --color-slate-200: #e2e8f0;
+    --color-slate-600: #475569;
+    --color-slate-700: #334155;
+    --color-slate-800: #1e293b;
+    --color-slate-900: #0f172a;
+
+    --color-indigo-50: #eef2ff;
+    --color-indigo-200: #c7d2fe;
+    --color-indigo-900: #312e81;
 }

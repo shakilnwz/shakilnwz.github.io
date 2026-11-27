@@ -1,8 +1,6 @@
 <script setup>
-import Section from '../components/atoms/Section.vue'
 import { ref, onMounted } from 'vue';
-
-
+import Section from '../components/atoms/Section.vue';
 
 const posts = ref([]);
 const loading = ref(true);
@@ -18,78 +16,52 @@ const fetchPosts = async () => {
         posts.value = await response.json();
     } catch (err) {
         error.value = err.message;
-        console.error("Error fetching posts:", err);
     } finally {
         loading.value = false;
     }
-}
+};
 
 onMounted(() => {
     fetchPosts();
 });
-
-
 </script>
-<template>
-    <Section contained>
-        <h1 class="pb-6">Dynamic Posts</h1>
-        <div class="space-y-8 sm:space-y-16">
 
-            <a class="project-card " v-for="(post, index) in posts" :key="index" :href="post.link" target="_blank">
-                <span class="basis-full block rounded">
-                    <img class="rounded-2xl h-full object-cover" :src="post._embedded?.['wp:featuredmedia']?.[0]?.source_url" :alt="post.title">
-                </span>
-                <span class="basis-full space-y-3 px-2">
-                    <h3>{{ post.title.rendered }}</h3>
-                    <span class="project-tag">Tech/Tools Used:
-                        <ul>
-                            <li v-for="(tag, index) in post.tags" :key="index">{{ tag }} </li>
-                        </ul>
-                    </span>
-                    <p v-html="post.excerpt.rendered"></p>
-                </span>
-            </a>
+<template>
+    <Section contained class="min-h-[65vh]">
+        <div class="space-y-8">
+            <h1 class="font-sans text-4xl sm:text-5xl font-semibold tracking-tight text-ink">
+                Dynamic Posts
+            </h1>
+
+            <p v-if="loading" class="text-sm font-mono text-ink-muted">
+                Loading posts...
+            </p>
+            <p v-else-if="error" class="glass-panel rounded-xl p-4 text-sm text-red-400">
+                Unable to load posts: {{ error }}
+            </p>
+
+            <div v-else class="space-y-6 sm:space-y-8">
+                <a
+                    v-for="(post, index) in posts"
+                    :key="index"
+                    :href="post.link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="glass-panel glass-interactive group grid grid-cols-1 md:grid-cols-12 overflow-hidden rounded-2xl"
+                >
+                    <div class="md:col-span-5 overflow-hidden bg-base-x/80 aspect-[16/10] md:aspect-auto">
+                        <img
+                            class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                            :src="post._embedded?.['wp:featuredmedia']?.[0]?.source_url"
+                            :alt="post.title.rendered"
+                        />
+                    </div>
+                    <div class="md:col-span-7 space-y-3 p-6 sm:p-8">
+                        <h2 class="font-sans text-2xl font-semibold text-ink group-hover:text-brand-x transition-colors" v-html="post.title.rendered" />
+                        <p class="text-sm text-ink-muted leading-relaxed" v-html="post.excerpt.rendered" />
+                    </div>
+                </a>
+            </div>
         </div>
-        <!-- <pre class="overflow-x-auto"> -->
-        <!--     {{ posts }} -->
-        <!-- </pre> -->
     </Section>
 </template>
-
-<style scoped>
-@import "tailwindcss/theme" theme(reference);
-@import "../assets/styles/theme.css" theme(reference);
-
-
-.project-card {
-    @apply flex h-fit flex-col relative sm:flex-row sm:even:flex-row-reverse gap-4 hover:border-brand-y/90 border-b-6 border-transparent rounded-3xl transition-all overflow-hidden;
-
-    &:before {
-        @apply absolute text-center inset-full rounded-t-3xl bottom-0 text-transparent content-['View_Project'] font-bold py-4 transition-all;
-    }
-
-    &:hover:before {
-        @apply text-brand-x inset-x-0 top-auto bg-brand-y/80 backdrop-blur-sm;
-    }
-
-    & .project-tag {
-        @apply text-base font-bold text-brand-y block;
-
-        & ul {
-            @apply flex flex-row flex-wrap;
-        }
-
-        & li {
-            @apply text-sm list-disc font-light ml-6 text-brand-x;
-        }
-    }
-}
-
-h1 {
-    @apply text-5xl text-brand-y font-bold;
-}
-
-h3 {
-    @apply text-brand-y text-3xl font-bold;
-}
-</style>

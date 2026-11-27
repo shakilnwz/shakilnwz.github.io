@@ -1,6 +1,6 @@
 # Shakil Nawaz — Portfolio
 
-Personal portfolio and blog built with Vue 3, Vite, Tailwind CSS, and GSAP, managed with `pnpm`.
+Personal portfolio and blog built with Vue 3, Vite, Tailwind CSS, Three.js, and GSAP, managed with `pnpm`.
 
 ## Prerequisites
 
@@ -19,6 +19,12 @@ Start the development server:
 
 ```sh
 pnpm dev
+```
+
+Regenerate the 3D GLTF logo (`public/models/sn-logo.glb`) from `src/assets/icons/logo.svg`:
+
+```sh
+pnpm build:logo
 ```
 
 Build for production:

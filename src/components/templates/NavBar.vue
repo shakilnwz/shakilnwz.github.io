@@ -1,141 +1,165 @@
 <script setup>
-import { ref, onMounted, onUnmounted, inject } from 'vue'
+import { ref, computed, inject, onMounted, onUnmounted } from 'vue';
 import { RouterLink } from 'vue-router';
-import NavLink from "../atoms/NavLink.vue"
+import NavLink from '../atoms/NavLink.vue';
+import StageSlot from '../three/StageSlot.vue';
+import { gsap, ScrollTrigger } from '../../plugins/gsap';
+import { useThreeStage } from '../../composables/useThreeStage';
 
-const route = inject('route')
-const iconList = inject('icons')
-const themeSwitch = {
-    'light' : iconList.sun,
-    'dark' : iconList.moon
-}
+const route = inject('route');
+const iconList = inject('icons');
+const { logoEmerge } = useThreeStage();
 
-const switchIcon = ref(themeSwitch['light'])
+const isPill = ref(false);
+const isPrintHidden = computed(() => ['/resume', '/bio'].includes(route.path));
 
-const applyTheme = (theme) =>{
-    document.body.classList.toggle('dark', theme === 'dark')
-    localStorage.setItem('theme', theme)
-    switchIcon.value = themeSwitch[theme]
-}
+// Smoothly morph flat 2D header emblem (1 -> 0) into 3D logo during launch, then restore subtle pill icon once settled
+const emblemMorphStyle = computed(() => {
+    const e = logoEmerge.value;
+    const handoff = Math.min(Math.max(e / 0.22, 0), 1);
+    const settledIcon = Math.min(Math.max((e - 0.68) / 0.32, 0), 1) * 0.85;
+    const rotY = handoff * -24;
+    const scale = 1 - handoff * 0.12;
+    return {
+        opacity: Math.max(1 - handoff, settledIcon),
+        transform: `perspective(320px) rotateY(${rotY}deg) scale(${scale})`,
+    };
+});
 
-const savedTheme = localStorage.getItem('theme');
-savedTheme ? applyTheme(savedTheme) : window.matchMedia('(prefers-color-scheme: dark)').matches ? applyTheme('dark') : applyTheme('light')
+let scrollCtx = null;
 
-const toggleTheme = ()=>{
-    const currentTheme = document.body.classList.contains('dark') ? 'dark' : 'light';
-    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-    applyTheme(newTheme); 
-}
+onMounted(() => {
+    scrollCtx = gsap.context(() => {
+        ScrollTrigger.create({
+            start: 0,
+            end: 'max',
+            onUpdate: (self) => {
+                isPill.value = self.scroll() > 40;
+            },
+        });
+    });
+});
 
-const isSticky = ref(false);
-
-const handleScroll = ()=>{
-    isSticky.value = window.scrollY > 20;
-}
-onMounted(()=>{
-    window.addEventListener('scroll', handleScroll);
-})
-onUnmounted(()=>{
-    window.removeEventListener('scroll', handleScroll);
-})
+onUnmounted(() => {
+    scrollCtx?.revert();
+});
 </script>
 
 <template>
-    <nav 
-        :class="{
-            'md:fixed left-0 right-0 top-0 transition-all md:border-b border-dashed border-transparent duration-300 relative z-50 md:shadow-none py-2.5 ' : true,
-            'md:py-5' : !isSticky,
-            'md:shadow-sm md:backdrop-blur-xl md:py-2.5 md:border-brand-y/50 ' : isSticky,
-            'print:hidden' : ['/resume', '/bio'].includes(route.path)
-        }"
+    <header
+        :class="[
+            'fixed inset-x-0 top-0 z-50 px-2.5 sm:px-6 transition-[padding] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] pointer-events-none',
+            isPill ? 'pt-3 sm:pt-3.5' : 'pt-4 sm:pt-5',
+            { 'print:hidden': isPrintHidden },
+        ]"
+    >
+        <!-- Single always-sticky header that morphs from open top bar into whiter-blurred Dynamic Island pill -->
+        <div
+            data-morph-header
+            :class="[
+                'pointer-events-auto mx-auto w-full rounded-full flex items-center justify-between gap-1.5 sm:gap-4',
+                'transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-colors',
+                isPill
+                    ? 'max-w-[600px] px-2.5 sm:px-4 py-1.5 sm:py-2 bg-white/[0.16] backdrop-blur-2xl backdrop-saturate-150 border border-white/[0.2] shadow-[0_8px_28px_rgba(0,0,0,0.45)]'
+                    : 'max-w-[1360px] px-2 sm:px-6 py-1.5 bg-transparent border border-transparent',
+            ]"
         >
-        <div class="relative z-999 max-w-6xl mx-auto px-5 flex flex-row items-center justify-between md:px-8 gap-2">
-            <!-- logo -->
-
-            <RouterLink class="block" to="/" aria-label='Home'>
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-10" viewBox="0 0 45 40">
-                    <g class="fill-current" fill-rule="evenodd">
-                        <path class="text-brand-x" d="M0 0h16.548L45 18.912 28.216 40H15.782l15.32-18.854L0 0Z"/>
-                        <path class="text-brand-y" d="M22.979 0h10.486L10.789 40H0L22.979 0Z"/>
-                    </g>
-                </svg>
+            <RouterLink
+                to="/"
+                aria-label="Shakil Nawaz Home"
+                class="inline-flex items-center gap-2 text-white hover:text-brand-y transition-colors shrink-0 pl-0.5"
+            >
+                <StageSlot name="header-logo" class="relative inline-flex items-center justify-center">
+                    <span
+                        class="inline-flex items-center justify-center transition-none"
+                        :style="emblemMorphStyle"
+                    >
+                        <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            :class="isPill ? 'h-4 sm:h-4.5 w-auto transition-all duration-300' : 'h-4.5 sm:h-6 w-auto transition-all duration-300'"
+                            viewBox="0 0 45 40"
+                            aria-hidden="true"
+                        >
+                            <g fill-rule="evenodd">
+                                <path
+                                    fill="#0E2F73"
+                                    stroke="#4571d6"
+                                    stroke-width="0.7"
+                                    d="M0 0h16.548L45 18.912 28.216 40H15.782l15.32-18.854L0 0Z"
+                                />
+                                <path
+                                    fill="#7287FD"
+                                    d="M22.979 0h10.486L10.789 40H0L22.979 0Z"
+                                />
+                            </g>
+                        </svg>
+                    </span>
+                </StageSlot>
+                <span
+                    :class="[
+                        'hidden md:inline-block overflow-hidden whitespace-nowrap font-sans text-sm font-semibold tracking-tight text-white transition-all duration-300',
+                        isPill ? 'max-w-0 opacity-0' : 'max-w-[100px] opacity-100',
+                    ]"
+                >
+                    shakilnwz
+                </span>
             </RouterLink>
 
-            <!-- tab -->
-            <div 
-                class=" backdrop-blur-2xl md:bg-surface fixed bottom-0 left-0 right-0 md:relative md:border-1 md:border-brand-y/50 overflow-hidden shadow-[0_-1px_10px_rgba(0,0,0,0.4)] md:shadow-sm navlinkwrap"
-                role="menuitem"
-            >
-                <ul class="flex flex-row *:grow *:basis-1 divide-brand-y/50 divide-x">
+            <nav aria-label="Primary">
+                <ul class="flex items-center gap-0.5 sm:gap-1">
                     <li>
-                        <NavLink 
-                            href="/about"
-                            :svgd="iconList.about"
-                            text="About"
-                        />
+                        <NavLink href="/projects" text="Projects" :compact="isPill" />
                     </li>
                     <li>
-                        <NavLink 
-                            href="/articles" 
-                            :svgd="iconList.articles"
-                            text="Articles" 
-                        />
+                        <NavLink href="/about" text="About" :compact="isPill" />
                     </li>
                     <li>
-                        <NavLink 
-                            href="/projects"
-                            :svgd="iconList.projects"
-                            text="Projects"
-                        />
+                        <NavLink href="/articles" text="Articles" :compact="isPill" />
                     </li>
                     <li>
-                        <NavLink 
-                            href="/contact"
-                            :svgd="iconList.contact"
-                            text="Contact"
-                        />
+                        <NavLink href="/contact" text="Contact" :compact="isPill" />
                     </li>
                 </ul>
+            </nav>
 
-            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+                <RouterLink
+                    to="/resume"
+                    :class="[
+                        'rounded-full font-mono text-white transition-colors whitespace-nowrap',
+                        isPill
+                            ? 'bg-white/[0.2] px-2 sm:px-3 py-1 text-[11px] hover:bg-white hover:text-black'
+                            : 'bg-white/[0.14] backdrop-blur-xl border border-white/[0.16] px-2 sm:px-3.5 py-1 sm:py-1.5 text-[11px] sm:text-xs hover:bg-white hover:text-black',
+                    ]"
+                >
+                    Résumé
+                </RouterLink>
 
-            <!-- quicklinks -->
-            <div class="flex flex-row gap-4">
-
-                <a  class="hover:text-brand-y" href="https://github.com/shakilnwz" target="_blank">
-                    <svg class="h-5 transition duration-300" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"  >
+                <a
+                    :class="[
+                        'hidden sm:inline-flex items-center justify-center rounded-full text-ink-muted hover:text-white hover:bg-white/[0.12] transition-all duration-300 overflow-hidden',
+                        isPill ? 'h-0 w-0 opacity-0 pointer-events-none' : 'h-8 w-8 opacity-100',
+                    ]"
+                    href="https://github.com/shakilnwz"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="GitHub profile"
+                    :tabindex="isPill ? -1 : 0"
+                >
+                    <svg
+                        class="h-4 w-4 fill-current shrink-0"
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 16 16"
+                        aria-hidden="true"
+                    >
                         <path
-                            class="fill-current"
                             fill-rule="evenodd"
                             :d="iconList.github"
                             clip-rule="evenodd"
                         />
                     </svg>
                 </a>
-
-                <!-- theme toggle -->
-                <div class="cursor-pointer hover:text-brand-y" @click="toggleTheme()">
-                    <svg class="h-5 transition duration-300" xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 16 16">
-                        <path
-                            class="fill-current"
-                            fill-rule="evenodd"
-                            :d="switchIcon" 
-                            clip-rule="evenodd"
-                        />
-                    </svg>
-                </div>
             </div>
         </div>
-    </nav>
+    </header>
 </template>
-
-<style scoped>
-.navlinkwrap{
-    border-radius: 12px;
-    corner-shape: square bevel square bevel;
-    @media (max-width: 768px){
-        border-radius: 0px;
-    }
-}
-
-</style>

@@ -1,47 +1,55 @@
-import { createWebHistory, createRouter } from "vue-router";
-import HomeView from "../pages/home/IndexView.vue";
+import { createWebHistory, createRouter } from 'vue-router';
+import HomeView from '../pages/home/IndexView.vue';
 
 const routes = [
     {
-        path: "/",
+        path: '/',
         children: [
             {
-                path: "",
+                path: '',
                 component: HomeView,
+                meta: { title: 'Shakil Nawaz' },
             },
             {
-                path: "/about",
+                path: '/about',
                 children: [
                     {
-                        path: "",
-                        component: () => import("../pages/about/IndexView.vue"),
+                        path: '',
+                        component: () => import('../pages/about/IndexView.vue'),
+                        meta: { title: 'About | Shakil Nawaz' },
                     },
                     {
-                        path: "/resume",
-                        component: () => import("../pages/about/ResumeView.vue"),
+                        path: '/resume',
+                        component: () => import('../pages/about/ResumeView.vue'),
+                        meta: { title: 'Résumé | Shakil Nawaz' },
                     },
                     {
-                        path: "/bio",
-                        name: "bio",
-                        component: () => import("../pages/about/BioDataView.vue"),
+                        path: '/bio',
+                        name: 'bio',
+                        component: () => import('../pages/about/BioDataView.vue'),
+                        meta: { title: 'Bio-Data | Shakil Nawaz' },
                     },
                 ],
             },
             {
-                path: "/articles",
-                component: () => import("../pages/articles/IndexView.vue"),
+                path: '/articles',
+                component: () => import('../pages/articles/IndexView.vue'),
+                meta: { title: 'Articles | Shakil Nawaz' },
             },
             {
-                path: "/contact",
-                component: () => import("../pages/ContactView.vue"),
+                path: '/contact',
+                component: () => import('../pages/ContactView.vue'),
+                meta: { title: 'Contact | Shakil Nawaz' },
             },
             {
-                path: "/projects",
-                component: () => import("../pages/ProjectView.vue"),
+                path: '/projects',
+                component: () => import('../pages/ProjectView.vue'),
+                meta: { title: 'Projects | Shakil Nawaz' },
             },
             {
-                path: "/wppost",
-                component: () => import("../pages/WPProjectsView.vue"),
+                path: '/wppost',
+                component: () => import('../pages/WPProjectsView.vue'),
+                meta: { title: 'Dynamic Posts | Shakil Nawaz' },
             },
         ],
     },
@@ -50,6 +58,13 @@ const routes = [
 const router = createRouter({
     history: createWebHistory(),
     routes,
+});
+
+router.afterEach((to) => {
+    const title = [...to.matched].reverse().find((r) => r.meta?.title)?.meta?.title;
+    if (title) {
+        document.title = title;
+    }
 });
 
 export default router;

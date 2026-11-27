@@ -1,62 +1,90 @@
 <script setup>
-import placeholder from '../../assets/images/placeholder.webp'
-const articleData = defineProps({
-    'type': String,
-    'link': String,
-    'thumbnail': String,
-    'title': String,
-    'date': String,
-    'summary': String,
-})
+import placeholder from '../../assets/images/placeholder.webp';
 
+defineProps({
+    type: String,
+    link: String,
+    thumbnail: String,
+    title: String,
+    date: String,
+    summary: String,
+    tags: {
+        type: Array,
+        default: () => [],
+    },
+});
 </script>
 
 <template>
-    <!-- TODO: add router link -->
-    <a target="_blank" :href="articleData.link" :class="{
-        'post-comp group overflow-clip gap-1 sm:gap-3 bg-surface/60 border border-brand-y/40 hover:border-brand-y/60 hover:bg-surface hover:shadow hover:shadow-brand-y/20 transition-all duration-300': true,
-        'w-full flex flex-row h-70 sm:h-80 relative items-end': articleData.type == 'article',
-        'flex-col w-full flex-1 sm:min-w-80 items-center': articleData.type == 'project'
-    }">
-        <span :class="{
-            'bg-brand-y grow inline-block transition-all duration-300': true,
-            'h-full w-full grayscale group-hover:grayscale-0 absolute z-0': articleData.type == 'article',
-            'h-50 sm:h-60 w-full': articleData.type == 'project'
-        }">
-            <img class="object-center object-cover w-full h-full group-hover:scale-110 transition-all" :src="articleData.thumbnail ?? placeholder"
-                :alt="articleData.title">
-        </span>
+    <a
+        target="_blank"
+        rel="noopener noreferrer"
+        :href="link"
+        :class="[
+            'glass-panel glass-interactive group flex overflow-hidden rounded-2xl',
+            type === 'article'
+                ? 'flex-col md:flex-row items-stretch'
+                : 'flex-col h-full',
+        ]"
+    >
+        <div
+            :class="[
+                'relative overflow-hidden bg-base-x/80 shrink-0',
+                type === 'article'
+                    ? 'md:w-72 lg:w-80 aspect-[16/10] md:aspect-auto'
+                    : 'w-full aspect-[16/10]',
+            ]"
+        >
+            <img
+                class="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                :src="thumbnail ?? placeholder"
+                :alt="title"
+                loading="lazy"
+            />
+            <div
+                class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#06070d]/55 via-transparent to-transparent"
+                aria-hidden="true"
+            />
+        </div>
 
-        <div :class="{
-            'grow flex flex-col justify-center': true,
-            'p-3 relative z-1 bg-gradient-to-b from-brand-x/50 to-brand-x/80 text-surface backdrop-blur-md': articleData.type == 'article',
-            'px-4 pb-4 pt-2': articleData.type == 'project'
-        }">
-            <div :class="{
-                'flex flex-row justify-between': articleData.type == 'article',
-                'bg-brand-x/30 w-full h-6 rounded-lg': !articleData.title,
-            }">
-                <h3 class="font-bold">
-                    {{ articleData.title }}
+        <div class="flex flex-1 flex-col justify-between gap-4 p-5 sm:p-6">
+            <div class="space-y-2.5">
+                <div class="flex items-start justify-between gap-3">
+                    <span
+                        v-if="date"
+                        class="font-mono text-xs text-ink-muted"
+                    >
+                        {{ date }}
+                    </span>
+                    <span
+                        class="font-mono text-xs text-brand-y opacity-75 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all"
+                        aria-hidden="true"
+                    >
+                        ↗
+                    </span>
+                </div>
+
+                <h3 class="font-sans text-lg sm:text-xl font-semibold text-ink group-hover:text-brand-x transition-colors leading-snug">
+                    {{ title }}
                 </h3>
-                <span class="font-light text-right">
-                    {{ articleData.date }}
-                </span>
+
+                <p
+                    v-if="summary"
+                    class="text-sm text-ink-muted leading-relaxed line-clamp-3"
+                >
+                    {{ summary }}
+                </p>
             </div>
-            <p :class="{
-                'bg-brand-x/20 w-full h-12 rounded-lg mt-2': !articleData.summary,
-                'hidden' : articleData.type == 'project'
-            }">
-                {{ articleData.summary?.substring(0, 45).concat('...') }}
-            </p>
+
+            <ul v-if="tags.length" class="flex flex-wrap gap-1.5 pt-1">
+                <li
+                    v-for="(tag, idx) in tags.slice(0, 4)"
+                    :key="idx"
+                    class="rounded-md bg-white/[0.11] backdrop-blur-md px-2 py-0.5 font-mono text-[11px] text-zinc-100"
+                >
+                    {{ tag }}
+                </li>
+            </ul>
         </div>
     </a>
 </template>
-
-<style scoped>
-.post-comp{
-    border-radius: 24px;
-    corner-shape: square bevel square bevel;
-    overflow: hidden;
-}
-</style>

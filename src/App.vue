@@ -1,44 +1,36 @@
 <script setup>
-import { provide } from 'vue'
-import icons from './assets/icons/icons.json'
-import Layout from './layout/Layout.vue'
-import { useFadeSlide } from './composables/useGsapTransition'
+import { provide, watch } from 'vue';
+import { useRoute } from 'vue-router';
+import icons from './assets/icons/icons.json';
+import Layout from './layout/Layout.vue';
+import { usePageTransition } from './composables/useGsapTransition';
+import { useThreeStage } from './composables/useThreeStage';
 
-const { beforeEnter, enter, leave } = useFadeSlide(0.5)
+const { beforeEnter, enter, leave } = usePageTransition();
+const { transitionStageToRoute } = useThreeStage();
+const route = useRoute();
 
-// make icons available to all component
-provide('icons', icons)
+provide('icons', icons);
 
+watch(
+    () => route.path,
+    (newPath) => {
+        transitionStageToRoute(newPath);
+    }
+);
 </script>
 
 <template>
-        <Layout>
-
-            <RouterView v-slot="{ Component }">
-                <Transition 
-                @before-enter="beforeEnter" 
-                @enter="enter" 
-                @leave="leave">
-                    <component :is="Component" />
-                </Transition>
-            </RouterView>
-        </Layout>
+    <Layout>
+        <RouterView v-slot="{ Component }">
+            <Transition
+                mode="out-in"
+                @before-enter="beforeEnter"
+                @enter="enter"
+                @leave="leave"
+            >
+                <component :is="Component" :key="route.path" />
+            </Transition>
+        </RouterView>
+    </Layout>
 </template>
-
-<style>
-/* .slide-fade-enter-active { */
-/*     transition: all 0.3s ease-out; */
-/*     transition-delay: 0.3s; */
-/* } */
-/**/
-/* .slide-fade-leave-active { */
-/*     transition: all 0.3s ease-in; */
-/* } */
-/**/
-/* .slide-fade-enter-from, */
-/* .slide-fade-leave-to { */
-/*     transform: translateX(20px); */
-/*     opacity: 0; */
-/* } */
-
-</style>

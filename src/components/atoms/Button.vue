@@ -1,35 +1,60 @@
 <script setup>
 import { RouterLink } from 'vue-router';
 
-const link = defineProps(
-    {
-        "secondary": Boolean,
-        "href": String,
-        "svgd": String,
-        "text": String
-
-    }
-)
-
+defineProps({
+    secondary: Boolean,
+    href: String,
+    svgd: String,
+    text: String,
+    type: {
+        type: String,
+        default: 'button',
+    },
+});
 </script>
+
 <template>
     <RouterLink
-        :class="link.secondary ? 'bg-transparent hover:bg-brand-y text-brand-y hover:text-surface':'bg-brand-y hover:bg-surface text-surface hover:text-brand-y'" 
-        class="clipped-btn justify-center uppercase font-bold text-lg/4.5 rounded-none border-brand-y border-1 w-full sm:w-fit flex flex-row flex-wrap items-center gap-x-2 px-6 py-3 transition-all duration-300" 
-        :to="link.href ?? '#'">
-        <svg v-if="link.svgd" class="fill-current h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16">
-            <path
-                fill-rule="evenodd"
-                :d="link.svgd"
-                clip-rule="evenodd"
-            />
+        v-if="href"
+        :to="href"
+        :class="[
+            'inline-flex min-h-[44px] w-full sm:w-fit items-center justify-center gap-2.5 rounded-xl px-5 py-2.5 text-sm font-medium tracking-tight transition-colors duration-200',
+            secondary
+                ? 'bg-white/[0.055] backdrop-blur-md border border-white/[0.07] text-white hover:border-brand-y/45 hover:text-brand-y'
+                : 'bg-brand-y text-black font-semibold hover:bg-white',
+        ]"
+    >
+        <svg
+            v-if="svgd"
+            class="h-4 w-4 shrink-0 fill-current"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 16 16"
+            aria-hidden="true"
+        >
+            <path fill-rule="evenodd" :d="svgd" clip-rule="evenodd" />
         </svg>
-        {{ link.text }}
+        <span>{{ text }}</span>
     </RouterLink>
+
+    <button
+        v-else
+        :type="type"
+        :class="[
+            'inline-flex min-h-[44px] w-full sm:w-fit cursor-pointer items-center justify-center gap-2.5 rounded-xl px-5 py-2.5 text-sm font-medium tracking-tight transition-colors duration-200',
+            secondary
+                ? 'bg-white/[0.055] backdrop-blur-md border border-white/[0.07] text-white hover:border-brand-y/45 hover:text-brand-y'
+                : 'bg-brand-y text-black font-semibold hover:bg-white',
+        ]"
+    >
+        <svg
+            v-if="svgd"
+            class="h-4 w-4 shrink-0 fill-current"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 16 16"
+            aria-hidden="true"
+        >
+            <path fill-rule="evenodd" :d="svgd" clip-rule="evenodd" />
+        </svg>
+        <span>{{ text }}</span>
+    </button>
 </template>
-<style>
-.clipped-btn{
-    border-radius: 12px;
-    corner-shape: square bevel square bevel;
-}
-</style>
