@@ -4,7 +4,7 @@
 
 | App | Surface | Host / prefix | Authentication | Declared in |
 | --- | --- | --- | --- | --- |
-| `.` | Public Static Pages (`Landing Canvas`, `Showcase`, `About`, `Articles`, `Inquiry Form`, `Credential Sheets`) | `shakilnwz.pages.dev` (`/*`) | None (public read-only static export; client route group `src/app/(public)/`) | `src/app/(public)/layout.tsx` |
+| `.` | Public Static Pages (`Landing Canvas`, `Showcase`, `About`, `Articles`, `Inquiry Form`, `Credential Sheets`) | `shakilnwz.pages.dev` (`/*`) | None (public read-only static export) | `src/app/layout.tsx` |
 | `.` | Inquiry Mail Relay (`POST /api/contact`) | `shakilnwz.pages.dev` (`/api/contact`) | None (public JSON request validated strictly server-side with Resend origin & input checks) | `functions/api/contact.js` |
 
 ---

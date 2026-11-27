@@ -14,4 +14,3 @@ Before planning or editing, find the row whose globs match the file's path and r
 | **/*.jsx, **/*.tsx, apps/*/src/features/**/*.ts, apps/*/src/shared/**/*.ts, src/features/**/*.ts, src/shared/**/*.ts | .ai/rules/react.md |
 | apps/*/docs/specs/**, apps/*/features/**, docs/specs/**, features/** | .ai/rules/specs.md |
 | **/*.Tests/**, **/*.spec.js, **/*.spec.jsx, **/*.spec.ts, **/*.spec.tsx, **/*.test.js, **/*.test.jsx, **/*.test.ts, **/*.test.tsx, apps/*/e2e/**, apps/*/tests/**, e2e/**, modules/**/tests/**, tests/** | .ai/rules/tests.md |
-| **/*.vue, apps/*/resources/js/**/*.ts, apps/*/src/features/**/*.ts, apps/*/src/shared/**/*.ts, resources/js/**/*.ts, src/features/**/*.ts, src/shared/**/*.ts | .ai/rules/vue.md |

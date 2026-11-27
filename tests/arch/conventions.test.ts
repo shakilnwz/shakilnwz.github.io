@@ -1,0 +1,59 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { sanitizeExternalHref } from '@/shared/lib/urls';
+
+const SRC_ROOT = path.resolve(process.cwd(), 'src');
+
+function collectSourceFiles(dir: string): string[] {
+    const entries = fs.readdirSync(dir, { withFileTypes: true });
+    const files: string[] = [];
+
+    for (const entry of entries) {
+        const fullPath = path.join(dir, entry.name);
+        if (entry.isDirectory()) {
+            if (entry.name === 'assets') continue;
+            files.push(...collectSourceFiles(fullPath));
+        } else if (/\.(ts|tsx|css|js|jsx|vue)$/.test(entry.name)) {
+            files.push(fullPath);
+        }
+    }
+
+    return files;
+}
+
+describe('architecture and formatting conventions', () => {
+    it('contains zero legacy Vue files in src', () => {
+        const sourceFiles = collectSourceFiles(SRC_ROOT);
+        const vueFiles = sourceFiles.filter((filePath) =>
+            filePath.endsWith('.vue')
+        );
+        expect(vueFiles).toEqual([]);
+    });
+
+    it('enforces zero em-dashes and zero developer-portfolio phrasing in UI source files', () => {
+        const sourceFiles = collectSourceFiles(SRC_ROOT).filter((filePath) =>
+            /\.(ts|tsx)$/.test(filePath)
+        );
+        const offenders: string[] = [];
+
+        for (const filePath of sourceFiles) {
+            const content = fs.readFileSync(filePath, 'utf8');
+            if (content.includes('—') || /developer portfolio/i.test(content)) {
+                offenders.push(path.relative(process.cwd(), filePath));
+            }
+        }
+
+        expect(offenders).toEqual([]);
+    });
+
+    it('rejects unsafe external URL protocols', () => {
+        expect(sanitizeExternalHref('javascript:alert(1)')).toBeNull();
+        expect(
+            sanitizeExternalHref('data:text/html,<script>alert(1)</script>')
+        ).toBeNull();
+        expect(sanitizeExternalHref('https://github.com/shakilnwz')).toBe(
+            'https://github.com/shakilnwz'
+        );
+    });
+});

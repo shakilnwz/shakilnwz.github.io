@@ -16,7 +16,7 @@ disagree, the core wins and the profile is a defect.
 
 | App / path | Stack | Profiles |
 | --- | --- | --- |
-| `.` | Next.js 16 · React 19 (retiring Vue 3 during Phase 1) | [`stack-nextjs.md`](docs/conventions/stack-nextjs.md) · [`stack-react.md`](docs/conventions/stack-react.md) · [`stack-vue.md`](docs/conventions/stack-vue.md) |
+| `.` | Next.js 16 · React 19 | [`stack-nextjs.md`](docs/conventions/stack-nextjs.md) · [`stack-react.md`](docs/conventions/stack-react.md) |
 
 <!-- specforge:begin -->
 <!-- Maintained by SpecForge: its update replaces everything up to specforge:end. Write project
@@ -106,7 +106,6 @@ Stack profiles realise the core conventions per stack; the **Stacks** table bind
 | [`stack-dotnet.md`](docs/conventions/stack-dotnet.md) | ASP.NET Core: solution layout, module visibility, minimal APIs, EF Core, C# idiom, xUnit |
 | [`stack-nextjs.md`](docs/conventions/stack-nextjs.md) | Next.js App Router, on top of the React profile: full-stack or frontend mode, server/client boundary, server actions, caching |
 | [`stack-react.md`](docs/conventions/stack-react.md) | React SPAs, and the base of the Next.js profile: the feature tree, pages and their partials, hooks and effects, server state in TanStack Query |
-| [`stack-vue.md`](docs/conventions/stack-vue.md) | Vue 3 SPAs: the feature tree, views and partials, named routes, Pinia |
 
 ## Audits
 

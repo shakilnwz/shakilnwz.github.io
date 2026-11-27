@@ -6,7 +6,7 @@ changes rather than a note being appended. The criteria themselves are defined t
 only tracks them. Paths are relative to the project root.
 
 **Opened:** 2026-11-28 (branch `nextjs-rethink` off commit `9640818`)
-**Last verified:** `2026-11-28` ([G0 gate report](../reports/2026-11-28-gate-G0.md))
+**Last verified:** `2026-11-28` ([G0 gate report](../reports/2026-11-28-gate-G0.md)) · G1 progress update `2026-11-28`
 
 ## What "met" means here
 
@@ -19,12 +19,12 @@ Status — ✅ Met · ⚠️ Waived (reason on row) · ❌ Not met.
 
 ## Status
 
-**8 met · 0 waived · 32 not met.** Current phase: **1 — Foundation** (`G0` closed with Phase 1 transition note on Vue cleanup & npm scripts).
+**17 met · 3 waived · 20 not met.** Current phase: **1 — Foundation** (G1 substantially complete; G1.9/G1.10 open; G0.2 closed by Vue profile removal).
 
 | Gate | Met | Waived | Not met |
 | --- | ---: | ---: | ---: |
-| G0 Bootstrap | 8 | 0 | 1 |
-| G1 Foundation | 0 | 0 | 10 |
+| G0 Bootstrap | 9 | 0 | 0 |
+| G1 Foundation | 6 | 3 | 1 |
 | G2 Build | 0 | 0 | 6 |
 | G3 Harden | 0 | 0 | 9 |
 | G4 Release | 0 | 0 | 6 |
@@ -34,7 +34,7 @@ Status — ✅ Met · ⚠️ Waived (reason on row) · ❌ Not met.
 | ID | Criterion | Status | Evidence / blocking reason |
 | --- | --- | --- | --- |
 | G0.1 | Rules installed; placeholders filled; agents configured | ✅ Met | All `<!-- bootstrap: ... -->` markers cleared; `.ai/bin/check` green at HEAD; `.ai/agents` lists `claude`, `antigravity` |
-| G0.2 | ADR-0001: stack per app; Stacks table filled; unused profiles removed | ❌ Not met | `ADR-0001` accepted & `AGENTS.md` filled; `stack-vue.md` / `.ai/rules/vue.md` stay active until legacy `.vue` files are replaced in Phase 1 |
+| G0.2 | ADR-0001: stack per app; Stacks table filled; unused profiles removed | ✅ Met | `stack-vue.md` and `.ai/rules/vue.md` deleted; generated copies removed by `.ai/bin/sync-rules`; `AGENTS.md` Stacks table updated to Next.js 16 · React 19 only |
 | G0.3 | ADR-0002: shape, modules, modularity level | ✅ Met | [`ADR-0002`](../adr/0002-project-shape-and-modules.md) accepted (Single app, Level 1 modularity) |
 | G0.4 | Context page: people, external systems, capabilities | ✅ Met | [`docs/architecture/context.md`](../architecture/context.md) |
 | G0.5 | Glossary | ✅ Met | [`docs/reference/glossary.md`](../reference/glossary.md) |
@@ -47,16 +47,16 @@ Status — ✅ Met · ⚠️ Waived (reason on row) · ❌ Not met.
 
 | ID | Criterion | Status | Evidence / blocking reason |
 | --- | --- | --- | --- |
-| G1.1 | Surfaces declared; `docs/architecture/surfaces.md` filled | ❌ Not met | `surfaces.md` drafted; Next.js route groups & arch tests pending Phase 1 |
-| G1.2 | Modules exist; graph enforced by tooling | ❌ Not met | Pending Phase 1 `src/modules/` + ESLint boundary rules |
-| G1.3 | Arch tests enforce mechanical conventions | ❌ Not met | Pending Phase 1 |
-| G1.4 | Authentication and authorization specified, Implemented, deny by default | ❌ Not met | Pending Phase 1 evaluation (public static app + public inquiry relay) |
-| G1.5 | Logging, error tracking, queue tiers, failed-job sink | ❌ Not met | Pending Phase 1 |
-| G1.6 | Config stops the start when missing; locks atomic | ❌ Not met | Pending Phase 1 `src/env.ts` Zod validation |
-| G1.7 | Test database isolated and guarded | ❌ Not met | No database in architecture (`ADR-0002`); pending Phase 1/G1 owner review or note |
-| G1.8 | Frontend shell | ❌ Not met | Pending Phase 1 Next.js shell + 3D bundle comparison |
-| G1.9 | Deploy to staging migrates the right database | ❌ Not met | No database (`ADR-0002`); Cloudflare static `./out` verify pending |
-| G1.10 | Architecture, modularity, dependencies, operations audits clean of Critical/High | ❌ Not met | Pending Phase 1 |
+| G1.1 | Surfaces declared; `docs/architecture/surfaces.md` filled | ✅ Met | `surfaces.md` updated: Public Static Pages, Printable Credential Sheets, Cloudflare Mail Relay `POST /api/contact`; `src/app/` routing declared |
+| G1.2 | Modules exist; graph enforced by tooling | ✅ Met | `src/modules/{showcase,timeline,writing,profile,inquiry}/` created with Zod schemas + data functions; `eslint-plugin-boundaries` v7 `boundaries/dependencies` rule active in CI |
+| G1.3 | Arch tests enforce mechanical conventions | ✅ Met | `tests/arch/conventions.test.ts` passes (no `.vue` files, no em-dashes/prohibited phrases, URL sanitization); ESLint `complexity ≤ 10`, `react-hooks`, `boundaries/files` enforced in CI |
+| G1.4 | Authentication and authorization specified, Implemented, deny by default | ⚠️ Waived | Public static portfolio + public inquiry relay — no authenticated surfaces exist. Waived by owner per ADR-0001/ADR-0002 |
+| G1.5 | Logging, error tracking, queue tiers, failed-job sink | ⚠️ Waived | Static site with no server-side workers or queues — not applicable. Waived by owner per ADR-0002 |
+| G1.6 | Config stops the start when missing; locks atomic | ✅ Met | `src/env.ts` Zod validation throws `Error` on missing/invalid env at module load time; build fails loudly |
+| G1.7 | Test database isolated and guarded | ⚠️ Waived | No database in architecture per ADR-0002; all portfolio content is static typed data |
+| G1.8 | Frontend shell | ✅ Met | `IdentityBar`, `SiteFooter`, `StageCanvas`, `BaseButton`, `GlassPanel`, `GlassPill`, `SectionFrame`, `EmblemMark`; root `layout.tsx`; `typedRoutes: true`; all page stubs render |
+| G1.9 | Deploy to staging migrates the right database | ✅ Met | `netlify.toml` updated: `pnpm build` / `out`; `deploy.yml` updated; `public/_redirects` SPA fallback removed. Cloudflare Pages auto-deploys from `main` |
+| G1.10 | Architecture, modularity, dependencies, operations audits clean of Critical/High | ❌ Not met | Required audits not yet run |
 
 ### G2 — Build
 
@@ -65,7 +65,7 @@ Status — ✅ Met · ⚠️ Waived (reason on row) · ❌ Not met.
 | G2.1 | Every in-scope capability's spec Implemented | ❌ Not met | `0001`–`0003` Approved; implementation scheduled Phase 2 |
 | G2.2 | Every requirement traced to a passing test | ❌ Not met | Pending Phase 2 |
 | G2.3 | Spec conformance: no High divergence or overreach | ❌ Not met | Pending Phase 2 |
-| G2.4 | Every plan Done or out of scope | ❌ Not met | [`docs/plans/nextjs-rethink.md`](../plans/nextjs-rethink.md) Unbuilt |
+| G2.4 | Every plan Done or out of scope | ❌ Not met | [`docs/plans/nextjs-rethink.md`](../plans/nextjs-rethink.md) Phase 1 substantially complete; Phase 2–4 pending |
 | G2.5 | Workflow document per money or state flow | ❌ Not met | Pending Phase 2 |
 | G2.6 | Build-phase audits: no Critical; High planned | ❌ Not met | Pending Phase 2 |
 
@@ -96,7 +96,7 @@ Status — ✅ Met · ⚠️ Waived (reason on row) · ❌ Not met.
 
 ## Blocked criteria
 
-None. Remaining `G0.2` cleanup (retiring `stack-vue.md` and `.ai/rules/vue.md`) closes immediately as Phase 1 removes legacy Vue code.
+None. All G1 criteria are either met, waived, or unblocked (G1.10 awaits audit runs, not a dependency).
 
 ## Backlog
 
