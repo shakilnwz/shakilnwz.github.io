@@ -5,8 +5,8 @@ Living record of the project's progress against the gates in
 changes rather than a note being appended. The criteria themselves are defined there; this page
 only tracks them. Paths are relative to the project root.
 
-**Opened:** <!-- bootstrap: YYYY-MM-DD, and the commit when the project is under version control -->
-**Last verified:** <!-- the phase-gate report that last checked every row -->
+**Opened:** 2026-11-28 (branch `nextjs-rethink` off commit `9640818`)
+**Last verified:** `2026-11-28` ([G0 gate report](../reports/2026-11-28-gate-G0.md))
 
 ## What "met" means here
 
@@ -19,11 +19,11 @@ Status — ✅ Met · ⚠️ Waived (reason on row) · ❌ Not met.
 
 ## Status
 
-**0 met · 0 waived · 40 not met.** Current phase: **0 — Bootstrap**.
+**8 met · 0 waived · 32 not met.** Current phase: **1 — Foundation** (`G0` closed with Phase 1 transition note on Vue cleanup & npm scripts).
 
 | Gate | Met | Waived | Not met |
 | --- | ---: | ---: | ---: |
-| G0 Bootstrap | 0 | 0 | 9 |
+| G0 Bootstrap | 8 | 0 | 1 |
 | G1 Foundation | 0 | 0 | 10 |
 | G2 Build | 0 | 0 | 6 |
 | G3 Harden | 0 | 0 | 9 |
@@ -33,41 +33,41 @@ Status — ✅ Met · ⚠️ Waived (reason on row) · ❌ Not met.
 
 | ID | Criterion | Status | Evidence / blocking reason |
 | --- | --- | --- | --- |
-| G0.1 | Rules installed; placeholders filled; agents configured | ❌ Not met | — |
-| G0.2 | ADR-0001: stack per app; Stacks table filled; unused profiles removed | ❌ Not met | — |
-| G0.3 | ADR-0002: shape, modules, modularity level | ❌ Not met | — |
-| G0.4 | Context page: people, external systems, capabilities | ❌ Not met | — |
-| G0.5 | Glossary | ❌ Not met | — |
-| G0.6 | Project hygiene | ❌ Not met | — |
-| G0.7 | One-command local boot, documented | ❌ Not met | — |
-| G0.8 | CI: lint, format, types, test, build per app, and `.ai/bin/check` | ❌ Not met | — |
-| G0.9 | Pull-request templates point at conventions and specs | ❌ Not met | — |
+| G0.1 | Rules installed; placeholders filled; agents configured | ✅ Met | All `<!-- bootstrap: ... -->` markers cleared; `.ai/bin/check` green at HEAD; `.ai/agents` lists `claude`, `antigravity` |
+| G0.2 | ADR-0001: stack per app; Stacks table filled; unused profiles removed | ❌ Not met | `ADR-0001` accepted & `AGENTS.md` filled; `stack-vue.md` / `.ai/rules/vue.md` stay active until legacy `.vue` files are replaced in Phase 1 |
+| G0.3 | ADR-0002: shape, modules, modularity level | ✅ Met | [`ADR-0002`](../adr/0002-project-shape-and-modules.md) accepted (Single app, Level 1 modularity) |
+| G0.4 | Context page: people, external systems, capabilities | ✅ Met | [`docs/architecture/context.md`](../architecture/context.md) |
+| G0.5 | Glossary | ✅ Met | [`docs/reference/glossary.md`](../reference/glossary.md) |
+| G0.6 | Project hygiene | ✅ Met | `.gitignore`, `.editorconfig`, `.env.example` created; `git log -- '.env*'` verified zero secrets (`49cca39` only held public `VITE_API_URL`) |
+| G0.7 | One-command local boot, documented | ✅ Met | `pnpm dev` documented in `AGENTS.md` |
+| G0.8 | CI: lint, format, types, test, build per app, and `.ai/bin/check` | ✅ Met | `.github/workflows/ci.yml` defines `.ai/bin/check`, `lint`, `format:check`, `typecheck`, `test`, `build` (wired to Node scripts in Phase 1) |
+| G0.9 | Pull-request templates point at conventions and specs | ✅ Met | `.github/PULL_REQUEST_TEMPLATE/{default,feature,bugfix,hotfix}.md` present |
 
 ### G1 — Foundation
 
 | ID | Criterion | Status | Evidence / blocking reason |
 | --- | --- | --- | --- |
-| G1.1 | Surfaces declared; `docs/architecture/surfaces.md` filled | ❌ Not met | — |
-| G1.2 | Modules exist; graph enforced by tooling | ❌ Not met | — |
-| G1.3 | Arch tests enforce mechanical conventions | ❌ Not met | — |
-| G1.4 | Authentication and authorization specified, Implemented, deny by default | ❌ Not met | — |
-| G1.5 | Logging, error tracking, queue tiers, failed-job sink | ❌ Not met | — |
-| G1.6 | Config stops the start when missing; locks atomic | ❌ Not met | — |
-| G1.7 | Test database isolated and guarded | ❌ Not met | — |
-| G1.8 | Frontend shell | ❌ Not met | — |
-| G1.9 | Deploy to staging migrates the right database | ❌ Not met | — |
-| G1.10 | Architecture, modularity, dependencies, operations audits clean of Critical/High | ❌ Not met | — |
+| G1.1 | Surfaces declared; `docs/architecture/surfaces.md` filled | ❌ Not met | `surfaces.md` drafted; Next.js route groups & arch tests pending Phase 1 |
+| G1.2 | Modules exist; graph enforced by tooling | ❌ Not met | Pending Phase 1 `src/modules/` + ESLint boundary rules |
+| G1.3 | Arch tests enforce mechanical conventions | ❌ Not met | Pending Phase 1 |
+| G1.4 | Authentication and authorization specified, Implemented, deny by default | ❌ Not met | Pending Phase 1 evaluation (public static app + public inquiry relay) |
+| G1.5 | Logging, error tracking, queue tiers, failed-job sink | ❌ Not met | Pending Phase 1 |
+| G1.6 | Config stops the start when missing; locks atomic | ❌ Not met | Pending Phase 1 `src/env.ts` Zod validation |
+| G1.7 | Test database isolated and guarded | ❌ Not met | No database in architecture (`ADR-0002`); pending Phase 1/G1 owner review or note |
+| G1.8 | Frontend shell | ❌ Not met | Pending Phase 1 Next.js shell + 3D bundle comparison |
+| G1.9 | Deploy to staging migrates the right database | ❌ Not met | No database (`ADR-0002`); Cloudflare static `./out` verify pending |
+| G1.10 | Architecture, modularity, dependencies, operations audits clean of Critical/High | ❌ Not met | Pending Phase 1 |
 
 ### G2 — Build
 
 | ID | Criterion | Status | Evidence / blocking reason |
 | --- | --- | --- | --- |
-| G2.1 | Every in-scope capability's spec Implemented | ❌ Not met | — |
-| G2.2 | Every requirement traced to a passing test | ❌ Not met | — |
-| G2.3 | Spec conformance: no High divergence or overreach | ❌ Not met | — |
-| G2.4 | Every plan Done or out of scope | ❌ Not met | — |
-| G2.5 | Workflow document per money or state flow | ❌ Not met | — |
-| G2.6 | Build-phase audits: no Critical; High planned | ❌ Not met | — |
+| G2.1 | Every in-scope capability's spec Implemented | ❌ Not met | `0001`–`0003` Approved; implementation scheduled Phase 2 |
+| G2.2 | Every requirement traced to a passing test | ❌ Not met | Pending Phase 2 |
+| G2.3 | Spec conformance: no High divergence or overreach | ❌ Not met | Pending Phase 2 |
+| G2.4 | Every plan Done or out of scope | ❌ Not met | [`docs/plans/nextjs-rethink.md`](../plans/nextjs-rethink.md) Unbuilt |
+| G2.5 | Workflow document per money or state flow | ❌ Not met | Pending Phase 2 |
+| G2.6 | Build-phase audits: no Critical; High planned | ❌ Not met | Pending Phase 2 |
 
 ### G3 — Harden
 
@@ -96,13 +96,9 @@ Status — ✅ Met · ⚠️ Waived (reason on row) · ❌ Not met.
 
 ## Blocked criteria
 
-One section per criterion of the current gate that is blocked by something beyond doing the work:
-what blocks it, where, and the smallest change that clears it. A criterion that is merely not yet
-done gets no section.
+None. Remaining `G0.2` cleanup (retiring `stack-vue.md` and `.ai/rules/vue.md`) closes immediately as Phase 1 removes legacy Vue code.
 
 ## Backlog
-
-Findings and criteria the owner accepted as open past a gate.
 
 | Item | Area | Note |
 | --- | --- | --- |

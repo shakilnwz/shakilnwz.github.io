@@ -1,6 +1,6 @@
 # 0003: Profile, Printable Credentials, and Accessible Inquiry
 
-- **Status:** Clarified
+- **Status:** Approved
 - **Owner:** Shakil Nawaz
 - **App(s) / module(s):** About Profile, Credential Sheets (Résumé & Bio-Data), Articles List, Inquiry Form
 - **Design:** to be drafted after owner approval
@@ -92,3 +92,4 @@ Scenario: Navigating updates browser document title cleanly
 
 | Date | Change | Requirements | Approved by |
 | --- | --- | --- | --- |
+| 2026-11-28 | Spec approved for phased Next.js rethink build ("commit then do phase by pshase") | R1–R7 | Shakil Nawaz |

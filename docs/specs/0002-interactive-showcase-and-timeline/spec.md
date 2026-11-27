@@ -1,6 +1,6 @@
 # 0002: Interactive Showcase and Skill Timeline
 
-- **Status:** Clarified
+- **Status:** Approved
 - **Owner:** Shakil Nawaz
 - **App(s) / module(s):** Showcase Gallery, Skill Timeline
 - **Design:** to be drafted after owner approval
@@ -87,3 +87,4 @@ Scenario: Unsafe external protocol is refused from clickable project links
 
 | Date | Change | Requirements | Approved by |
 | --- | --- | --- | --- |
+| 2026-11-28 | Spec approved for phased Next.js rethink build ("commit then do phase by pshase") | R1–R6 | Shakil Nawaz |

@@ -1,6 +1,6 @@
 # 0001: Interactive Stage and Landing Experience
 
-- **Status:** Clarified
+- **Status:** Approved
 - **Owner:** Shakil Nawaz
 - **App(s) / module(s):** Landing Canvas, Identity Bar, Emblem & 3D Mark Stage
 - **Design:** to be drafted after owner approval
@@ -105,3 +105,4 @@ Scenario: System falls back gracefully when reduced motion is enabled or WebGL f
 
 | Date | Change | Requirements | Approved by |
 | --- | --- | --- | --- |
+| 2026-11-28 | Spec approved for phased Next.js rethink build ("commit then do phase by pshase") | R1–R10 | Shakil Nawaz |
