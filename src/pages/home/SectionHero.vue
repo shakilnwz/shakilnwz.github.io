@@ -35,31 +35,34 @@ const iconList = inject('icons');
         <!--         bg-gradient-to-r from-transparent via-brand-y/70 to-transparent -->
         <!--         "></span> -->
         <!-- </span> -->
-        <div class="relative z-10 max-w-6xl px-5 sm:px-8 mx-auto grid sm:grid-cols-3 gap-2 sm:gap-0 backdrop-blur-xs">
+        <div class="relative z-10 max-w-6xl px-5 sm:px-8 mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10 items-center backdrop-blur-xs">
 
-            <div class="sm:col-span-2">
+            <!-- Column 1: Greeting & Headline -->
+            <div class="flex flex-col justify-center space-y-3 sm:space-y-4">
                 <h1 class="text-brand-x text-lg sm:text-xl">
                     Hello World! I'm
-                    <span class="pb-2 text-brand-y w-fit text-6xl sm:text-8xl font-bold block">
+                    <span class="pb-2 text-brand-y w-fit text-5xl sm:text-6xl lg:text-7xl font-bold block leading-none">
                         Shakil Nawaz
                     </span>
                 </h1>
                 <p class="text-lg sm:text-xl font-bold">A web developer, Specialized in JavaScript and PHP</p>
             </div>
 
-            <div class="sm:row-span-2 sm:justify-self-end justify-self-center place-self-center">
+            <!-- Column 2: Centered Avatar Image -->
+            <div class="flex justify-center items-center py-2 sm:py-4 md:py-0">
                 <div 
-                    class="bg-radial from-brand-x/90 to-brand-y/30 to-45% dark:from-brand-y/30 dark:to-brand-x/90 max-w-80 aspect-square rounded-full shadow-[0_0_9px_rgba(0,0,0,0.5)] overflow-hidden">
+                    class="bg-radial from-brand-x/90 to-brand-y/30 to-45% dark:from-brand-y/30 dark:to-brand-x/90 w-56 sm:w-64 md:w-60 lg:w-72 xl:w-80 aspect-square rounded-full shadow-[0_0_9px_rgba(0,0,0,0.5)] overflow-hidden flex items-center justify-center">
 
                     <img
-                        class="relative z-10 w-80 object-contain"
+                        class="relative z-10 w-full h-full object-contain"
                         :src="avater"
                         alt="avatar"
                     />
                 </div>
             </div> 
 
-            <div class="py-5 space-y-4 sm:col-span-2">
+            <!-- Column 3: Bio Description & Call to Actions -->
+            <div class="flex flex-col justify-center space-y-4">
                 <p>
                     I love to explore newer technologies and build things upon that. Also love to build user centric websites that actually helps.
                 </p>
@@ -67,7 +70,7 @@ const iconList = inject('icons');
                     I have skills with WordPress, VueJs, AlpineJS, TailwindCSS, Semantic HTML and CSS. Currently exploring Laravel.
                 </p>
                 <!--  added router link -->
-                <div class="flex pt-4 flex-col sm:flex-row gap-4 flex-wrap">
+                <div class="flex pt-2 flex-col sm:flex-row gap-4 flex-wrap">
                     <Button
                         text="More About Me"
                         href="/about"
