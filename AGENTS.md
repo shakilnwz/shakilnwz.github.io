@@ -21,7 +21,7 @@ disagree, the core wins and the profile is a defect.
 
 | App / path | Stack | Profiles |
 | --- | --- | --- |
-| `.` | Vue <!-- bootstrap: versions --> | [`stack-vue.md`](docs/conventions/stack-vue.md) |
+| `.` | Next.js · React · Vue <!-- bootstrap: versions --> | [`stack-nextjs.md`](docs/conventions/stack-nextjs.md) · [`stack-react.md`](docs/conventions/stack-react.md) · [`stack-vue.md`](docs/conventions/stack-vue.md) |
 
 <!-- specforge:begin -->
 <!-- Maintained by SpecForge: its update replaces everything up to specforge:end. Write project
