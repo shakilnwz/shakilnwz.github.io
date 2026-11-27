@@ -1,0 +1,1 @@
+var e=`/assets/avatar-formal-Dw33Nwz0.webp`;export{e as t};
