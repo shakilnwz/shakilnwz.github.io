@@ -12,7 +12,7 @@ Complete architectural, visual, and interactive rethink of `shakilnwz.github.io`
 - Simpler, direct interactions: no bloated drawers, nested modals, or command-palette chrome; direct links, clean pill filters, and click/arrow Skill Timeline stepping.
 - Pure `#000000` dark theme only (`@media print` A4 light sheet strictly for Résumé and Bio-Data), portraits strictly restricted to About / Résumé / Bio-Data, no `"Developer Portfolio"`, em-dashes, or wide-spaced uppercase tracking.
 
-**Status:** **Phase 1 substantially complete.** G1.9 (deploy pipeline) and G1.10 (audits) remain open. Specs `0001`–`0003` are `Clarified`; owner approval required before Phase 2 begins.
+**Status:** **Phase 1 done (Gate G1 closed at `d6c368b`).** Phase 2 (Spec-Driven Capability Build) active for Approved specs `0001`–`0003`.
 
 ---
 
@@ -40,21 +40,23 @@ After completion, branch `nextjs-rethink` delivers a clean TypeScript strict **N
 
 > **Gate closed.** G0 report: [`docs/reports/2026-11-28-gate-G0.md`](../reports/2026-11-28-gate-G0.md)
 
-## Phase 1 — Foundation & 3D Bundle Benchmark (`G1`) — In Progress
+## Phase 1 — Foundation & 3D Bundle Benchmark (`G1`) ✅ Done
 
 1. ✅ Configured `next.config.ts` (`output: 'export'`, `images: { unoptimized: true }`, `typedRoutes: true`), `tsconfig.json` (`strict: true`), ESLint (`complexity: 10`, `typescript-eslint`, `react-hooks`, `jsx-a11y`, `eslint-plugin-boundaries` v7), Prettier (`prettier-plugin-tailwindcss`), Vitest, and `.prettierignore`. TypeScript downgraded to `^5.9.3` (required by `typescript-eslint@8.74.0`). `@next/bundle-analyzer` wired.
 2. ✅ Surfaces recorded in `docs/architecture/surfaces.md`: Public Static Pages, Printable Credential Sheets (`@media print`), Cloudflare Mail Relay `POST /api/contact`.
 3. ✅ Shared frosted primitives implemented in `src/shared/ui/`: `BaseButton`, `EmblemMark`, `GlassPanel`, `GlassPill`, `IdentityBar`, `SectionFrame`, `SiteFooter`, `SiteIcon`, `SocialLink`, `StageSlot`. Root canvas host implemented: `src/shared/stage/stage-canvas.tsx`, `stage-store.ts`. App shell created: `src/app/layout.tsx`, `providers.tsx`, `loading.tsx`, `error.tsx`, `not-found.tsx`, all page stubs (`/`, `/projects`, `/articles`, `/about`, `/contact`, `/resume`, `/bio`). Domain modules scaffolded: `showcase`, `timeline`, `writing`, `profile`, `inquiry` (Zod schemas + data functions). `src/env.ts` Zod-validated env. Arch + unit tests: `tests/arch/conventions.test.ts`, `tests/unit/shared-ui.test.tsx`.
 4. ✅ **Benchmark complete — vanilla Three.js locked.** Vanilla Three.js: 10 chunks, 411 KB gz. R3F: 10 chunks, 512 KB gz (~101 KB heavier). `@react-three/fiber` and `@react-three/drei` removed from `package.json`. `stage-canvas-r3f.tsx` deleted.
-5. ❌ **G1.9** — `deploy.yml` still references `vite build` / `dist`; `netlify.toml` likewise. Must update to `pnpm build` / `out/`. `public/_redirects` SPA fallback must be removed.
-6. ❌ **G1.10** — Architecture, modularity, dependencies, and operations audits not yet run.
-7. ❌ **G0.2** — `stack-vue.md` / `.ai/rules/vue.md` not yet removed (no `.vue` files remain, but profile files persist).
+5. ✅ **G1.9** — `deploy.yml` and `netlify.toml` updated to `pnpm build` / `out`; `public/_redirects` SPA fallback removed.
+6. ✅ **G1.10** — Architecture, modularity, dependencies, and operations audits ran at `d6c368b` with 0 Critical and 0 High findings.
+7. ✅ **G0.2** — `stack-vue.md` and `.ai/rules/vue.md` (plus generated copies) removed; `AGENTS.md` narrowed to Next.js 16 · React 19.
 
-**Done when:** Lighter 3D implementation is locked by analyzer measurement ✅, `eslint`, `tsc --noEmit`, `prettier --check`, and `.ai/bin/check` pass green ✅, and all `G1` foundation criteria close (G1.9 + G1.10 outstanding).
+**Done when:** Lighter 3D implementation is locked by analyzer measurement ✅, `eslint`, `tsc --noEmit`, `prettier --check`, and `.ai/bin/check` pass green ✅, and all `G1` foundation criteria close ✅.
 
-## Phase 2 — Spec-Driven Capability Build (`G2`)
+> **Gate closed.** G1 report: [`docs/reports/2026-11-28-gate-G1.md`](../reports/2026-11-28-gate-G1.md)
 
-1. Owner moves Clarified specs `0001`, `0002`, and `0003` to `Approved`.
+## Phase 2 — Spec-Driven Capability Build (`G2`) — In Progress
+
+1. ✅ Owner moved specs `0001`, `0002`, and `0003` to `Approved`.
 2. Write `design.md` (where multi-module/contract applies) and ordered `tasks.md` per spec.
 3. For every requirement `NNNN.Rn`: write failing test first (`[NNNN.Rn]` in Vitest / `@NNNN.Rn` in Playwright), implement clean module code, and verify tests pass.
 4. Run `spec-conformance` audit per spec, close findings, mark specs `Implemented`, verify `.ai/bin/check` 100% traceability.

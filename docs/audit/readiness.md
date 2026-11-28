@@ -6,7 +6,7 @@ changes rather than a note being appended. The criteria themselves are defined t
 only tracks them. Paths are relative to the project root.
 
 **Opened:** 2026-11-28 (branch `nextjs-rethink` off commit `9640818`)
-**Last verified:** `2026-11-28` ([G0 gate report](../reports/2026-11-28-gate-G0.md)) · G1 progress update `2026-11-28`
+**Last verified:** `2026-11-28` ([G1 gate report](../reports/2026-11-28-gate-G1.md) at `d6c368b`)
 
 ## What "met" means here
 
@@ -19,12 +19,12 @@ Status — ✅ Met · ⚠️ Waived (reason on row) · ❌ Not met.
 
 ## Status
 
-**17 met · 3 waived · 20 not met.** Current phase: **1 — Foundation** (G1 substantially complete; G1.9/G1.10 open; G0.2 closed by Vue profile removal).
+**16 met · 3 waived · 21 not met.** Current phase: **2 — Build** (Gate G1 closed at `d6c368b`).
 
 | Gate | Met | Waived | Not met |
 | --- | ---: | ---: | ---: |
 | G0 Bootstrap | 9 | 0 | 0 |
-| G1 Foundation | 6 | 3 | 1 |
+| G1 Foundation | 7 | 3 | 0 |
 | G2 Build | 0 | 0 | 6 |
 | G3 Harden | 0 | 0 | 9 |
 | G4 Release | 0 | 0 | 6 |
@@ -56,7 +56,7 @@ Status — ✅ Met · ⚠️ Waived (reason on row) · ❌ Not met.
 | G1.7 | Test database isolated and guarded | ⚠️ Waived | No database in architecture per ADR-0002; all portfolio content is static typed data |
 | G1.8 | Frontend shell | ✅ Met | `IdentityBar`, `SiteFooter`, `StageCanvas`, `BaseButton`, `GlassPanel`, `GlassPill`, `SectionFrame`, `EmblemMark`; root `layout.tsx`; `typedRoutes: true`; all page stubs render |
 | G1.9 | Deploy to staging migrates the right database | ✅ Met | `netlify.toml` updated: `pnpm build` / `out`; `deploy.yml` updated; `public/_redirects` SPA fallback removed. Cloudflare Pages auto-deploys from `main` |
-| G1.10 | Architecture, modularity, dependencies, operations audits clean of Critical/High | ❌ Not met | Required audits not yet run |
+| G1.10 | Architecture, modularity, dependencies, operations audits clean of Critical/High | ✅ Met | All 4 audits run at `d6c368b` with 0 Critical and 0 High: [`architecture.md`](architecture.md), [`2026-11-28-modularity.md`](../reports/2026-11-28-modularity.md), [`2026-11-28-dependencies.md`](../reports/2026-11-28-dependencies.md), [`2026-11-28-operations.md`](../reports/2026-11-28-operations.md) |
 
 ### G2 — Build
 
@@ -65,7 +65,7 @@ Status — ✅ Met · ⚠️ Waived (reason on row) · ❌ Not met.
 | G2.1 | Every in-scope capability's spec Implemented | ❌ Not met | `0001`–`0003` Approved; implementation scheduled Phase 2 |
 | G2.2 | Every requirement traced to a passing test | ❌ Not met | Pending Phase 2 |
 | G2.3 | Spec conformance: no High divergence or overreach | ❌ Not met | Pending Phase 2 |
-| G2.4 | Every plan Done or out of scope | ❌ Not met | [`docs/plans/nextjs-rethink.md`](../plans/nextjs-rethink.md) Phase 1 substantially complete; Phase 2–4 pending |
+| G2.4 | Every plan Done or out of scope | ❌ Not met | [`docs/plans/nextjs-rethink.md`](../plans/nextjs-rethink.md) Phase 1 done; Phase 2–4 pending |
 | G2.5 | Workflow document per money or state flow | ❌ Not met | Pending Phase 2 |
 | G2.6 | Build-phase audits: no Critical; High planned | ❌ Not met | Pending Phase 2 |
 
@@ -96,7 +96,7 @@ Status — ✅ Met · ⚠️ Waived (reason on row) · ❌ Not met.
 
 ## Blocked criteria
 
-None. All G1 criteria are either met, waived, or unblocked (G1.10 awaits audit runs, not a dependency).
+None. Gate G1 is closed; Phase 2 capability builds (`0001`–`0003`) are active.
 
 ## Backlog
 
