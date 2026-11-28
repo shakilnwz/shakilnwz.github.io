@@ -6,7 +6,7 @@ changes rather than a note being appended. The criteria themselves are defined t
 only tracks them. Paths are relative to the project root.
 
 **Opened:** 2026-11-28 (branch `nextjs-rethink` off commit `9640818`)
-**Last verified:** `2026-11-28` ([G1 gate report](../reports/2026-11-28-gate-G1.md) at `d6c368b`)
+**Last verified:** `2026-11-28` ([G2 gate report](../reports/2026-11-28-gate-G2.md) at `d6c92a6`)
 
 ## What "met" means here
 
@@ -19,13 +19,13 @@ Status — ✅ Met · ⚠️ Waived (reason on row) · ❌ Not met.
 
 ## Status
 
-**19 met · 3 waived · 18 not met.** Current phase: **2 — Build** (specs `0001`–`0003` Implemented; G2.4–G2.6 remaining for Gate G2).
+**20 met · 5 waived · 15 not met.** Current phase: **3 — Harden** (Gate G2 closed at `d6c92a6`).
 
 | Gate | Met | Waived | Not met |
 | --- | ---: | ---: | ---: |
 | G0 Bootstrap | 9 | 0 | 0 |
 | G1 Foundation | 7 | 3 | 0 |
-| G2 Build | 3 | 0 | 3 |
+| G2 Build | 4 | 2 | 0 |
 | G3 Harden | 0 | 0 | 9 |
 | G4 Release | 0 | 0 | 6 |
 
@@ -65,9 +65,9 @@ Status — ✅ Met · ⚠️ Waived (reason on row) · ❌ Not met.
 | G2.1 | Every in-scope capability's spec Implemented | ✅ Met | Specs `0001`, `0002`, and `0003` marked `Implemented` |
 | G2.2 | Every requirement traced to a passing test | ✅ Met | All 23 requirements (`0001.R1`–`R10`, `0002.R1`–`R6`, `0003.R1`–`R7`) pass in Vitest (`25`) and Playwright (`7`), verified by `./.ai/bin/check` |
 | G2.3 | Spec conformance: no High divergence or overreach | ✅ Met | [`docs/audit/spec-conformance.md`](spec-conformance.md) clean (0 open findings) |
-| G2.4 | Every plan Done or out of scope | ❌ Not met | [`docs/plans/nextjs-rethink.md`](../plans/nextjs-rethink.md) Phase 1–2 done; Phase 3–4 pending |
-| G2.5 | Workflow document per money or state flow | ❌ Not met | Candidate for owner waiver (no money or multi-step state machine in static portfolio) |
-| G2.6 | Build-phase audits: no Critical; High planned | ❌ Not met | Bugs, consistency, frontend, test-coverage, and architecture/modularity re-runs pending for Gate G2 |
+| G2.4 | Every plan Done or out of scope | ⚠️ Waived | [`docs/plans/nextjs-rethink.md`](../plans/nextjs-rethink.md) spans Phases 0–4: Phases 1–2 done; Phases 3–4 run in Phase 3–4 (accepted for G2 by owner) |
+| G2.5 | Workflow document per money or state flow | ⚠️ Waived | Static portfolio has no money movement or multi-step entity lifecycle state machines (`ADR-0001`, `ADR-0002`); waived by owner |
+| G2.6 | Build-phase audits: no Critical; High planned | ✅ Met | Fresh at `d6c92a6` with 0 Critical and 0 High: [`bugs.md`](bugs.md), [`2026-11-28-consistency.md`](../reports/2026-11-28-consistency.md), [`2026-11-28-frontend.md`](../reports/2026-11-28-frontend.md), [`2026-11-28-test-coverage.md`](../reports/2026-11-28-test-coverage.md), [`architecture.md`](architecture.md), [`2026-11-28-modularity-g2.md`](../reports/2026-11-28-modularity-g2.md) (`database-schema` N/A per `ADR-0002`) |
 
 ### G3 — Harden
 
@@ -96,7 +96,7 @@ Status — ✅ Met · ⚠️ Waived (reason on row) · ❌ Not met.
 
 ## Blocked criteria
 
-None. Gate G1 is closed; Phase 2 capability builds (`0001`–`0003`) are active.
+None. Gate G2 is closed; Phase 3 Hardening is active.
 
 ## Backlog
 

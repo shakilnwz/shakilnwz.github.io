@@ -1,6 +1,6 @@
 ## Phase
 
-**Phase 2 — Build.**
+**Phase 3 — Harden.**
 The phases, their gates and what each gate requires are in
 [`docs/conventions/lifecycle.md`](docs/conventions/lifecycle.md); progress against them is tracked
 in [`docs/audit/readiness.md`](docs/audit/readiness.md). Work that belongs to a later phase is not

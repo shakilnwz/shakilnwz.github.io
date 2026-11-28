@@ -12,7 +12,7 @@ Complete architectural, visual, and interactive rethink of `shakilnwz.github.io`
 - Simpler, direct interactions: no bloated drawers, nested modals, or command-palette chrome; direct links, clean pill filters, and click/arrow Skill Timeline stepping.
 - Pure `#000000` dark theme only (`@media print` A4 light sheet strictly for Résumé and Bio-Data), portraits strictly restricted to About / Résumé / Bio-Data, no `"Developer Portfolio"`, em-dashes, or wide-spaced uppercase tracking.
 
-**Status:** **Phase 2 build complete (`0001`–`0003` Implemented).** Gate G2 build-phase audits (`G2.4`–`G2.6`) and Phase 3 Hardening remain before release.
+**Status:** **Phase 2 done (Gate G2 closed at `d6c92a6`).** Phase 3 (Hardening & Living Audits) active.
 
 ---
 
@@ -54,19 +54,26 @@ After completion, branch `nextjs-rethink` delivers a clean TypeScript strict **N
 
 > **Gate closed.** G1 report: [`docs/reports/2026-11-28-gate-G1.md`](../reports/2026-11-28-gate-G1.md)
 
-## Phase 2 — Spec-Driven Capability Build (`G2`) ✅ Capabilities Built (Gate G2 Audits Pending)
+## Phase 2 — Spec-Driven Capability Build (`G2`) ✅ Done
 
 1. ✅ Owner moved specs `0001`, `0002`, and `0003` to `Approved`.
 2. ✅ Wrote `design.md` and ordered `tasks.md` per spec.
 3. ✅ Wrote failing acceptance tests first (`[NNNN.Rn]` in Vitest / `@NNNN.Rn` in Playwright), implemented clean module code across `profile`, `showcase`, `timeline`, `writing`, `inquiry`, and `src/app/`, and verified all unit (`25`) and E2E (`7`) tests pass.
 4. ✅ Ran scoped `spec-conformance` audit (`docs/audit/spec-conformance.md`), marked `0001`–`0003` `Implemented`, and verified `.ai/bin/check` 100% traceability.
+5. ✅ Ran all Gate G2 audits (`bugs`, `consistency`, `frontend`, `test-coverage`, `architecture-conformance`, `modularity`) with 0 Critical/High findings.
 
-**Done when:** `0001`–`0003` reach `Implemented` with full test traceability and green builds (`next build` -> `./out`).
+**Done when:** `0001`–`0003` reach `Implemented` with full test traceability and green builds (`next build` -> `./out`) ✅.
 
-## Phase 3 & 4 — Harden, Merge to `main`, & Deploy (`G3`–`G4`)
+> **Gate closed.** G2 report: [`docs/reports/2026-11-28-gate-G2.md`](../reports/2026-11-28-gate-G2.md)
 
-1. Run G3 living audits (`security`, `bugs`, `performance`, `simplification`, `dead-code`, `naming`, `documentation-drift`, `frontend`), testing `functions/api/contact.js` integration locally via Wrangler/mock, print A4 sheets, `390px` mobile fit, and `WCAG 2.1 AA` keyboard flow.
-2. Execute `phase-gate` (`G4`), retire obsolete Vue artifacts cleanly from `AGENTS.md`/`docs/` if finalized, merge `nextjs-rethink` -> `main`, and verify live Cloudflare Pages deployment.
+## Phase 3 — Harden (`G3`) — In Progress
+
+1. Remediate open Medium/Low findings from G1/G2 (`MD1`, `K1`, `TC1`, `TC2`, `OP1`, `OP3`, `L1`–`L3`, `S1`–`S2`, `DEP1`, `DEP3`).
+2. Run G3 living audits (`security`, `performance`, `simplification`, `dead-code`, `naming`, `complexity`, `documentation-drift`, plus `bugs`, `frontend`, and `operations` re-runs), testing `functions/api/contact.js`, print A4 sheets, `390px` mobile fit, and `WCAG 2.1 AA` keyboard/`axe-core` flow.
+
+## Phase 4 — Release (`G4`)
+
+1. Execute `phase-gate` (`G4`), merge `nextjs-rethink` -> `main`, tag release, and verify live Cloudflare Pages deployment.
 
 **Done when:** Cloudflare Pages serves the audited release from `main` with `0` open Critical/High findings and `G4.1`–`G4.6` closed.
 

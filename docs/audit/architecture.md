@@ -9,7 +9,7 @@ Living record of architecture and coding conformance across `shakilnwz.github.io
 | **Scope** | `src/app/`, `src/modules/{inquiry,profile,showcase,timeline,writing}/`, `src/shared/`, `src/env.ts`, `functions/api/contact.js`, `eslint.config.mjs`, `tsconfig.json`, `next.config.ts`, `tests/arch/conventions.test.ts`. Excluded: inter-module dependency graph (Modularity report), package/CI supply chain (Dependencies report), deploy/runtime config (Operations report). |
 | **Method** | Full read of `src/env.ts`, `src/app/*`, `src/modules/*`, `src/shared/*`, `functions/api/contact.js`, `eslint.config.mjs`, `tsconfig.json`, `next.config.ts`, and `tests/arch/conventions.test.ts`; grep sweep for `process.env`, `console.`, `dangerouslySetInnerHTML`, `eslint-disable`, and `@ts-`; execution of `pnpm lint`, `pnpm format:check`, `pnpm typecheck`, `pnpm test`, `pnpm build`, and `./.ai/bin/check`. |
 | **Verification** | No Critical or High findings identified; all Medium and Low findings re-read directly against `functions/api/contact.js`, `eslint.config.mjs`, `src/shared/stage/stage-canvas-three.tsx`, `src/shared/stage/geometry.ts`, and `src/shared/stage/types.ts` at `d6c368b`. |
-| **Last verified** | 2026-11-28 at `d6c368b` |
+| **Last verified** | 2026-11-28 at `d6c92a6` (G2 re-run) |
 
 ## What "done" means here
 
@@ -24,7 +24,7 @@ Severity — **C**ritical: money, accounts, data or admin surface exposed; produ
 | # | Item | Area | Status |
 | --- | --- | --- | --- |
 | SF1 | `functions/api/contact.js` leaks `err.message`, hand-rolls payloads, and sits outside ESLint/TypeScript | Surfaces / Errors | ✅ Closed — `err.message` removed, `console.error` added, `contact.d.ts` + `[0003.R7]` test added |
-| S1 | Functions exceeding the 50-line size threshold in `src/shared/stage/` | Code shape | ❌ Open (Low) |
+| S1 | Functions exceeding the 50-line size threshold in `src/shared/stage/` and Phase 2 UI render components (`contact-form.tsx`, `resume-sheet.tsx`, `biodata-sheet.tsx`, `skill-timeline.tsx`, `about-view.tsx`, `showcase-gallery.tsx`) | Code shape | ❌ Open (Low) |
 | S2 | Non-null assertion `!` bypassing `noUncheckedIndexedAccess` in stage preset lookup | Code shape | ❌ Open (Low) |
 
 ### Mechanically enforced rules verified passing
@@ -44,8 +44,8 @@ Severity — **C**ritical: money, accounts, data or admin surface exposed; produ
 
 ## S1. Stage Functions Exceed the 50-Line Size Threshold
 
-- **Location:** `src/shared/stage/stage-canvas-three.tsx:40-344`, `src/shared/stage/geometry.ts:166-234`, and `src/shared/stage/geometry.ts:326-398`
-- **Evidence:** `StageCanvasThree` spans 305 lines (including a 298-line `useEffect` body at lines `43-341` setting up WebGL renderer, scene meshes, GLTFLoader, pointer/resize listeners, RAF loop, and disposal). In `src/shared/stage/geometry.ts`, `buildCalibrationRig` is 69 lines (`166-234`) and `applyStageFrame` is 73 lines (`326-398`). `coding.md:168` sets 50 lines as the function-length threshold for splitting or documenting a rationale.
+- **Location:** `src/shared/stage/stage-canvas-three.tsx:40-344`, `src/shared/stage/geometry.ts:166-234`, `src/shared/stage/geometry.ts:326-398`, and Phase 2 UI components (`contact-form.tsx:101-251`, `resume-sheet.tsx:24-237`, `biodata-sheet.tsx:12-185`, `skill-timeline.tsx:31-211`, `about-view.tsx:11-128`, `showcase-gallery.tsx:19-121`)
+- **Evidence:** `StageCanvasThree` spans 305 lines; `buildCalibrationRig` (69 lines) and `applyStageFrame` (73 lines) exceed 50 lines. In Phase 2, six JSX render components also exceed 50 lines while keeping ESLint `complexity <= 10`. `coding.md:168` sets 50 lines as the threshold for splitting or documenting a rationale.
 - **Trigger:** Any future feature modifying WebGL stage choreography or calibration geometry must navigate and edit long multi-responsibility blocks.
 - **Impact:** Code-shape drift under `coding.md` Size and complexity; cyclomatic complexity remains `<= 10` per ESLint, so behaviour is unaffected.
 - **Fix:** Extract helper functions in `src/shared/stage/geometry.ts` (e.g., `createCalibrationRing`, `applyEmblemMotion`) and decompose `StageCanvasThree` setup/listener registration into focused helpers under `src/shared/stage/` when touching stage choreography in Phase 2 (`0001-interactive-stage-and-hero`).
@@ -71,7 +71,7 @@ None.
 ## Not checked
 
 - Server Actions (`'use server'`), Next.js `route.ts` handlers, `src/server/surfaces.ts`, ORM models/queries, and background job queues do not exist in this app because [`ADR-0001`](../adr/0001-nextjs-app-router-rethink.md) adopts static-export Frontend mode (`output: 'export'`) with Cloudflare Pages `functions/api/contact.js`.
-- Module UI components (`src/modules/*/ui/`) are not yet written in Phase 1 (scheduled for Phase 2 under specs `0001`–`0003`) and will be audited when implemented.
+- All Phase 2 module UI components (`src/modules/{inquiry,profile,showcase,timeline,writing}/ui/`) were audited at `d6c92a6` and conform to Server/Client boundaries and `complexity <= 10` (`S1` notes component line counts > 50).
 
 ## Backlog
 
