@@ -1,8 +1,2 @@
-export {
-    type ContactFormValues,
-    ContactFormSchema,
-    type ContactResponse,
-    ContactResponseSchema,
-} from './schemas';
-export { submitContactInquiry } from './transport';
+export { ContactResponseSchema } from './schemas';
 export { ContactForm } from './ui/contact-form';

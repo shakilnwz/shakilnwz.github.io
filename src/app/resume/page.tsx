@@ -1,28 +1,12 @@
 import type { Metadata } from 'next';
-import {
-    getBiodataContent,
-    getResumeContent,
-    ResumeSheet,
-} from '@/modules/profile';
-import { getProjects } from '@/modules/showcase';
-import { SectionFrame } from '@/shared/ui';
+import { ResumeSheet } from '@/modules/profile';
 
 export const metadata: Metadata = {
     title: 'Resume',
+    description:
+        'Printable A4 curriculum vitae for Shakil Nawaz, Frontend Developer at Genforge LLC.',
 };
 
 export default function ResumePage() {
-    const resume = getResumeContent();
-    const biodata = getBiodataContent();
-    const featuredProjects = getProjects().slice(0, 2);
-
-    return (
-        <SectionFrame wide className="print:p-0">
-            <ResumeSheet
-                resume={resume}
-                biodata={biodata}
-                projects={featuredProjects}
-            />
-        </SectionFrame>
-    );
+    return <ResumeSheet />;
 }

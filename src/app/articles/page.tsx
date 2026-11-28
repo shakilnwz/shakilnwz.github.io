@@ -1,33 +1,38 @@
 import type { Metadata } from 'next';
-import { ArticleCard, getArticles } from '@/modules/writing';
-import { SectionFrame } from '@/shared/ui';
+import { FieldNotesList, getWritingEntries } from '@/modules/writing';
 
 export const metadata: Metadata = {
-    title: 'Articles',
+    title: 'Field Notes',
+    description:
+        'Engineering notes on WebGL bundle discipline, typography systems, static Next.js architecture, and modern frontend tooling.',
 };
 
 export default function ArticlesPage() {
-    const articles = getArticles();
+    const entries = getWritingEntries();
 
     return (
-        <SectionFrame wide>
-            <div className="space-y-8 sm:space-y-12">
-                <div className="max-w-2xl space-y-3">
-                    <h1 className="font-sans text-4xl font-semibold tracking-tight text-white sm:text-5xl">
-                        Articles
+        <div className="bg-canvas">
+            <section className="border-border-structural border-b">
+                <div className="mx-auto w-full max-w-[85rem] px-4 py-12 sm:px-8 md:py-16">
+                    <p className="font-technical text-ink-muted text-xs font-medium tracking-[0.09em] uppercase">
+                        04 · FIELD NOTES (
+                        {String(entries.length).padStart(2, '0')} ENTRIES)
+                    </p>
+                    <h1 className="text-ink-primary mt-3 font-sans text-[clamp(2rem,3.6vw,3.25rem)] leading-[1.08] font-semibold tracking-[-0.03em]">
+                        Engineering notes and dispatches.
                     </h1>
-                    <p className="text-ink-muted text-sm leading-relaxed sm:text-base">
-                        Technical write-ups and experiments on front-end build
-                        tooling, styling, and JavaScript runtimes.
+                    <p className="text-ink-secondary mt-4 max-w-2xl text-[clamp(1.0625rem,1.25vw,1.2rem)] leading-[1.6]">
+                        Concise technical write-ups covering bundle benchmarks,
+                        typography constraints, and static-first delivery.
                     </p>
                 </div>
+            </section>
 
-                <div className="space-y-6">
-                    {articles.map((article) => (
-                        <ArticleCard key={article.link} article={article} />
-                    ))}
+            <section>
+                <div className="mx-auto w-full max-w-[85rem] px-4 py-12 sm:px-8">
+                    <FieldNotesList entries={entries} />
                 </div>
-            </div>
-        </SectionFrame>
+            </section>
+        </div>
     );
 }

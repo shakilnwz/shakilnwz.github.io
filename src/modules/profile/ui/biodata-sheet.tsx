@@ -1,185 +1,170 @@
-import Image from 'next/image';
-import avatarFormal from '@/assets/images/avatar-formal.webp';
-import type { BiodataContent } from '@/modules/profile/schemas';
-import { sanitizeExternalHref } from '@/shared/lib/urls';
-import { GlassPanel } from '@/shared/ui';
-import { PrintTrigger } from './print-trigger';
+import { CopyButton, PrintSheet } from '@/shared/ui';
+import { getBiodataContent } from '../data';
 
-type BiodataSheetProps = {
-    biodata: BiodataContent;
-};
-
-export function BiodataSheet({ biodata }: BiodataSheetProps) {
-    const websiteHref = sanitizeExternalHref(biodata.website.url);
+export function BiodataSheet() {
+    const bio = getBiodataContent();
 
     return (
-        <div className="space-y-6 print:space-y-0">
-            <div className="flex flex-wrap items-center justify-between gap-4 print:hidden">
-                <h1 className="font-sans text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-                    Bio-Data
-                </h1>
-                <PrintTrigger />
-            </div>
-
-            <GlassPanel
-                variant="strong"
-                className="space-y-6 p-6 sm:p-8 print:rounded-none print:border-0 print:p-0 print:text-slate-900"
-            >
-                <div className="flex flex-col items-start gap-6 border-b border-white/[0.08] pb-6 sm:flex-row sm:items-center print:flex-row print:border-slate-300">
-                    <div className="border-brand-y/35 bg-base-x relative h-32 w-32 shrink-0 overflow-hidden rounded-2xl border print:border-indigo-900/20 print:bg-slate-100">
-                        <Image
-                            data-testid="formal-portrait"
-                            src={avatarFormal}
-                            alt="Shakil Nawaz"
-                            fill
-                            priority
-                            sizes="128px"
-                            className="object-cover object-top"
-                        />
-                    </div>
-                    <div className="space-y-1.5">
-                        <h2 className="print:text-brand-primary font-sans text-2xl font-bold text-white sm:text-3xl">
-                            {biodata.name}
-                        </h2>
-                        <p className="text-brand-y text-sm font-medium print:text-indigo-900">
-                            {biodata.title}
+        <PrintSheet
+            documentLabel="PROFILE BIO · A4"
+            toolbarExtra={
+                <CopyButton
+                    text={bio.longBio}
+                    label="Copy Plain Bio"
+                    copiedLabel="Bio Copied"
+                    announcedText="Plain text bio copied to clipboard."
+                />
+            }
+        >
+            <header className="border-border-strong border-b pb-4">
+                <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+                    <div>
+                        <p className="font-technical text-ink-muted text-[11px] font-medium tracking-[0.09em] uppercase">
+                            PROFILE &amp; BIO-DATA SHEET
                         </p>
-                        <p className="text-ink-muted max-w-2xl text-xs leading-relaxed print:text-slate-700">
-                            {biodata.bio}
+                        <h1 className="text-ink-primary mt-1 font-sans text-[26px] leading-tight font-bold tracking-[-0.03em] print:text-[19pt]">
+                            {bio.name}
+                        </h1>
+                        <p className="text-ink-secondary text-sm font-medium print:text-[9.5pt]">
+                            {bio.title} · {bio.address.present}
                         </p>
                     </div>
+                    <div className="font-technical text-ink-secondary space-y-0.5 text-xs sm:text-right print:text-[8.25pt]">
+                        <p>{bio.website.label}</p>
+                        <p>{bio.contact.email}</p>
+                        <p>{bio.contact.phone}</p>
+                    </div>
+                </div>
+            </header>
+
+            <section className="print-avoid-break mt-4 space-y-3">
+                <div>
+                    <h2 className="font-technical text-ink-muted text-[11px] font-medium tracking-[0.09em] uppercase print:text-[8pt]">
+                        Short Bio (Speaker / Directory)
+                    </h2>
+                    <p className="text-ink-primary mt-1 text-sm leading-[1.55] print:text-[8.75pt] print:leading-[1.38]">
+                        {bio.shortBio}
+                    </p>
                 </div>
 
-                <div className="grid grid-cols-1 gap-6 md:grid-cols-2 print:grid-cols-2">
-                    <section className="break-inside-avoid space-y-3">
-                        <h3 className="text-brand-x print:text-brand-primary text-sm font-semibold tracking-wide uppercase">
-                            Personal Details
-                        </h3>
-                        <dl className="grid grid-cols-2 gap-y-2 text-xs">
-                            {biodata.personalInfoLabels.map((label, idx) => (
-                                <div key={label} className="contents">
-                                    <dt className="text-ink-muted print:text-slate-600">
-                                        {label}
-                                    </dt>
-                                    <dd className="font-medium text-white print:text-slate-900">
-                                        {biodata.personalInfoRows[idx] ?? ''}
-                                    </dd>
-                                </div>
-                            ))}
-                        </dl>
-                    </section>
+                <div>
+                    <h2 className="font-technical text-ink-muted text-[11px] font-medium tracking-[0.09em] uppercase print:text-[8pt]">
+                        Full Profile Narrative
+                    </h2>
+                    <p className="text-ink-secondary mt-1 text-sm leading-[1.55] print:text-[8.75pt] print:leading-[1.38]">
+                        {bio.longBio}
+                    </p>
+                </div>
+            </section>
 
-                    <section className="break-inside-avoid space-y-3">
-                        <h3 className="text-brand-x print:text-brand-primary text-sm font-semibold tracking-wide uppercase">
-                            Family & Address
-                        </h3>
-                        <dl className="grid grid-cols-2 gap-y-2 text-xs">
-                            <dt className="text-ink-muted print:text-slate-600">
-                                Father
-                            </dt>
-                            <dd className="font-medium text-white print:text-slate-900">
-                                {biodata.family.fatherName}
-                            </dd>
-                            <dt className="text-ink-muted print:text-slate-600">
-                                Mother
-                            </dt>
-                            <dd className="font-medium text-white print:text-slate-900">
-                                {biodata.family.motherName}
-                            </dd>
-                            <dt className="text-ink-muted print:text-slate-600">
-                                Present Address
-                            </dt>
-                            <dd className="font-medium text-white print:text-slate-900">
-                                {biodata.address.present}
-                            </dd>
-                            <dt className="text-ink-muted print:text-slate-600">
-                                Permanent Address
-                            </dt>
-                            <dd className="font-medium text-white print:text-slate-900">
-                                {biodata.address.permanent}
-                            </dd>
-                        </dl>
-                    </section>
-
-                    <section className="break-inside-avoid space-y-3">
-                        <h3 className="text-brand-x print:text-brand-primary text-sm font-semibold tracking-wide uppercase">
-                            Education
-                        </h3>
-                        <ul className="space-y-2 text-xs">
-                            {biodata.education.map((edu) => (
-                                <li key={`${edu.class}-${edu.passYear}`}>
-                                    <strong className="text-white print:text-slate-900">
-                                        {edu.class} - {edu.major} (
-                                        {edu.passYear})
-                                    </strong>
-                                    <p className="text-ink-muted print:text-slate-700">
-                                        {edu.institute}
-                                    </p>
-                                </li>
-                            ))}
-                        </ul>
-                    </section>
-
-                    <section className="break-inside-avoid space-y-3">
-                        <h3 className="text-brand-x print:text-brand-primary text-sm font-semibold tracking-wide uppercase">
-                            Contact
-                        </h3>
-                        <dl className="grid grid-cols-2 gap-y-2 text-xs">
-                            <dt className="text-ink-muted print:text-slate-600">
-                                Email
-                            </dt>
-                            <dd className="font-medium text-white print:text-slate-900">
-                                {biodata.contact.email}
-                            </dd>
-                            <dt className="text-ink-muted print:text-slate-600">
-                                Phone
-                            </dt>
-                            <dd className="font-medium text-white print:text-slate-900">
-                                {biodata.contact.phone}
-                            </dd>
-                            {websiteHref ? (
-                                <>
-                                    <dt className="text-ink-muted print:text-slate-600">
-                                        Website
-                                    </dt>
-                                    <dd className="font-medium text-white print:text-slate-900">
-                                        <a href={websiteHref}>
-                                            {biodata.website.label}
-                                        </a>
-                                    </dd>
-                                </>
-                            ) : null}
-                        </dl>
-                    </section>
+            <section className="print-avoid-break mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2">
+                <div>
+                    <h2 className="font-technical text-ink-muted border-border-structural border-b pb-1 text-[11px] font-medium tracking-[0.09em] uppercase print:text-[8pt]">
+                        Career Snapshot
+                    </h2>
+                    <ul className="mt-2.5 space-y-2 text-xs print:text-[8.25pt]">
+                        {bio.workHistory.map((item) => (
+                            <li key={`${item.company}-${item.startdate}`}>
+                                <p className="text-ink-primary font-medium">
+                                    {item.jobtitle} · {item.company}
+                                </p>
+                                <p className="font-technical text-ink-muted text-[11px]">
+                                    {item.startdate} - {item.enddate} ·{' '}
+                                    {item.location}
+                                </p>
+                            </li>
+                        ))}
+                    </ul>
                 </div>
 
-                <section className="break-inside-avoid space-y-3 border-t border-white/[0.08] pt-5 print:border-slate-300">
-                    <h3 className="text-brand-x print:text-brand-primary text-sm font-semibold tracking-wide uppercase">
-                        Work History
-                    </h3>
-                    <div className="space-y-2.5 text-xs">
-                        {biodata.workHistory.map((item) => (
-                            <div
-                                key={`${item.jobtitle}-${item.startdate}`}
-                                className="flex flex-wrap justify-between gap-2"
-                            >
-                                <div>
-                                    <strong className="text-white print:text-slate-900">
-                                        {item.jobtitle}
-                                    </strong>
-                                    <span className="text-ink-muted print:text-slate-700">
-                                        {' '}
-                                        at {item.company} ({item.location})
-                                    </span>
-                                </div>
-                                <span className="text-ink-muted font-mono print:text-slate-600">
-                                    {item.startdate} - {item.enddate}
-                                </span>
+                <div>
+                    <h2 className="font-technical text-ink-muted border-border-structural border-b pb-1 text-[11px] font-medium tracking-[0.09em] uppercase print:text-[8pt]">
+                        Education
+                    </h2>
+                    <ul className="mt-2.5 space-y-2 text-xs print:text-[8.25pt]">
+                        {bio.education.map((edu) => (
+                            <li key={`${edu.class}-${edu.passYear}`}>
+                                <p className="text-ink-primary font-medium">
+                                    {edu.class} in {edu.major} ({edu.passYear})
+                                </p>
+                                <p className="text-ink-secondary">
+                                    {edu.institute}
+                                </p>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+            </section>
+
+            <section className="print-avoid-break mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2">
+                <div>
+                    <h2 className="font-technical text-ink-muted border-border-structural border-b pb-1 text-[11px] font-medium tracking-[0.09em] uppercase print:text-[8pt]">
+                        Personal &amp; Family Particulars
+                    </h2>
+                    <dl className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1 text-xs print:text-[8.25pt]">
+                        {bio.personalInfo.map((row) => (
+                            <div key={row.label} className="contents">
+                                <dt className="text-ink-muted">{row.label}</dt>
+                                <dd className="text-ink-primary font-medium">
+                                    {row.value}
+                                </dd>
                             </div>
                         ))}
-                    </div>
-                </section>
-            </GlassPanel>
-        </div>
+                        <dt className="text-ink-muted">Father</dt>
+                        <dd className="text-ink-primary font-medium">
+                            {bio.family.fatherName}
+                        </dd>
+                        <dt className="text-ink-muted">Mother</dt>
+                        <dd className="text-ink-primary font-medium">
+                            {bio.family.motherName}
+                        </dd>
+                    </dl>
+                </div>
+
+                <div>
+                    <h2 className="font-technical text-ink-muted border-border-structural border-b pb-1 text-[11px] font-medium tracking-[0.09em] uppercase print:text-[8pt]">
+                        Location &amp; Direct Links
+                    </h2>
+                    <dl className="mt-2 space-y-1.5 text-xs print:text-[8.25pt]">
+                        <div>
+                            <dt className="text-ink-muted inline">Present: </dt>
+                            <dd className="text-ink-primary inline font-medium">
+                                {bio.address.present}
+                            </dd>
+                        </div>
+                        <div>
+                            <dt className="text-ink-muted inline">
+                                Permanent:{' '}
+                            </dt>
+                            <dd className="text-ink-primary inline font-medium">
+                                {bio.address.permanent}
+                            </dd>
+                        </div>
+                        <div>
+                            <dt className="text-ink-muted inline">GitHub: </dt>
+                            <dd className="text-ink-primary inline font-medium">
+                                {bio.contact.github}
+                            </dd>
+                        </div>
+                        <div>
+                            <dt className="text-ink-muted inline">
+                                LinkedIn:{' '}
+                            </dt>
+                            <dd className="text-ink-primary inline font-medium">
+                                {bio.contact.linkedin}
+                            </dd>
+                        </div>
+                        <div>
+                            <dt className="text-ink-muted inline">
+                                WhatsApp:{' '}
+                            </dt>
+                            <dd className="text-ink-primary inline font-medium">
+                                {bio.contact.whatsapp}
+                            </dd>
+                        </div>
+                    </dl>
+                </div>
+            </section>
+        </PrintSheet>
     );
 }

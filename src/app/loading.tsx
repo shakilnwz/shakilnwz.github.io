@@ -3,14 +3,14 @@ export default function Loading() {
         <div
             role="status"
             aria-label="Loading page content"
-            className="mx-auto flex min-h-[60vh] w-full max-w-[1360px] flex-col justify-center gap-6 px-4 py-16 sm:px-8"
+            className="mx-auto flex min-h-[60vh] w-full max-w-[85rem] flex-col justify-center gap-6 px-4 py-16 sm:px-8"
         >
-            <div className="h-10 w-64 animate-pulse rounded-xl bg-white/[0.08]" />
-            <div className="h-5 w-full max-w-xl animate-pulse rounded-lg bg-white/[0.05]" />
+            <div className="bg-recessed h-10 w-64 animate-pulse rounded-[2px]" />
+            <div className="bg-recessed h-5 w-full max-w-xl animate-pulse rounded-[2px]" />
             <div className="grid gap-6 pt-4 sm:grid-cols-2 lg:grid-cols-3">
-                <div className="h-44 animate-pulse rounded-2xl bg-white/[0.05]" />
-                <div className="h-44 animate-pulse rounded-2xl bg-white/[0.05]" />
-                <div className="h-44 animate-pulse rounded-2xl bg-white/[0.05]" />
+                <div className="border-border-structural bg-elevated h-44 animate-pulse border" />
+                <div className="border-border-structural bg-elevated h-44 animate-pulse border" />
+                <div className="border-border-structural bg-elevated h-44 animate-pulse border" />
             </div>
         </div>
     );

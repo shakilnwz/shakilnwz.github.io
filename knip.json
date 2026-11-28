@@ -1,6 +1,6 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
-  "entry": ["src/app/**/*.tsx", "src/app/**/*.ts", "scripts/*.mjs"],
+  "entry": ["src/app/**/*.tsx"],
   "project": ["src/**/*.ts", "src/**/*.tsx", "tests/**/*.ts", "tests/**/*.tsx"],
   "ignoreDependencies": [
     "tailwindcss",

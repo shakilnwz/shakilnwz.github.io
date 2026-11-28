@@ -1,22 +1,78 @@
 import { z } from 'zod';
 import { sanitizeExternalHref } from '@/shared/lib/urls';
 
-export const FOCUS_TRACK_IDS = ['frontend', 'backend', 'wordpress'] as const;
+const safeUrlString = z
+    .string()
+    .url()
+    .refine((value) => sanitizeExternalHref(value) !== null, {
+        message: 'External link must use http or https',
+    });
 
-export const FocusTrackIdSchema = z.enum(FOCUS_TRACK_IDS);
-export type FocusTrackId = z.infer<typeof FocusTrackIdSchema>;
-
-export const FocusTrackSchema = z.object({
-    id: FocusTrackIdSchema,
+export const TelemetryCellSchema = z.object({
+    index: z.string().min(1),
     label: z.string().min(1),
-    headline: z.string().min(1),
-    highlights: z.array(z.string().min(1)).min(1),
-    pulseOrigin: z.tuple([z.number(), z.number()]),
+    value: z.string().min(1),
+    detail: z.string().min(1),
+    liveClock: z.boolean().optional(),
 });
 
-export type FocusTrack = z.infer<typeof FocusTrackSchema>;
+export type TelemetryCell = z.infer<typeof TelemetryCellSchema>;
 
-export const ResumeEducationSchema = z.object({
+export const CapabilityItemSchema = z.object({
+    index: z.string().min(1),
+    title: z.string().min(1),
+    stack: z.string().min(1),
+    standard: z.string().min(1),
+});
+
+export type CapabilityItem = z.infer<typeof CapabilityItemSchema>;
+
+export const CareerTrajectoryRowSchema = z.object({
+    period: z.string().min(1),
+    role: z.string().min(1),
+    organization: z.string().min(1),
+    location: z.string().min(1),
+    summary: z.string().min(1),
+});
+
+export type CareerTrajectoryRow = z.infer<typeof CareerTrajectoryRowSchema>;
+
+export const OperatingPrincipleSchema = z.object({
+    index: z.string().min(1),
+    title: z.string().min(1),
+    rationale: z.string().min(1),
+});
+
+export type OperatingPrinciple = z.infer<typeof OperatingPrincipleSchema>;
+
+export const ProfileOverviewSchema = z.object({
+    name: z.string().min(1),
+    role: z.string().min(1),
+    location: z.string().min(1),
+    email: z.string().email(),
+    website: z.object({
+        label: z.string().min(1),
+        url: safeUrlString,
+    }),
+    github: z.object({
+        label: z.string().min(1),
+        url: safeUrlString,
+    }),
+    linkedin: z.object({
+        label: z.string().min(1),
+        url: safeUrlString,
+    }),
+    heroKicker: z.string().min(1),
+    heroHeadline: z.string().min(1),
+    heroLead: z.string().min(1),
+    responseExpectation: z.string().min(1),
+    aboutLead: z.string().min(1),
+    aboutNarrative: z.array(z.string().min(1)).min(1),
+});
+
+export type ProfileOverview = z.infer<typeof ProfileOverviewSchema>;
+
+const ResumeEducationSchema = z.object({
     class: z.string().min(1),
     major: z.string().min(1),
     institute: z.string().min(1),
@@ -24,12 +80,12 @@ export const ResumeEducationSchema = z.object({
     result: z.string(),
 });
 
-export const ResumeLanguageSchema = z.object({
+const ResumeLanguageSchema = z.object({
     name: z.string().min(1),
     fluency: z.string().min(1),
 });
 
-export const ResumeWorkSchema = z.object({
+const ResumeWorkSchema = z.object({
     jobtitle: z.string().min(1),
     company: z.string().min(1),
     location: z.string().min(1),
@@ -39,6 +95,7 @@ export const ResumeWorkSchema = z.object({
 });
 
 export const ResumeContentSchema = z.object({
+    summary: z.string().min(1),
     skills: z.array(z.string().min(1)),
     interests: z.array(z.string().min(1)),
     education: z.array(ResumeEducationSchema),
@@ -48,13 +105,6 @@ export const ResumeContentSchema = z.object({
 
 export type ResumeContent = z.infer<typeof ResumeContentSchema>;
 
-const safeUrlString = z
-    .string()
-    .url()
-    .refine((value) => sanitizeExternalHref(value) !== null, {
-        message: 'External link must use http or https',
-    });
-
 export const BiodataContentSchema = z.object({
     name: z.string().min(1),
     title: z.string().min(1),
@@ -62,9 +112,14 @@ export const BiodataContentSchema = z.object({
         label: z.string().min(1),
         url: safeUrlString,
     }),
-    bio: z.string().min(1),
-    personalInfoLabels: z.array(z.string().min(1)),
-    personalInfoRows: z.array(z.string().min(1)),
+    shortBio: z.string().min(1),
+    longBio: z.string().min(1),
+    personalInfo: z.array(
+        z.object({
+            label: z.string().min(1),
+            value: z.string().min(1),
+        })
+    ),
     family: z.object({
         fatherName: z.string().min(1),
         motherName: z.string().min(1),
@@ -82,8 +137,6 @@ export const BiodataContentSchema = z.object({
         linkedinUrl: safeUrlString,
         github: z.string().min(1),
         githubUrl: safeUrlString,
-        discord: z.string().min(1),
-        discordUrl: safeUrlString,
     }),
     education: z.array(
         z.object({

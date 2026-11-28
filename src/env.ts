@@ -1,15 +1,15 @@
 import { z } from 'zod';
 
-export const EnvSchema = z.object({
+const EnvSchema = z.object({
     NEXT_PUBLIC_SITE_URL: z
         .string()
         .url()
         .default('https://shakilnwz.pages.dev'),
 });
 
-export type AppEnv = Readonly<z.infer<typeof EnvSchema>>;
+type AppEnv = Readonly<z.infer<typeof EnvSchema>>;
 
-export function parseEnv(raw: Record<string, string | undefined>): AppEnv {
+function parseEnv(raw: Record<string, string | undefined>): AppEnv {
     const parsed = EnvSchema.safeParse({
         NEXT_PUBLIC_SITE_URL: raw.NEXT_PUBLIC_SITE_URL || undefined,
     });
