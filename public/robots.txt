@@ -2,7 +2,7 @@
 # Robots.txt for Shakil Nawaz
 # Website: https://shakilnwz.pages.dev/
 # Author: Shakil Nawaz
-# Role: Full-Stack Software Engineer
+# Role: Frontend & Design Engineer
 # Contact: shakilnwz@gmail.com
 # GitHub: https://github.com/shakilnwz
 # LinkedIn: https://www.linkedin.com/in/shakilnwz

@@ -3,7 +3,7 @@ export default function Loading() {
         <div
             role="status"
             aria-label="Loading page content"
-            className="mx-auto flex min-h-[60vh] w-full max-w-[85rem] flex-col justify-center gap-6 px-4 py-16 sm:px-8"
+            className="mx-auto flex min-h-screen w-full max-w-[85rem] flex-col justify-center gap-6 px-4 py-16 sm:px-8"
         >
             <div className="bg-recessed h-10 w-64 animate-pulse rounded-[2px]" />
             <div className="bg-recessed h-5 w-full max-w-xl animate-pulse rounded-[2px]" />

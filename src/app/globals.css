@@ -115,6 +115,11 @@
             break-inside: avoid;
             page-break-inside: avoid;
         }
+
+        .route-transition {
+            animation: none !important;
+            transform: none !important;
+        }
     }
 }
 

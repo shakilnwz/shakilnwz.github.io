@@ -77,7 +77,7 @@ export function HarmonicStaticFallback({
                 </svg>
             </div>
 
-            <div className="border-border-structural flex h-8 items-center justify-between border-t px-4">
+            <div className="border-border-structural flex h-9 items-center justify-between border-t px-4">
                 <span className="font-technical text-ink-muted text-[11px] tracking-[0.08em] uppercase">
                     {active.label}
                 </span>

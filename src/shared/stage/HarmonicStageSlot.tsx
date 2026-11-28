@@ -1,6 +1,7 @@
 'use client';
 
 import dynamic from 'next/dynamic';
+import { Suspense } from 'react';
 import { HarmonicStaticFallback } from './HarmonicStaticFallback';
 
 const DynamicHarmonicStage = dynamic(
@@ -12,5 +13,9 @@ const DynamicHarmonicStage = dynamic(
 );
 
 export function HarmonicStageSlot() {
-    return <DynamicHarmonicStage />;
+    return (
+        <Suspense fallback={<HarmonicStaticFallback />}>
+            <DynamicHarmonicStage />
+        </Suspense>
+    );
 }

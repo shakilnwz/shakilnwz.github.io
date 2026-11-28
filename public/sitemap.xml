@@ -25,6 +25,24 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://shakilnwz.pages.dev/articles/dropping-react-three-fiber-for-vanilla-threejs</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://shakilnwz.pages.dev/articles/typographic-precision-without-monospace</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://shakilnwz.pages.dev/articles/static-nextjs-16-cloudflare-pages-functions</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://shakilnwz.pages.dev/resume</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
