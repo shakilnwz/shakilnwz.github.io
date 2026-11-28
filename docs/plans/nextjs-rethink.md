@@ -12,7 +12,7 @@ Complete architectural, visual, and interactive rethink of `shakilnwz.github.io`
 - Simpler, direct interactions: no bloated drawers, nested modals, or command-palette chrome; direct links, clean pill filters, and click/arrow Skill Timeline stepping.
 - Pure `#000000` dark theme only (`@media print` A4 light sheet strictly for Résumé and Bio-Data), portraits strictly restricted to About / Résumé / Bio-Data, no `"Developer Portfolio"`, em-dashes, or wide-spaced uppercase tracking.
 
-**Status:** **Phase 2 done (Gate G2 closed at `d6c92a6`).** Phase 3 (Hardening & Living Audits) active.
+**Status:** **Phases 0–3 done (Gates G0–G3 closed at `81716ad`).** Phase 4 (Release) active.
 
 ---
 
@@ -66,23 +66,30 @@ After completion, branch `nextjs-rethink` delivers a clean TypeScript strict **N
 
 > **Gate closed.** G2 report: [`docs/reports/2026-11-28-gate-G2.md`](../reports/2026-11-28-gate-G2.md)
 
-## Phase 3 — Harden (`G3`) — In Progress
+## Phase 3 — Harden (`G3`) ✅ Done
 
-1. Remediate open Medium/Low findings from G1/G2 (`MD1`, `K1`, `TC1`, `TC2`, `OP1`, `OP3`, `L1`–`L3`, `S1`–`S2`, `DEP1`, `DEP3`).
-2. Run G3 living audits (`security`, `performance`, `simplification`, `dead-code`, `naming`, `complexity`, `documentation-drift`, plus `bugs`, `frontend`, and `operations` re-runs), testing `functions/api/contact.js`, print A4 sheets, `390px` mobile fit, and `WCAG 2.1 AA` keyboard/`axe-core` flow.
+1. ✅ Remediated open Medium/Low findings (`MD1`, `K1`, `TC1`, `TC2`, `OP1`, `OP3`, `L1`–`L3`, `S2`, `DEP3`) in commit `8d8a62c`.
+2. ✅ Ran all G3 living audits (`security`, `performance`, `simplification`, `dead-code-and-weight`, `naming`, `complexity-and-size`, `documentation-drift`, plus `bugs` and `operations` re-runs) with `0` Critical/High findings; `G3.9` owner-waived and `DC1`/`DC2`/`S1`/`S2`/`M1`/`L1`/`TC3` accepted in backlog.
+
+> **Gate closed.** G3 report: [`docs/reports/2026-11-28-gate-G3.md`](../reports/2026-11-28-gate-G3.md)
 
 ## Phase 4 — Release (`G4`)
 
-1. Execute `phase-gate` (`G4`), merge `nextjs-rethink` -> `main`, tag release, and verify live Cloudflare Pages deployment.
+1. Release candidate audit (`phase-gate` `G4`) across `0001-interactive-stage-and-hero`, `0002-interactive-showcase-and-timeline`, and `0003-profile-contact-and-credentials` (all `Implemented`).
+2. Verify production configuration (`output: 'export'`, Cloudflare Pages `RESEND_API_KEY`/`TO_EMAIL`/`FROM_EMAIL`, `public/_headers`), rollback readiness (`G4.4`), and release notes (`G4.3`).
+3. With owner sign-off: merge `nextjs-rethink` -> `main`, tag the release (`G4.6`), set `AGENTS.md` to **Phase 4 — Released**, and verify live Cloudflare Pages deployment.
 
-**Done when:** Cloudflare Pages serves the audited release from `main` with `0` open Critical/High findings and `G4.1`–`G4.6` closed.
+**Done when:** Cloudflare Pages serves the audited release from `main`, the release commit is tagged, and `G4.1`–`G4.6` close.
 
 ## Risk and rollback
 
-- **R3F vs Three.js runtime bundle surprises:** Dual benchmarking behind `src/shared/stage/` guarantees data-driven selection before capability feature freeze.
-- **Next.js static export + `next/image`:** Configure `images: { unoptimized: true }` for `output: 'export'` while retaining crisp `.webp` assets.
-- **Cloudflare Pages + `/api/contact`:** Preserving root `functions/api/contact.js` alongside static `./out` deploy avoids rewriting working Resend mail logic; verify locally with Cloudflare Pages emulation before merge.
-- **Rollback:** All work remains in `nextjs-rethink` until final verified merge to `main`.
+- **R3F vs Three.js runtime bundle surprises:** Resolved by empirical bundle benchmark (`three` retained, ~101 KB gz lighter).
+- **Next.js static export + `next/image`:** `images: { unoptimized: true }` configured in `next.config.ts` alongside `output: 'export'`.
+- **Cloudflare Pages + `/api/contact`:** Root `functions/api/contact.js` handles `POST /api/contact` via Cloudflare runtime `context.env.RESEND_API_KEY`; non-object/null JSON bodies guarded (`400`).
+- **Rollback (`G4.4`):** Because there is no database, queue, or schema migration (`ADR-0002`), rollback is instant and stateless:
+  1. **Cloudflare Pages dashboard (zero rebuild delay):** Select the prior `main` deployment in Cloudflare Pages **Deployments** and click **Rollback to this deployment** (reverts both static `./out` and `functions/api/contact.js` atomically).
+  2. **Git rollback (`main`):** Run `git revert -m 1 <release-merge-commit>` on `main` and push; Cloudflare Pages rebuilds the previous revision cleanly with `0` data migrations to reverse.
+  3. **Cache invalidation note:** Static assets under `/_next/static/*` are content-hashed per build and immutable (`public/_headers`), so rolled-back HTML references the prior hashed chunks immediately without stale JS conflicts.
 
 ## Out of scope
 

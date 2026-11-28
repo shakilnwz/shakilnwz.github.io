@@ -4,7 +4,7 @@
 
 ## Overview
 
-The redesigned portfolio on branch `nextjs-rethink` presents Shakil Nawaz's shipped projects, chronological skill milestones, writing links, and printable credentials via interactive 3D graphics and frosted pure-black UI deployed on Cloudflare Pages.
+The portfolio presents Shakil Nawaz's shipped projects, chronological skill milestones, writing links, and printable credentials via interactive 3D graphics and frosted pure-black UI deployed on Cloudflare Pages.
 
 ```mermaid
 flowchart LR

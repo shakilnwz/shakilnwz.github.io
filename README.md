@@ -38,3 +38,9 @@ Run quality gates and tests:
 ```sh
 pnpm lint && pnpm format:check && pnpm typecheck && pnpm test && ./.ai/bin/check
 ```
+
+## Deployment & Rollback
+
+- **Platform:** Cloudflare Pages (auto-deploys on push to `main` using `pnpm build`, output directory `out`, alongside `functions/api/contact.js`).
+- **Environment variables:** `NEXT_PUBLIC_SITE_URL` (public canonical URL; defaults to `https://shakilnwz.pages.dev`); server-only Cloudflare Pages secrets `RESEND_API_KEY`, `TO_EMAIL`, and `FROM_EMAIL` (never prefixed with `NEXT_PUBLIC_`).
+- **Rollback:** Stateless static export + Edge Function (`0` databases or migrations). Either use **Rollback to this deployment** in Cloudflare Pages, or run `git revert <commit>` on `main` and push.
