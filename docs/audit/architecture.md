@@ -19,11 +19,11 @@ Severity — **C**ritical: money, accounts, data or admin surface exposed; produ
 
 ## Status
 
-**0 closed · 3 open** — 0 Critical · 0 High · 1 Medium · 2 Low open.
+**1 closed · 2 open** — 0 Critical · 0 High · 0 Medium · 2 Low open.
 
 | # | Item | Area | Status |
 | --- | --- | --- | --- |
-| SF1 | `functions/api/contact.js` leaks `err.message`, hand-rolls payloads, and sits outside ESLint/TypeScript | Surfaces / Errors | ❌ Open (Medium) |
+| SF1 | `functions/api/contact.js` leaks `err.message`, hand-rolls payloads, and sits outside ESLint/TypeScript | Surfaces / Errors | ✅ Closed — `err.message` removed, `console.error` added, `contact.d.ts` + `[0003.R7]` test added |
 | S1 | Functions exceeding the 50-line size threshold in `src/shared/stage/` | Code shape | ❌ Open (Low) |
 | S2 | Non-null assertion `!` bypassing `noUncheckedIndexedAccess` in stage preset lookup | Code shape | ❌ Open (Low) |
 

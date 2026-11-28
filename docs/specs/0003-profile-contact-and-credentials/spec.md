@@ -1,9 +1,9 @@
 # 0003: Profile, Printable Credentials, and Accessible Inquiry
 
-- **Status:** Approved
+- **Status:** Implemented
 - **Owner:** Shakil Nawaz
 - **App(s) / module(s):** About Profile, Credential Sheets (Résumé & Bio-Data), Articles List, Inquiry Form
-- **Design:** to be drafted after owner approval
+- **Design:** [`design.md`](design.md)
 - **Acceptance scenarios:** below
 - **Related:** [`Next.js Rethink Plan`](../../plans/nextjs-rethink.md) · [`Glossary`](../../reference/glossary.md)
 

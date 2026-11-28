@@ -1,9 +1,9 @@
 # 0001: Interactive Stage and Landing Experience
 
-- **Status:** Approved
+- **Status:** Implemented
 - **Owner:** Shakil Nawaz
 - **App(s) / module(s):** Landing Canvas, Identity Bar, Emblem & 3D Mark Stage
-- **Design:** to be drafted after owner approval
+- **Design:** [`design.md`](design.md)
 - **Acceptance scenarios:** below
 - **Related:** [`Next.js Rethink Plan`](../../plans/nextjs-rethink.md) · [`Glossary`](../../reference/glossary.md)
 

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { BiodataSheet, getBiodataContent } from '@/modules/profile';
 import { SectionFrame } from '@/shared/ui';
 
 export const metadata: Metadata = {
@@ -6,12 +7,11 @@ export const metadata: Metadata = {
 };
 
 export default function BioPage() {
+    const biodata = getBiodataContent();
+
     return (
-        <SectionFrame
-            title="Biodata"
-            subtitle="Personal and educational overview."
-        >
-            <h1 className="sr-only">Biodata</h1>
+        <SectionFrame wide className="print:p-0">
+            <BiodataSheet biodata={biodata} />
         </SectionFrame>
     );
 }

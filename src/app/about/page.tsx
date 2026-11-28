@@ -1,4 +1,9 @@
 import type { Metadata } from 'next';
+import {
+    AboutView,
+    getBiodataContent,
+    getResumeContent,
+} from '@/modules/profile';
 import { SectionFrame } from '@/shared/ui';
 
 export const metadata: Metadata = {
@@ -6,12 +11,12 @@ export const metadata: Metadata = {
 };
 
 export default function AboutPage() {
+    const biodata = getBiodataContent();
+    const resume = getResumeContent();
+
     return (
-        <SectionFrame
-            title="About"
-            subtitle="Background, engineering ethos, and focus."
-        >
-            <h1 className="sr-only">About</h1>
+        <SectionFrame wide>
+            <AboutView biodata={biodata} resume={resume} />
         </SectionFrame>
     );
 }

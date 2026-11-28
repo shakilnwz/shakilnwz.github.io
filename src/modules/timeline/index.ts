@@ -6,3 +6,4 @@ export {
     MilestoneKeySchema,
     MilestoneSchema,
 } from './schemas';
+export { SkillTimeline } from './ui/skill-timeline';

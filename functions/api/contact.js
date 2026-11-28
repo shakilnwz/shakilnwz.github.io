@@ -13,23 +13,27 @@ export async function onRequestPost(context) {
         const body = await request.json();
         const { name, email, message } = body;
 
-        if (!name || !name.trim()) {
+        const trimmedName = typeof name === "string" ? name.trim() : "";
+        const trimmedEmail = typeof email === "string" ? email.trim() : "";
+        const trimmedMessage = typeof message === "string" ? message.trim() : "";
+
+        if (trimmedName.length < 2 || trimmedName.length > 120) {
             return new Response(
-                JSON.stringify({ error: "Name is required." }),
+                JSON.stringify({ error: "Name must be between 2 and 120 characters." }),
                 { status: 400, headers: { "Content-Type": "application/json" } }
             );
         }
 
-        if (!email || !email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+        if (!trimmedEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
             return new Response(
                 JSON.stringify({ error: "A valid email address is required." }),
                 { status: 400, headers: { "Content-Type": "application/json" } }
             );
         }
 
-        if (!message || !message.trim()) {
+        if (trimmedMessage.length < 10 || trimmedMessage.length > 2000) {
             return new Response(
-                JSON.stringify({ error: "Message cannot be empty." }),
+                JSON.stringify({ error: "Message must be between 10 and 2000 characters." }),
                 { status: 400, headers: { "Content-Type": "application/json" } }
             );
         }
@@ -86,8 +90,9 @@ export async function onRequestPost(context) {
             { status: 200, headers: { "Content-Type": "application/json" } }
         );
     } catch (err) {
+        console.error("Contact relay error:", err);
         return new Response(
-            JSON.stringify({ error: err.message || "An unexpected error occurred." }),
+            JSON.stringify({ error: "An unexpected error occurred." }),
             { status: 500, headers: { "Content-Type": "application/json" } }
         );
     }

@@ -58,7 +58,7 @@
         font-family: var(--font-body);
         background-color: #000000;
         color: #ffffff;
-        overflow-x: hidden;
+        overflow-x: clip;
     }
 
     ::selection {
@@ -79,6 +79,11 @@
     }
 
     @media print {
+        @page {
+            size: A4;
+            margin: 12mm;
+        }
+
         :root {
             color-scheme: light;
             --color-brand-x: #0e2f73;

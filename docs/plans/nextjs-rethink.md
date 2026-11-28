@@ -12,7 +12,7 @@ Complete architectural, visual, and interactive rethink of `shakilnwz.github.io`
 - Simpler, direct interactions: no bloated drawers, nested modals, or command-palette chrome; direct links, clean pill filters, and click/arrow Skill Timeline stepping.
 - Pure `#000000` dark theme only (`@media print` A4 light sheet strictly for Résumé and Bio-Data), portraits strictly restricted to About / Résumé / Bio-Data, no `"Developer Portfolio"`, em-dashes, or wide-spaced uppercase tracking.
 
-**Status:** **Phase 1 done (Gate G1 closed at `d6c368b`).** Phase 2 (Spec-Driven Capability Build) active for Approved specs `0001`–`0003`.
+**Status:** **Phase 2 build complete (`0001`–`0003` Implemented).** Gate G2 build-phase audits (`G2.4`–`G2.6`) and Phase 3 Hardening remain before release.
 
 ---
 
@@ -54,12 +54,12 @@ After completion, branch `nextjs-rethink` delivers a clean TypeScript strict **N
 
 > **Gate closed.** G1 report: [`docs/reports/2026-11-28-gate-G1.md`](../reports/2026-11-28-gate-G1.md)
 
-## Phase 2 — Spec-Driven Capability Build (`G2`) — In Progress
+## Phase 2 — Spec-Driven Capability Build (`G2`) ✅ Capabilities Built (Gate G2 Audits Pending)
 
 1. ✅ Owner moved specs `0001`, `0002`, and `0003` to `Approved`.
-2. Write `design.md` (where multi-module/contract applies) and ordered `tasks.md` per spec.
-3. For every requirement `NNNN.Rn`: write failing test first (`[NNNN.Rn]` in Vitest / `@NNNN.Rn` in Playwright), implement clean module code, and verify tests pass.
-4. Run `spec-conformance` audit per spec, close findings, mark specs `Implemented`, verify `.ai/bin/check` 100% traceability.
+2. ✅ Wrote `design.md` and ordered `tasks.md` per spec.
+3. ✅ Wrote failing acceptance tests first (`[NNNN.Rn]` in Vitest / `@NNNN.Rn` in Playwright), implemented clean module code across `profile`, `showcase`, `timeline`, `writing`, `inquiry`, and `src/app/`, and verified all unit (`25`) and E2E (`7`) tests pass.
+4. ✅ Ran scoped `spec-conformance` audit (`docs/audit/spec-conformance.md`), marked `0001`–`0003` `Implemented`, and verified `.ai/bin/check` 100% traceability.
 
 **Done when:** `0001`–`0003` reach `Implemented` with full test traceability and green builds (`next build` -> `./out`).
 

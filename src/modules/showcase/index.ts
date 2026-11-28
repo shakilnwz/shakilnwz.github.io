@@ -8,3 +8,5 @@ export {
     type ProjectThumbnail,
     ProjectThumbnailSchema,
 } from './schemas';
+export { ProjectCard } from './ui/project-card';
+export { ShowcaseGallery } from './ui/showcase-gallery';

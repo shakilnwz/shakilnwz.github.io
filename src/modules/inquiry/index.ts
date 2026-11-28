@@ -5,3 +5,4 @@ export {
     ContactResponseSchema,
 } from './schemas';
 export { submitContactInquiry } from './transport';
+export { ContactForm } from './ui/contact-form';

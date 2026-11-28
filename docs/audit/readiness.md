@@ -19,13 +19,13 @@ Status — ✅ Met · ⚠️ Waived (reason on row) · ❌ Not met.
 
 ## Status
 
-**16 met · 3 waived · 21 not met.** Current phase: **2 — Build** (Gate G1 closed at `d6c368b`).
+**19 met · 3 waived · 18 not met.** Current phase: **2 — Build** (specs `0001`–`0003` Implemented; G2.4–G2.6 remaining for Gate G2).
 
 | Gate | Met | Waived | Not met |
 | --- | ---: | ---: | ---: |
 | G0 Bootstrap | 9 | 0 | 0 |
 | G1 Foundation | 7 | 3 | 0 |
-| G2 Build | 0 | 0 | 6 |
+| G2 Build | 3 | 0 | 3 |
 | G3 Harden | 0 | 0 | 9 |
 | G4 Release | 0 | 0 | 6 |
 
@@ -62,12 +62,12 @@ Status — ✅ Met · ⚠️ Waived (reason on row) · ❌ Not met.
 
 | ID | Criterion | Status | Evidence / blocking reason |
 | --- | --- | --- | --- |
-| G2.1 | Every in-scope capability's spec Implemented | ❌ Not met | `0001`–`0003` Approved; implementation scheduled Phase 2 |
-| G2.2 | Every requirement traced to a passing test | ❌ Not met | Pending Phase 2 |
-| G2.3 | Spec conformance: no High divergence or overreach | ❌ Not met | Pending Phase 2 |
-| G2.4 | Every plan Done or out of scope | ❌ Not met | [`docs/plans/nextjs-rethink.md`](../plans/nextjs-rethink.md) Phase 1 done; Phase 2–4 pending |
-| G2.5 | Workflow document per money or state flow | ❌ Not met | Pending Phase 2 |
-| G2.6 | Build-phase audits: no Critical; High planned | ❌ Not met | Pending Phase 2 |
+| G2.1 | Every in-scope capability's spec Implemented | ✅ Met | Specs `0001`, `0002`, and `0003` marked `Implemented` |
+| G2.2 | Every requirement traced to a passing test | ✅ Met | All 23 requirements (`0001.R1`–`R10`, `0002.R1`–`R6`, `0003.R1`–`R7`) pass in Vitest (`25`) and Playwright (`7`), verified by `./.ai/bin/check` |
+| G2.3 | Spec conformance: no High divergence or overreach | ✅ Met | [`docs/audit/spec-conformance.md`](spec-conformance.md) clean (0 open findings) |
+| G2.4 | Every plan Done or out of scope | ❌ Not met | [`docs/plans/nextjs-rethink.md`](../plans/nextjs-rethink.md) Phase 1–2 done; Phase 3–4 pending |
+| G2.5 | Workflow document per money or state flow | ❌ Not met | Candidate for owner waiver (no money or multi-step state machine in static portfolio) |
+| G2.6 | Build-phase audits: no Critical; High planned | ❌ Not met | Bugs, consistency, frontend, test-coverage, and architecture/modularity re-runs pending for Gate G2 |
 
 ### G3 — Harden
 

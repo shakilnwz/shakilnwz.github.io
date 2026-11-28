@@ -11,6 +11,7 @@ type ProvidersProps = {
 
 export function Providers({ children }: ProvidersProps) {
     const pathname = usePathname();
+    const prevPathnameRef = useRef(pathname);
     const smootherRef = useRef<ScrollSmoother | null>(null);
 
     useEffect(() => {
@@ -34,6 +35,9 @@ export function Providers({ children }: ProvidersProps) {
     }, []);
 
     useEffect(() => {
+        if (prevPathnameRef.current === pathname) return;
+        prevPathnameRef.current = pathname;
+
         if (smootherRef.current) {
             smootherRef.current.scrollTop(0);
         } else {
