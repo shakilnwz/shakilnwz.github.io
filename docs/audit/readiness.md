@@ -6,7 +6,7 @@ changes rather than a note being appended. The criteria themselves are defined t
 only tracks them. Paths are relative to the project root.
 
 **Opened:** 2026-11-28 (branch `nextjs-rethink` off commit `9640818`)
-**Last verified:** `2026-11-28` ([G2 gate report](../reports/2026-11-28-gate-G2.md) at `d6c92a6`)
+**Last verified:** `2026-11-28` ([G3 gate report](../reports/2026-11-28-gate-G3.md) at `8d8a62c`)
 
 ## What "met" means here
 
@@ -19,14 +19,14 @@ Status — ✅ Met · ⚠️ Waived (reason on row) · ❌ Not met.
 
 ## Status
 
-**20 met · 5 waived · 15 not met.** Current phase: **3 — Harden** (Gate G2 closed at `d6c92a6`).
+**28 met · 6 waived · 6 not met.** Current phase: **4 — Release** (Gate G3 closed on `8d8a62c`; Phase 4 release criteria open).
 
 | Gate | Met | Waived | Not met |
 | --- | ---: | ---: | ---: |
 | G0 Bootstrap | 9 | 0 | 0 |
 | G1 Foundation | 7 | 3 | 0 |
 | G2 Build | 4 | 2 | 0 |
-| G3 Harden | 0 | 0 | 9 |
+| G3 Harden | 8 | 1 | 0 |
 | G4 Release | 0 | 0 | 6 |
 
 ### G0 — Bootstrap
@@ -73,15 +73,15 @@ Status — ✅ Met · ⚠️ Waived (reason on row) · ❌ Not met.
 
 | ID | Criterion | Status | Evidence / blocking reason |
 | --- | --- | --- | --- |
-| G3.1 | Security: no open Critical/High | ❌ Not met | — |
-| G3.2 | Bugs: no open Critical/High | ❌ Not met | — |
-| G3.3 | Performance: no High; money paths indexed; spec budgets met | ❌ Not met | — |
-| G3.4 | Simplification, dead code, complexity: fixed or backlogged | ❌ Not met | — |
-| G3.5 | Naming and consistency: no High; Medium fixed or backlogged | ❌ Not met | — |
-| G3.6 | Modularity: no cycle, undeclared seam or level breach | ❌ Not met | — |
-| G3.7 | Documentation drift: no open High | ❌ Not met | — |
-| G3.8 | Frontend: no open High on a11y, i18n, console | ❌ Not met | — |
-| G3.9 | Backups restored once; monitoring; runbook | ❌ Not met | — |
+| G3.1 | Security: no open Critical/High | ✅ Met | [`docs/audit/security.md`](security.md) at `8d8a62c`: 0 Critical, 0 High (`M1`, `L1` backlogged) |
+| G3.2 | Bugs: no open Critical/High | ✅ Met | [`docs/audit/bugs.md`](bugs.md) at `8d8a62c`: 0 open (`L1`–`L3` fixed and tested) |
+| G3.3 | Performance: no High; money paths indexed; spec budgets met | ✅ Met | [`2026-11-28-performance.md`](../reports/2026-11-28-performance.md) at `8d8a62c`: 0 High; static export `3.5 MB`, Three.js code-split |
+| G3.4 | Simplification, dead code, complexity: fixed or backlogged | ✅ Met | [`2026-11-28-simplification.md`](../reports/2026-11-28-simplification.md), [`2026-11-28-dead-code-and-weight.md`](../reports/2026-11-28-dead-code-and-weight.md), [`2026-11-28-complexity-and-size.md`](../reports/2026-11-28-complexity-and-size.md): 0 CC > 10; open Low items backlogged below |
+| G3.5 | Naming and consistency: no High; Medium fixed or backlogged | ✅ Met | [`2026-11-28-naming.md`](../reports/2026-11-28-naming.md) & [`2026-11-28-consistency.md`](../reports/2026-11-28-consistency.md): 0 High; `K1` fixed (`roving-index.ts`) |
+| G3.6 | Modularity: no cycle, undeclared seam or level breach | ✅ Met | [`2026-11-28-modularity-g2.md`](../reports/2026-11-28-modularity-g2.md) + `eslint.config.mjs` `internalPath: 'index.ts'` at `8d8a62c` |
+| G3.7 | Documentation drift: no open High | ✅ Met | [`2026-11-28-documentation-drift.md`](../reports/2026-11-28-documentation-drift.md) at `8d8a62c`: 0 High (`README.md` aligned) |
+| G3.8 | Frontend: no open High on a11y, i18n, console | ✅ Met | [`2026-11-28-frontend.md`](../reports/2026-11-28-frontend.md) + Playwright `7/7` clean at `8d8a62c` |
+| G3.9 | Backups restored once; monitoring; runbook | ⚠️ Waived | [`2026-11-28-operations-g3.md`](../reports/2026-11-28-operations-g3.md) at `8d8a62c`: 0 High; static Git-backed site has no database, queue, or scheduler (`ADR-0002`); deploy rollback covered by `G4.4`. Waived by owner |
 
 ### G4 — Release
 
@@ -96,9 +96,13 @@ Status — ✅ Met · ⚠️ Waived (reason on row) · ❌ Not met.
 
 ## Blocked criteria
 
-None. Gate G2 is closed; Phase 3 Hardening is active.
+None. Gates `G0`–`G3` are closed; **Phase 4 — Release** is now active.
 
 ## Backlog
 
 | Item | Area | Note |
 | --- | --- | --- |
+| `DC1` (`10.17 MB` unused `src/assets/` binaries) | Dead code & weight | Retained on `nextjs-rethink` until owner confirms deleting legacy Vue image/style backups |
+| `DC2` (`knip` unused internal/schema exports) | Dead code & weight | Low noise; does not enter `out/` |
+| `S1` / `S2` (`stage-hooks.ts`, `StageCanvasThree` effect split) | Simplification / Complexity | Low maintainability refactor; deferred to post-release maintenance unless touched |
+| `TC3` (`@axe-core/playwright` contrast automation) | Test coverage | Keyboard/ARIA/console verified in Playwright; axe-core package not added |

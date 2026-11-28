@@ -9,7 +9,7 @@ Living record of reachable defects across `shakilnwz.github.io`, kept current: w
 | **Scope** | All 5 modules (`src/modules/{inquiry,profile,showcase,timeline,writing}/`), `src/app/`, `src/shared/`, `src/env.ts`, `functions/api/contact.js`. Excluded: convention/layering drift (`architecture.md`), naming, missing tests (`test-coverage.md`), and unbuilt risks without triggers. |
 | **Method** | Mapped the main flows (static rendering + 3D stage choreography, Showcase filtering, Skill Timeline stepping, Inquiry Form validation & Cloudflare relay), read every entry point and interactive component end to end, and executed `pnpm test` (`25` tests) and `pnpm test:e2e` (`7` Chromium journeys). |
 | **Verification** | Zero Critical, High, or Medium bugs identified; all three Low edge-case findings re-read directly against `functions/api/contact.js`, `src/modules/inquiry/ui/contact-form.tsx`, and `src/shared/lib/http.ts` at `d6c92a6`. |
-| **Last verified** | 2026-11-28 at `d6c92a6` |
+| **Last verified** | 2026-11-28 at `8d8a62c` |
 
 ## What "fixed" means here
 
@@ -19,13 +19,13 @@ Severity — **C**ritical: money, accounts, or admin surface exposed; data loss 
 
 ## Status
 
-**0 closed · 3 open** — 0 Critical · 0 High · 0 Medium · 3 Low open.
+**3 closed · 0 open** — 0 Critical · 0 High · 0 Medium · 0 Low open.
 
 | # | Item | Area | Status |
 | --- | --- | --- | --- |
-| L1 | JSON `null` or primitive root body returns HTTP 500 instead of 400 in `contact.js` | Inquiry relay | ❌ Open |
-| L2 | Rapid `Enter` key press inside `ContactForm` inputs while submitting lacks an early in-flight guard | Inquiry UI | ❌ Open |
-| L3 | Non-JSON upstream 5xx response from `/api/contact` maps to `status: 0` network error in `postJson` | Shared HTTP client | ❌ Open |
+| L1 | JSON `null` or primitive root body returns HTTP 500 instead of 400 in `contact.js` | Inquiry relay | ✅ Fixed — `8d8a62c` (type guard + `[0003.R7]` test) |
+| L2 | Rapid `Enter` key press inside `ContactForm` inputs while submitting lacks an early in-flight guard | Inquiry UI | ✅ Fixed — `8d8a62c` (`if (isSubmitting) return;`) |
+| L3 | Non-JSON upstream 5xx response from `/api/contact` maps to `status: 0` network error in `postJson` | Shared HTTP client | ✅ Fixed — `8d8a62c` (safe JSON parse + `[0003.R7]` test) |
 
 ## L1. Malformed Non-Object JSON Payload Causes 500 in Mail Relay
 
