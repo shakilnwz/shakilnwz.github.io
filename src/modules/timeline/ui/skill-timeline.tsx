@@ -3,29 +3,13 @@
 import { type KeyboardEvent, useRef, useState } from 'react';
 import Image from 'next/image';
 import type { Milestone } from '@/modules/timeline/schemas';
+import { getNextRovingIndex } from '@/shared/lib/roving-index';
 import { BaseButton } from '@/shared/ui';
 import { MILESTONE_ICONS } from './milestone-icons';
 
 type SkillTimelineProps = {
     milestones: readonly Milestone[];
 };
-
-function getNextMilestoneIndex(
-    key: string,
-    index: number,
-    length: number
-): number | null {
-    const last = length - 1;
-    if (key === 'ArrowRight' || key === 'ArrowDown') {
-        return index === last ? 0 : index + 1;
-    }
-    if (key === 'ArrowLeft' || key === 'ArrowUp') {
-        return index === 0 ? last : index - 1;
-    }
-    if (key === 'Home') return 0;
-    if (key === 'End') return last;
-    return null;
-}
 
 function formatStepNumber(index: number): string {
     return String(index + 1).padStart(2, '0');
@@ -56,7 +40,7 @@ export function SkillTimeline({ milestones }: SkillTimelineProps) {
         event: KeyboardEvent<HTMLButtonElement>,
         index: number
     ) => {
-        const nextIndex = getNextMilestoneIndex(event.key, index, total);
+        const nextIndex = getNextRovingIndex(event.key, index, total);
         if (nextIndex === null) return;
         event.preventDefault();
         setActiveIndex(nextIndex);

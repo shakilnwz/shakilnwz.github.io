@@ -6,13 +6,16 @@ import ArticlesPage, {
 } from '@/app/articles/page';
 import BioPage, { metadata as bioMetadata } from '@/app/bio/page';
 import ContactPage, { metadata as contactMetadata } from '@/app/contact/page';
+import ErrorPage from '@/app/error';
+import NotFound from '@/app/not-found';
 import HomePage from '@/app/page';
 import ProjectsPage, {
     metadata as projectsMetadata,
 } from '@/app/projects/page';
 import ResumePage, { metadata as resumeMetadata } from '@/app/resume/page';
-import { ContactForm } from '@/modules/inquiry';
+import { ContactForm, ContactResponseSchema } from '@/modules/inquiry';
 import * as inquiryModule from '@/modules/inquiry/transport';
+import { postJson } from '@/shared/lib/http';
 
 describe('0003: Profile, Printable Credentials, and Accessible Inquiry', () => {
     beforeEach(() => {
@@ -177,5 +180,72 @@ describe('0003: Profile, Printable Credentials, and Accessible Inquiry', () => {
         expect(crashJson.error).toBe('An unexpected error occurred.');
         expect(JSON.stringify(crashJson)).not.toContain('re_test_secret_123');
         expect(errSpy).toHaveBeenCalled();
+
+        const nullBodyRes = await mod.onRequestPost({
+            request: new Request('https://shakilnwz.pages.dev/api/contact', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: 'null',
+            }),
+            env: { RESEND_API_KEY: 're_test_secret_123' },
+        });
+        expect(nullBodyRes.status).toBe(400);
+
+        const missingKeyRes = await mod.onRequestPost({
+            request: new Request('https://shakilnwz.pages.dev/api/contact', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    name: 'Shakil Nawaz',
+                    email: 'shakil@example.com',
+                    message: 'Checking missing API key guard.',
+                }),
+            }),
+            env: {},
+        });
+        expect(missingKeyRes.status).toBe(500);
+
+        fetchSpy.mockResolvedValueOnce(
+            new Response('upstream failure', { status: 500 })
+        );
+        const upstreamFailRes = await mod.onRequestPost({
+            request: new Request('https://shakilnwz.pages.dev/api/contact', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    name: 'Shakil Nawaz',
+                    email: 'shakil@example.com',
+                    message: 'Checking Resend non-OK 502 mapping.',
+                }),
+            }),
+            env: { RESEND_API_KEY: 're_test_secret_123' },
+        });
+        expect(upstreamFailRes.status).toBe(502);
+
+        fetchSpy.mockResolvedValueOnce(
+            new Response('<html>Bad Gateway</html>', { status: 502 })
+        );
+        const htmlErrResult = await postJson(
+            '/api/contact',
+            {},
+            ContactResponseSchema
+        );
+        expect(htmlErrResult).toEqual({
+            ok: false,
+            status: 502,
+            message: 'Request failed. Please try again.',
+        });
+    });
+
+    it('renders route error and not-found fallback views cleanly', () => {
+        const reset = vi.fn();
+        render(<ErrorPage reset={reset} />);
+        fireEvent.click(screen.getByRole('button', { name: /Try again/i }));
+        expect(reset).toHaveBeenCalledTimes(1);
+
+        render(<NotFound />);
+        expect(
+            screen.getByRole('heading', { name: /Page not found/i })
+        ).toBeInTheDocument();
     });
 });

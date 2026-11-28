@@ -60,6 +60,28 @@ export type StageHandles = {
     renderStatic?: () => void;
 };
 
+const DEFAULT_STAGE_PRESET: RouteStagePreset = {
+    isHome: false,
+    desktop: {
+        x: 2.35,
+        y: 0.3,
+        z: -1.35,
+        scale: 0.66,
+        rotX: -0.08,
+        rotY: -0.52,
+    },
+    mobile: {
+        x: 0.0,
+        y: 0.85,
+        z: -1.8,
+        scale: 0.48,
+        rotX: -0.08,
+        rotY: -0.32,
+    },
+    opacityScale: 0.64,
+    accentMix: 0.35,
+};
+
 export const ROUTE_STAGE_PRESETS: Record<string, RouteStagePreset> = {
     '/': {
         isHome: true,
@@ -82,27 +104,7 @@ export const ROUTE_STAGE_PRESETS: Record<string, RouteStagePreset> = {
         opacityScale: 1,
         accentMix: 0.3,
     },
-    '/projects': {
-        isHome: false,
-        desktop: {
-            x: 2.35,
-            y: 0.3,
-            z: -1.35,
-            scale: 0.66,
-            rotX: -0.08,
-            rotY: -0.52,
-        },
-        mobile: {
-            x: 0.0,
-            y: 0.85,
-            z: -1.8,
-            scale: 0.48,
-            rotX: -0.08,
-            rotY: -0.32,
-        },
-        opacityScale: 0.64,
-        accentMix: 0.35,
-    },
+    '/projects': DEFAULT_STAGE_PRESET,
     '/about': {
         isHome: false,
         desktop: {
@@ -192,5 +194,5 @@ export const ROUTE_STAGE_PRESETS: Record<string, RouteStagePreset> = {
 export function getRoutePreset(path: string): RouteStagePreset {
     const normalized =
         path !== '/' && path.endsWith('/') ? path.slice(0, -1) : path;
-    return ROUTE_STAGE_PRESETS[normalized] ?? ROUTE_STAGE_PRESETS['/projects']!;
+    return ROUTE_STAGE_PRESETS[normalized] ?? DEFAULT_STAGE_PRESET;
 }

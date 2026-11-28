@@ -137,6 +137,7 @@ export function ContactForm() {
 
     const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
         event.preventDefault();
+        if (isSubmitting) return;
         setStatusBanner(null);
 
         const parsed = ContactFormSchema.safeParse(values);

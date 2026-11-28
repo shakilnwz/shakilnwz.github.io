@@ -1,18 +1,18 @@
-# Shakil Nawaz — Portfolio
+# Shakil Nawaz
 
-Personal portfolio and blog built with Vue 3, Vite, Tailwind CSS, Three.js, and GSAP, managed with `pnpm`.
+Personal portfolio built with Next.js 16 (App Router, `output: 'export'`), React 19, TypeScript strict, Tailwind CSS v4, Three.js, and GSAP, deployed to Cloudflare Pages with `functions/api/contact.js`.
 
 ## Prerequisites
 
-- [Node.js](https://nodejs.org/) (v20.19+ or v22.12+)
-- [pnpm](https://pnpm.io/) (v12.15+)
+- [Node.js](https://nodejs.org/) (`24` in CI; `22+` supported)
+- [pnpm](https://pnpm.io/) (`12.15+`)
 
 ## Getting Started
 
 Install dependencies:
 
 ```sh
-pnpm install
+pnpm install --frozen-lockfile
 ```
 
 Start the development server:
@@ -27,14 +27,14 @@ Regenerate the 3D GLTF logo (`public/models/sn-logo.glb`) from `src/assets/icons
 pnpm build:logo
 ```
 
-Build for production:
+Build static export (`./out`):
 
 ```sh
 pnpm build
 ```
 
-Preview the production build:
+Run quality gates and tests:
 
 ```sh
-pnpm preview
+pnpm lint && pnpm format:check && pnpm typecheck && pnpm test && ./.ai/bin/check
 ```

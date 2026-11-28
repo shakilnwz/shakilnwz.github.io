@@ -2,28 +2,12 @@
 
 import { type KeyboardEvent, useRef, useState } from 'react';
 import type { FocusTrack } from '@/modules/profile/schemas';
+import { getNextRovingIndex } from '@/shared/lib/roving-index';
 import { triggerFieldPulse } from '@/shared/stage';
 
 type FocusSelectorProps = {
     tracks: readonly FocusTrack[];
 };
-
-function getNextTabIndex(
-    key: string,
-    index: number,
-    length: number
-): number | null {
-    const lastIndex = length - 1;
-    if (key === 'ArrowRight' || key === 'ArrowDown') {
-        return index === lastIndex ? 0 : index + 1;
-    }
-    if (key === 'ArrowLeft' || key === 'ArrowUp') {
-        return index === 0 ? lastIndex : index - 1;
-    }
-    if (key === 'Home') return 0;
-    if (key === 'End') return lastIndex;
-    return null;
-}
 
 export function FocusSelector({ tracks }: FocusSelectorProps) {
     const [activeIndex, setActiveIndex] = useState(0);
@@ -45,7 +29,7 @@ export function FocusSelector({ tracks }: FocusSelectorProps) {
         event: KeyboardEvent<HTMLButtonElement>,
         index: number
     ) => {
-        const nextIndex = getNextTabIndex(event.key, index, tracks.length);
+        const nextIndex = getNextRovingIndex(event.key, index, tracks.length);
         if (nextIndex === null) return;
         event.preventDefault();
         selectTrack(nextIndex);

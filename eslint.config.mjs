@@ -52,7 +52,8 @@ export default defineConfig([
               from: { element: { type: 'app' } },
               allow: {
                 to: [
-                  { element: { types: ['app', 'module', 'shared', 'asset'] } },
+                  { element: { types: ['app', 'shared', 'asset'] } },
+                  { element: { type: 'module', internalPath: 'index.ts' } },
                   { file: { categories: 'env' } },
                 ],
               },

@@ -47,6 +47,45 @@ describe('architecture and formatting conventions', () => {
         expect(offenders).toEqual([]);
     });
 
+    it('restricts process.env access to src/env.ts', () => {
+        const sourceFiles = collectSourceFiles(SRC_ROOT).filter((filePath) =>
+            /\.(ts|tsx)$/.test(filePath)
+        );
+        const offenders = sourceFiles
+            .filter(
+                (filePath) =>
+                    path.relative(SRC_ROOT, filePath) !== 'env.ts' &&
+                    fs.readFileSync(filePath, 'utf8').includes('process.env')
+            )
+            .map((filePath) => path.relative(process.cwd(), filePath));
+
+        expect(offenders).toEqual([]);
+    });
+
+    it('keeps layout.tsx and page.tsx as Server Components and provides error/loading/not-found shells', () => {
+        const appFiles = collectSourceFiles(path.join(SRC_ROOT, 'app'));
+        const routeFiles = appFiles.filter((filePath) =>
+            /(layout|page)\.tsx$/.test(filePath)
+        );
+        const clientRoutes = routeFiles
+            .filter((filePath) =>
+                fs
+                    .readFileSync(filePath, 'utf8')
+                    .trimStart()
+                    .startsWith("'use client'")
+            )
+            .map((filePath) => path.relative(process.cwd(), filePath));
+
+        expect(clientRoutes).toEqual([]);
+        expect(fs.existsSync(path.join(SRC_ROOT, 'app/error.tsx'))).toBe(true);
+        expect(fs.existsSync(path.join(SRC_ROOT, 'app/loading.tsx'))).toBe(
+            true
+        );
+        expect(fs.existsSync(path.join(SRC_ROOT, 'app/not-found.tsx'))).toBe(
+            true
+        );
+    });
+
     it('rejects unsafe external URL protocols', () => {
         expect(sanitizeExternalHref('javascript:alert(1)')).toBeNull();
         expect(

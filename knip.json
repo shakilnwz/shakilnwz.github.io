@@ -1,13 +1,10 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
-  "entry": [
-    "src/app/**/*.tsx",
-    "src/app/**/*.ts",
-    "scripts/*.mjs",
-    "next.config.ts",
-    "vitest.config.ts",
-    "playwright.config.ts"
-  ],
+  "entry": ["src/app/**/*.tsx", "src/app/**/*.ts", "scripts/*.mjs"],
   "project": ["src/**/*.ts", "src/**/*.tsx", "tests/**/*.ts", "tests/**/*.tsx"],
-  "ignore": ["src/assets/**"]
+  "ignoreDependencies": [
+    "tailwindcss",
+    "@testing-library/user-event",
+    "typescript-eslint"
+  ]
 }

@@ -1,4 +1,7 @@
+import fs from 'node:fs';
 import { defineConfig, devices } from '@playwright/test';
+
+const systemChromium = '/usr/bin/chromium';
 
 export default defineConfig({
     testDir: './tests/e2e',
@@ -8,7 +11,9 @@ export default defineConfig({
         baseURL: 'http://127.0.0.1:4173',
         trace: 'on-first-retry',
         launchOptions: {
-            executablePath: '/usr/bin/chromium',
+            ...(fs.existsSync(systemChromium)
+                ? { executablePath: systemChromium }
+                : {}),
             args: [
                 '--use-gl=angle',
                 '--use-angle=swiftshader',

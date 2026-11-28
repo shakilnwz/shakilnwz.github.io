@@ -14,8 +14,13 @@ export async function postJson<TResponse>(
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(payload),
         });
-        const raw: unknown = await res.json();
-        const parsed = responseSchema.safeParse(raw);
+
+        let raw: unknown = null;
+        try {
+            raw = await res.json();
+        } catch {
+            raw = null;
+        }
 
         if (!res.ok) {
             const errorMessage =
@@ -28,6 +33,7 @@ export async function postJson<TResponse>(
             return { ok: false, status: res.status, message: errorMessage };
         }
 
+        const parsed = responseSchema.safeParse(raw);
         if (!parsed.success) {
             return {
                 ok: false,
