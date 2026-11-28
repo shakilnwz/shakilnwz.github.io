@@ -4,7 +4,7 @@
     "link": "https://preview.themeforest.net/item/atroly-attorney-lawyer-html-template/full_screen_preview/58756970",
     "startDate": "July 2025",
     "endDate": "August 2025",
-    "summary": "Client needed to update their html theme with new design and fix some major issue with sliders, responsiveness and navbar. Reduced previous css by 41% while creating a seamless responsive exprience through every page.",
+    "summary": "Refactored ThemeForest HTML template with refreshed layout, slider and navbar fixes, and 41% smaller CSS.",
     "tags": ["ThemeForest", "HTML", "SCSS", "Bootstrap", "JS"],
     "thumbnail": "atroly"
   },
@@ -13,7 +13,7 @@
     "link": "https://besomoy.com",
     "startDate": "May 2025",
     "endDate": "June 2025",
-    "summary": "Client needed a portfolio site with personal blog functionality for his UI/UX and Web development Service. Provided a smooth interactive animated site with place to showcase his work and blog posts.",
+    "summary": "Built a responsive WordPress portfolio and blog using Breakdance Builder with smooth interactive animations.",
     "tags": ["WordPress", "Breakdance Builder", "PHP"],
     "thumbnail": "besomoy"
   },
@@ -22,7 +22,7 @@
     "link": "https://imaginesignage.com",
     "startDate": "March 2025",
     "endDate": "April 2025",
-    "summary": "Client needed a place to showcase their SAAS product and functionality. Provided a responsive WordPress site using Elementor Page Builder.",
+    "summary": "Built a responsive SaaS product showcase website on WordPress using Elementor Pro and PHP.",
     "tags": ["WordPress", "Elementor Pro", "PHP"],
     "thumbnail": "imaginesignage"
   },
@@ -31,7 +31,7 @@
     "link": "https://shakil.eliteabu.com",
     "startDate": "May 2024",
     "endDate": "June 2024",
-    "summary": "Wordpress Site created using Breakdance Builder, Used custom PHP and JS code for animation",
+    "summary": "Built a custom WordPress site in Breakdance Builder with tailored PHP and JavaScript motion.",
     "tags": ["WordPress", "Breakdance", "CSS", "PHP"],
     "thumbnail": "eliteabu"
   },
@@ -40,7 +40,7 @@
     "link": "https://dev-educavo-shakilnwz.pantheonsite.io",
     "startDate": "January 2025",
     "endDate": "January 2025",
-    "summary": "Wordpress Site created using Elementor Page Builder. Used custom css to achieve design goal",
+    "summary": "Built a responsive WordPress site in Elementor Page Builder with custom CSS styling.",
     "tags": ["WordPress", "Elementor", "CSS"],
     "thumbnail": "educavo"
   },
@@ -49,7 +49,7 @@
     "link": "https://lifkoach.eliteabu.com",
     "startDate": "August 2024",
     "endDate": "September 2024",
-    "summary": "Landing Page created using Breakdance Builder",
+    "summary": "Created a fast, responsive landing page using WordPress, Breakdance Builder, and custom CSS.",
     "tags": ["WordPress", "Breakdance", "CSS"],
     "thumbnail": "lifkoach"
   },
@@ -58,7 +58,7 @@
     "link": "https://www.freecodecamp.org/certification/shakilnwz/responsive-web-design",
     "startDate": "January 2023",
     "endDate": "March 2023",
-    "summary": "Completed learning Responsive web design using HTML, CSS. Created 5 assignment project as part of certification program.",
+    "summary": "Completed freeCodeCamp Responsive Web Design certification with five HTML and CSS projects.",
     "tags": ["HTML", "CSS"],
     "thumbnail": "fccrwd"
   }

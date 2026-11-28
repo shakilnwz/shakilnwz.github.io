@@ -7,14 +7,26 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
+# Dependencies & build artifacts
 node_modules
 dist
 dist-ssr
+.next
+out
 .vite
+.astro
+.output
+coverage
+playwright-report
+test-results
+*.tsbuildinfo
+next-env.d.ts
+
+# Local env files (keep tracked .env.example)
+.env
+.env.*
+!.env.example
 *.local
-dist/
-.astro/
-.output/
 
 # Editor directories and files
 .vscode

@@ -11,25 +11,36 @@ export async function onRequestPost(context) {
         }
 
         const body = await request.json();
-        const { name, email, message } = body;
-
-        if (!name || !name.trim()) {
+        if (!body || typeof body !== "object" || Array.isArray(body)) {
             return new Response(
-                JSON.stringify({ error: "Name is required." }),
+                JSON.stringify({ error: "Invalid request payload." }),
                 { status: 400, headers: { "Content-Type": "application/json" } }
             );
         }
 
-        if (!email || !email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+        const { name, email, message } = body;
+
+        const trimmedName = typeof name === "string" ? name.trim() : "";
+        const trimmedEmail = typeof email === "string" ? email.trim() : "";
+        const trimmedMessage = typeof message === "string" ? message.trim() : "";
+
+        if (trimmedName.length < 2 || trimmedName.length > 120) {
+            return new Response(
+                JSON.stringify({ error: "Name must be between 2 and 120 characters." }),
+                { status: 400, headers: { "Content-Type": "application/json" } }
+            );
+        }
+
+        if (!trimmedEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
             return new Response(
                 JSON.stringify({ error: "A valid email address is required." }),
                 { status: 400, headers: { "Content-Type": "application/json" } }
             );
         }
 
-        if (!message || !message.trim()) {
+        if (trimmedMessage.length < 10 || trimmedMessage.length > 2000) {
             return new Response(
-                JSON.stringify({ error: "Message cannot be empty." }),
+                JSON.stringify({ error: "Message must be between 10 and 2000 characters." }),
                 { status: 400, headers: { "Content-Type": "application/json" } }
             );
         }
@@ -57,16 +68,16 @@ export async function onRequestPost(context) {
             body: JSON.stringify({
                 from: fromEmail,
                 to: toEmail,
-                reply_to: email.trim(),
-                subject: `New Contact Form Message from ${name.trim()}`,
+                reply_to: trimmedEmail,
+                subject: `New Contact Form Message from ${trimmedName}`,
                 html: `
                     <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #111; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #e5e7eb; border-radius: 8px;">
                         <h2 style="color: #4f46e5; margin-top: 0;">New Contact Form Message</h2>
-                        <p style="margin: 8px 0;"><strong>Name:</strong> ${escapeHtml(name.trim())}</p>
-                        <p style="margin: 8px 0;"><strong>Email:</strong> <a href="mailto:${escapeHtml(email.trim())}">${escapeHtml(email.trim())}</a></p>
+                        <p style="margin: 8px 0;"><strong>Name:</strong> ${escapeHtml(trimmedName)}</p>
+                        <p style="margin: 8px 0;"><strong>Email:</strong> <a href="mailto:${escapeHtml(trimmedEmail)}">${escapeHtml(trimmedEmail)}</a></p>
                         <hr style="border: none; border-top: 1px solid #e5e7eb; margin: 20px 0;" />
                         <p style="margin: 8px 0;"><strong>Message:</strong></p>
-                        <div style="white-space: pre-wrap; background: #f9fafb; padding: 16px; border-radius: 6px; font-size: 15px; border: 1px solid #f3f4f6;">${escapeHtml(message.trim())}</div>
+                        <div style="white-space: pre-wrap; background: #f9fafb; padding: 16px; border-radius: 6px; font-size: 15px; border: 1px solid #f3f4f6;">${escapeHtml(trimmedMessage)}</div>
                     </div>
                 `,
             }),
@@ -86,8 +97,9 @@ export async function onRequestPost(context) {
             { status: 200, headers: { "Content-Type": "application/json" } }
         );
     } catch (err) {
+        console.error("Contact relay error:", err);
         return new Response(
-            JSON.stringify({ error: err.message || "An unexpected error occurred." }),
+            JSON.stringify({ error: "An unexpected error occurred." }),
             { status: 500, headers: { "Content-Type": "application/json" } }
         );
     }

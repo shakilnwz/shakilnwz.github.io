@@ -37,7 +37,14 @@
         color: #000000;
     }
 
-    :where(a:any-link, button, input, textarea, select, [tabindex]):focus-visible {
+    :where(
+        a:any-link,
+        button,
+        input,
+        textarea,
+        select,
+        [tabindex]
+    ):focus-visible {
         outline: 2px solid #7287fd;
         outline-offset: 3px;
     }
@@ -85,13 +92,18 @@
 }
 
 @layer components {
-    h1, h2, h3, h4, h5, h6 {
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
         font-family: var(--font-sans);
         letter-spacing: -0.025em;
     }
 
     h2 {
-        @apply text-3xl sm:text-4xl font-semibold text-white tracking-tight;
+        @apply text-3xl font-semibold tracking-tight text-white sm:text-4xl;
     }
 
     /* Smoked pure-black frosted glass surfaces */
@@ -165,6 +177,6 @@
     }
 
     .skip-link {
-        @apply fixed left-4 top-4 z-[100] rounded-lg px-4 py-2.5 text-sm font-medium bg-surface text-white border border-brand-y shadow-lg;
+        @apply bg-surface border-brand-y fixed top-4 left-4 z-[100] rounded-lg border px-4 py-2.5 text-sm font-medium text-white shadow-lg;
     }
 }

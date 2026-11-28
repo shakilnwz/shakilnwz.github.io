@@ -1,0 +1,10 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "entry": ["src/app/**/*.tsx", "src/app/**/*.ts", "scripts/*.mjs"],
+  "project": ["src/**/*.ts", "src/**/*.tsx", "tests/**/*.ts", "tests/**/*.tsx"],
+  "ignoreDependencies": [
+    "tailwindcss",
+    "@testing-library/user-event",
+    "typescript-eslint"
+  ]
+}

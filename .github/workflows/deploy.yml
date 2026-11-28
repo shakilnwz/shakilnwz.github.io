@@ -1,13 +1,17 @@
 
-name: Deploy Vite App to GitHub Pages
+# Cloudflare Pages deploys automatically from the connected GitHub repo.
+# This workflow is kept for reference only; actual deployment is handled by Cloudflare Pages CI.
+# Build command: pnpm build   |   Output directory: out
+
+name: Build check (reference)
 
 on:
   push:
     branches:
-      - main  # Adjust if your default branch is different
+      - main
 
 jobs:
-  build-and-deploy:
+  build:
     runs-on: ubuntu-latest
 
     steps:
@@ -26,11 +30,6 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Build project
+      - name: Build project (Next.js static export)
         run: pnpm build
-
-      - name: Deploy to GitHub Pages
-        uses: peaceiris/actions-gh-pages@v3
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./dist  # Adjust if your output folder differs
+        # Output: ./out  (next.config.ts: output: 'export')

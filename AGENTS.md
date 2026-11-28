@@ -1,11 +1,6 @@
-<!--
-  Bootstrap: every "bootstrap:" marker below is filled when these rules are installed into a
-  project, and the marker removed. Until then the section is a placeholder, not a fact.
--->
-
 ## Phase
 
-**Phase 0 — Bootstrap.** <!-- owner: advance this line when a gate closes -->
+**Phase 4 — Released.**
 The phases, their gates and what each gate requires are in
 [`docs/conventions/lifecycle.md`](docs/conventions/lifecycle.md); progress against them is tracked
 in [`docs/audit/readiness.md`](docs/audit/readiness.md). Work that belongs to a later phase is not
@@ -21,7 +16,7 @@ disagree, the core wins and the profile is a defect.
 
 | App / path | Stack | Profiles |
 | --- | --- | --- |
-| `.` | Vue <!-- bootstrap: versions --> | [`stack-vue.md`](docs/conventions/stack-vue.md) |
+| `.` | Next.js 16 · React 19 | [`stack-nextjs.md`](docs/conventions/stack-nextjs.md) · [`stack-react.md`](docs/conventions/stack-react.md) |
 
 <!-- specforge:begin -->
 <!-- Maintained by SpecForge: its update replaces everything up to specforge:end. Write project
@@ -111,7 +106,6 @@ Stack profiles realise the core conventions per stack; the **Stacks** table bind
 | [`stack-dotnet.md`](docs/conventions/stack-dotnet.md) | ASP.NET Core: solution layout, module visibility, minimal APIs, EF Core, C# idiom, xUnit |
 | [`stack-nextjs.md`](docs/conventions/stack-nextjs.md) | Next.js App Router, on top of the React profile: full-stack or frontend mode, server/client boundary, server actions, caching |
 | [`stack-react.md`](docs/conventions/stack-react.md) | React SPAs, and the base of the Next.js profile: the feature tree, pages and their partials, hooks and effects, server state in TanStack Query |
-| [`stack-vue.md`](docs/conventions/stack-vue.md) | Vue 3 SPAs: the feature tree, views and partials, named routes, Pinia |
 
 ## Audits
 
@@ -125,24 +119,16 @@ database write, no dependency change. Run one from its prompt in
 
 ## App conventions
 
-An app's own `docs/conventions/` binds the paths it covers; read the matching file before touching
-them:
-
-| Path | Convention |
-| --- | --- |
-| <!-- bootstrap: `<glob>` --> | <!-- bootstrap: [`<file>.md`](<path>) --> |
+Project conventions in `docs/conventions/` bind paths per the **Stacks** table above (`frontend.md`,
+`stack-nextjs.md`, `stack-react.md`, `security.md`, `testing.md`).
 
 ## Architecture Overview
 
-<!-- bootstrap: the stack, its versions, and the top-level layout, one bullet per directory.
-     Name the ADR that chose the stack. Example shape:
-
-- **Stack:** Laravel <N> on PHP <N>, Vue 3 + TypeScript, TailwindCSS v4, Pinia, Vite — ADR-0001
-- **apps/<app>** or **app/**: <what it is>
-- **modules/**: one directory per bounded module; see docs/conventions/architecture.md
-- **packages/**: shared workspace packages, one line each
--->
-
+- **Stack:** Next.js App Router (`output: 'export'`, React 19, TypeScript strict), Tailwind CSS v4,
+  Zod, Three.js / GSAP, deployed to Cloudflare Pages — [`ADR-0001`](docs/adr/0001-nextjs-app-router-rethink.md)
+- **Top-level shape:** Single-app Level 1 code modularity (`src/app/`, `src/modules/`, `src/shared/`) —
+  [`ADR-0002`](docs/adr/0002-project-shape-and-modules.md)
+- **functions/api/:** Cloudflare Pages Function (`contact.js`) handling `POST /api/contact` via Resend
 - **docs/**: whole-project documentation, laid out by
   [`documentation.md`](docs/conventions/documentation.md) — specs, ADRs, conventions and stack
   profiles, architecture, reference (the glossary among it), workflows, plans, audits, reports
@@ -151,21 +137,26 @@ them:
 - **.ai/**: material addressed to AI agents rather than people — `rules/` (path-scoped, indexed by
   `rules/index.md`), `prompts/` (runnable tasks, the audits among them), `templates/` (one template
   per document type, the only templates in the repo), `agents` (the agents in use) and `bin/`
-  (`sync-rules`, `check`). Laravel Boost reads `.ai/{guidelines,skills,rules}`
+  (`sync-rules`, `check`).
 
 ## Common Commands
 
-<!-- bootstrap: the commands an agent needs and cannot guess — boot, test, lint, build, and
-     where each runs (host or container). Name the CI gates: whatever CI fails on is listed here. -->
+- **Install:** `pnpm install --frozen-lockfile`
+- **Local dev:** `pnpm dev`
+- **Quality gates (CI):** `pnpm lint && pnpm format:check && pnpm typecheck && pnpm test && pnpm build && ./.ai/bin/check`
+- **3D GLB build:** `pnpm run build:logo`
+- **Sync agent rules:** `./.ai/bin/sync-rules`
 
 ## Local Endpoints
 
-<!-- bootstrap: every local URL and port, and the single source of truth for each domain. -->
+- **Web app:** `http://127.0.0.1:3000` (source of truth: `src/app/` during `pnpm dev`)
+- **Static production preview:** `http://127.0.0.1:4173` (serving `./out`)
+- **Inquiry relay (Cloudflare Pages):** `POST /api/contact` (`functions/api/contact.js`)
 
 ## Database
 
-<!-- bootstrap: engine and version, connection, credentials for local only, how the test
-     database is isolated from the dev database. -->
+None. All portfolio content is static typed data under `src/modules/`; test/runtime isolation uses
+Playwright browser contexts and mocked network handlers at `/api/contact` (no non-test database exists).
 
 ## Important Notes
 

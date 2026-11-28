@@ -1,7 +1,8 @@
 @theme {
-    --font-sans: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
-    --font-body: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
-    --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, monospace;
+    --font-sans: 'Space Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+    --font-body: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+    --font-mono:
+        'JetBrains Mono Variable', ui-monospace, SFMono-Regular, monospace;
 
     --color-*: initial;
     --color-white: #ffffff;

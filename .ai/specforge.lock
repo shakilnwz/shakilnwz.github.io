@@ -1,9 +1,9 @@
 # Written by the SpecForge installer. Do not edit; commit it with the project.
 version v0.4.0
-installed 2026-11-27T16:27:47Z
-commit 661f941
+installed 2026-11-27T17:38:02Z
+commit 9640818
 answer state=existing
-answer app=. vue
+answer app=. nextjs react vue
 answer agents=claude antigravity
 answer gherkin=no
 answer host=github
@@ -43,7 +43,9 @@ file 90554018840590269743978d43aff7669a03c09880093d268cab8d129d159089 .ai/rules/
 file f6cc005c2aef7b752493ef787dffe7b8964653bfe845cf9c2e0b64500c75b5c0 .ai/rules/docs.md
 file 54b5762a8869a283fe1af6ba2295a5d7144afe4f2d5dac1138d6422976dfab05 .ai/rules/frontend.md
 file 8a41dbdca200990fdb8903a66ec4db47c89d899421a9073f8fa91684621c21ef .ai/rules/general.md
-generated 8c52daddb52ac1a9b9891e43cb116b2887d5ce3534540f75b290735f3642fe3e .ai/rules/index.md
+generated 45af45406d2bf351b6582d4d073f8a66af47d4c1979c26064f7409fd12adcb39 .ai/rules/index.md
+file 7018c3ea1a1f6fb478ab8e99bfbc69e1577382d40fbd23a4055c03d50ae41455 .ai/rules/nextjs.md
+file 23a8c92269607abb972a7c09743f6f08fee94d4128d9795bd67e304f9b77de03 .ai/rules/react.md
 file 24c0c5620c32103ea7817bb7b897a0f09a426341ea28bff5ac9a61d3e7bfdcf3 .ai/rules/specs.md
 file b571691803e335741babc61321e2cbd00e8ea56c586d18c2f9919436cfa43120 .ai/rules/tests.md
 file 77fa652743e339da6158e5386db0b1c8b22d76adc0680b79562fcd66f9f1ca8f .ai/rules/vue.md
@@ -67,9 +69,8 @@ file 0b1bed1aa15df740531020f733b9e8a1892b302cfa9cd5de181f01f477bb17e3 .github/PU
 file 952b009a9a8fe7f2f4bb714c1359a2ce307d11ef02f0e4b542cae6b137ac0b69 .github/PULL_REQUEST_TEMPLATE/default.md
 file 4b8006c99f0c82dfe64c55ef0e0c93284d10153e3f504a4166c3acf82af1d634 .github/PULL_REQUEST_TEMPLATE/feature.md
 file 14da2de52f830cdffea7166639fdbabb665263649f2f1fae77bddb997266c357 .github/PULL_REQUEST_TEMPLATE/hotfix.md
-block d8e92f588f28e6241f928b62f2760eabf02f79f57032bd236c7fd5311ca1e7c3 e2b5f1e268ba395fa71cb46a664c5cc35cef6ff8cbfed3dd3c342cd9888f72a4 AGENTS.md
+block d8e92f588f28e6241f928b62f2760eabf02f79f57032bd236c7fd5311ca1e7c3 b0fb0bc88576bc8c23f56ba283454e17de7395a79b0f073a016e0b86bfdad4c2 AGENTS.md
 block 336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49 be9c691e6531948c2841e74c9d7e663d4ca728efb5c40c8f906af09ec21652b2 CLAUDE.md
-dir - docs
 dir - docs/audit
 file 902bdfc652506b4d1bec20eb1cae478fe37f0988383bb94150cea69c63673671 docs/audit/readiness.md
 dir - docs/conventions
@@ -81,5 +82,7 @@ file 91a30114610cfa9e5d1df76c78956432c0bceb560e7b338fa6e32d900dbfb391 docs/conve
 file f501c77e8c5d41bf015a894b859e06a60222c96132b4a7290a3cd5664801509e docs/conventions/lifecycle.md
 file 93e0378170274414efb2ddbf9ab4053cb867c2df12e663424522dd70d6e3ae15 docs/conventions/security.md
 file 924ae3393c6255d663d9af8be1c8c9e04dc5a859471224749260fa577704089e docs/conventions/specs.md
+file 87f27db8baa0d067f09d4cfe0a2a84f167491d468b287f01aae45a17fe5347f1 docs/conventions/stack-nextjs.md
+file 6d140e3dcf2109f44b66ea9f15771a2a49218cd1e1f676335bc4d765c8c1e734 docs/conventions/stack-react.md
 file 3158dccdd0307bec3121e197b019c3ad4d58a7b1206c253981506846a6991fcb docs/conventions/stack-vue.md
 file 024d2da5e0f99afcdaf70a55d760eee00b2b33e5f5fb6064c176e16437ecfddd docs/conventions/testing.md
