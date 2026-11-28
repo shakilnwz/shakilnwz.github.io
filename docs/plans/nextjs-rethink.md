@@ -12,7 +12,7 @@ Complete architectural, visual, and interactive rethink of `shakilnwz.github.io`
 - Simpler, direct interactions: no bloated drawers, nested modals, or command-palette chrome; direct links, clean pill filters, and click/arrow Skill Timeline stepping.
 - Pure `#000000` dark theme only (`@media print` A4 light sheet strictly for Résumé and Bio-Data), portraits strictly restricted to About / Résumé / Bio-Data, no `"Developer Portfolio"`, em-dashes, or wide-spaced uppercase tracking.
 
-**Status:** **Phases 0–3 done (Gates G0–G3 closed at `81716ad`).** Phase 4 (Release) active.
+**Status:** **Done (`v2.0.0` released).** Phases 0–4 complete (Gates `G0`–`G4` closed).
 
 ---
 
@@ -73,13 +73,15 @@ After completion, branch `nextjs-rethink` delivers a clean TypeScript strict **N
 
 > **Gate closed.** G3 report: [`docs/reports/2026-11-28-gate-G3.md`](../reports/2026-11-28-gate-G3.md)
 
-## Phase 4 — Release (`G4`)
+## Phase 4 — Release (`G4`) ✅ Done
 
-1. Release candidate audit (`phase-gate` `G4`) across `0001-interactive-stage-and-hero`, `0002-interactive-showcase-and-timeline`, and `0003-profile-contact-and-credentials` (all `Implemented`).
-2. Verify production configuration (`output: 'export'`, Cloudflare Pages `RESEND_API_KEY`/`TO_EMAIL`/`FROM_EMAIL`, `public/_headers`), rollback readiness (`G4.4`), and release notes (`G4.3`).
-3. With owner sign-off: merge `nextjs-rethink` -> `main`, tag the release (`G4.6`), set `AGENTS.md` to **Phase 4 — Released**, and verify live Cloudflare Pages deployment.
+1. ✅ Executed `phase-gate` (`G4`) across `0001-interactive-stage-and-hero`, `0002-interactive-showcase-and-timeline`, and `0003-profile-contact-and-credentials` (all `Implemented`).
+2. ✅ Verified production configuration (`output: 'export'`, Cloudflare Pages `RESEND_API_KEY`/`TO_EMAIL`/`FROM_EMAIL`, `public/_headers`), rollback readiness (`G4.4`), and release notes (`G4.3`).
+3. ✅ Merged `nextjs-rethink` -> `main`, tagged `v2.0.0`, updated `AGENTS.md` to **Phase 4 — Released**, and pushed release to origin.
 
-**Done when:** Cloudflare Pages serves the audited release from `main`, the release commit is tagged, and `G4.1`–`G4.6` close.
+**Done when:** Cloudflare Pages serves the audited release from `main`, the release commit is tagged, and `G4.1`–`G4.6` close ✅.
+
+> **Gate closed.** G4 report: [`docs/reports/2026-11-28-gate-G4.md`](../reports/2026-11-28-gate-G4.md)
 
 ## Risk and rollback
 

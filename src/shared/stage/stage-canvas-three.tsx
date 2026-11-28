@@ -276,10 +276,12 @@ export function StageCanvasThree({ initialPath }: StageCanvasThreeProps) {
         resizeObserver.observe(container);
 
         let rafId = 0;
-        const clock = new THREE.Clock();
-        const tick = () => {
+        const timer = new THREE.Timer();
+        timer.connect(document);
+        const tick = (timestamp?: number) => {
             if (isDisposed) return;
-            const elapsed = clock.getElapsedTime();
+            timer.update(timestamp);
+            const elapsed = timer.getElapsed();
             sharedUniforms.uTime.value = elapsed;
             ambientUniforms.uTime.value = elapsed;
             windowPointerCurrent.lerp(windowPointerTarget, 0.045);
@@ -296,7 +298,7 @@ export function StageCanvasThree({ initialPath }: StageCanvasThreeProps) {
         };
         const onVisibility = () => {
             if (!document.hidden && !prefersReduced && rafId === 0) {
-                clock.getDelta();
+                timer.update();
                 rafId = window.requestAnimationFrame(tick);
             } else if (document.hidden && rafId !== 0) {
                 window.cancelAnimationFrame(rafId);
@@ -317,6 +319,7 @@ export function StageCanvasThree({ initialPath }: StageCanvasThreeProps) {
             isDisposed = true;
             unregisterStageHandles();
             if (rafId !== 0) window.cancelAnimationFrame(rafId);
+            timer.dispose();
             gsap.killTweensOf([
                 ambientUniforms.uPulse,
                 routeState,

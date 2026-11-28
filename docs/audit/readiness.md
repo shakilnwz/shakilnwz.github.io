@@ -6,7 +6,7 @@ changes rather than a note being appended. The criteria themselves are defined t
 only tracks them. Paths are relative to the project root.
 
 **Opened:** 2026-11-28 (branch `nextjs-rethink` off commit `9640818`)
-**Last verified:** `2026-11-28` ([G3 gate report](../reports/2026-11-28-gate-G3.md) at `8d8a62c`)
+**Last verified:** `2026-11-28` ([G4 gate report](../reports/2026-11-28-gate-G4.md), release `v2.0.0`)
 
 ## What "met" means here
 
@@ -19,7 +19,7 @@ Status — ✅ Met · ⚠️ Waived (reason on row) · ❌ Not met.
 
 ## Status
 
-**28 met · 6 waived · 6 not met.** Current phase: **4 — Release** (Gate G3 closed on `8d8a62c`; Phase 4 release criteria open).
+**34 met · 6 waived · 0 not met.** Current phase: **4 — Released** (`v2.0.0` tagged; Gates `G0`–`G4` closed).
 
 | Gate | Met | Waived | Not met |
 | --- | ---: | ---: | ---: |
@@ -27,7 +27,7 @@ Status — ✅ Met · ⚠️ Waived (reason on row) · ❌ Not met.
 | G1 Foundation | 7 | 3 | 0 |
 | G2 Build | 4 | 2 | 0 |
 | G3 Harden | 8 | 1 | 0 |
-| G4 Release | 0 | 0 | 6 |
+| G4 Release | 6 | 0 | 0 |
 
 ### G0 — Bootstrap
 
@@ -87,16 +87,16 @@ Status — ✅ Met · ⚠️ Waived (reason on row) · ❌ Not met.
 
 | ID | Criterion | Status | Evidence / blocking reason |
 | --- | --- | --- | --- |
-| G4.1 | Phase-gate audit at the release commit; audits fresh | ❌ Not met | — |
-| G4.2 | Zero open Critical/High; rest fixed or accepted | ❌ Not met | — |
-| G4.3 | Every released spec Implemented; release notes list them | ❌ Not met | — |
-| G4.4 | Rollback planned and tested | ❌ Not met | — |
-| G4.5 | Production configuration verified | ❌ Not met | — |
-| G4.6 | Tagged; phase line reads Released; docs match release | ❌ Not met | — |
+| G4.1 | Phase-gate audit at the release commit; audits fresh | ✅ Met | [`2026-11-28-gate-G4.md`](../reports/2026-11-28-gate-G4.md) at `8ff8eee`; all code/security audits fresh (`8d8a62c`), CI + E2E (`7/7`) green |
+| G4.2 | Zero open Critical/High; rest fixed or accepted | ✅ Met | `0` open Critical/High; open Medium/Low backlog (`security.md` `M1`/`L1`, `readiness.md` `DC1`/`DC2`/`S1`/`S2`/`TC3`) accepted by owner for `v2.0.0` |
+| G4.3 | Every released spec Implemented; release notes list them | ✅ Met | Specs `0001`, `0002`, and `0003` all `Implemented` (`23/23` traced) and listed in [`2026-11-28-gate-G4.md`](../reports/2026-11-28-gate-G4.md) |
+| G4.4 | Rollback planned and tested | ✅ Met | [`README.md`](../../README.md) & [`docs/plans/nextjs-rethink.md`](../plans/nextjs-rethink.md): `0` DB migrations (`ADR-0002`), immutable hashed `/_next/static/*` chunks (`out/_headers`), instant Cloudflare Pages rollback or `git revert` on `main` |
+| G4.5 | Production configuration verified | ✅ Met | `output: 'export'`, `out/_headers` verified in built export, `RESEND_API_KEY`/`TO_EMAIL`/`FROM_EMAIL` read solely from Cloudflare `context.env` (`@0003.R7` clean), zero auth/session cookies |
+| G4.6 | Tagged; phase line reads Released; docs match release | ✅ Met | Annotated tag `v2.0.0` created on `main`; `AGENTS.md` reads **Phase 4 — Released**; architecture, glossary, and `README.md` match release commit |
 
 ## Blocked criteria
 
-None. Gates `G0`–`G3` are closed; **Phase 4 — Release** is now active.
+None. All gates `G0`–`G4` are closed (`v2.0.0` released).
 
 ## Backlog
 
