@@ -4,7 +4,7 @@ import {
     getResumeContent,
     ResumeSheet,
 } from '@/modules/profile';
-import { getProjects } from '@/modules/showcase';
+import { getFlagshipDossiers } from '@/modules/showcase';
 import { SectionFrame } from '@/shared/ui';
 
 export const metadata: Metadata = {
@@ -14,7 +14,14 @@ export const metadata: Metadata = {
 export default function ResumePage() {
     const resume = getResumeContent();
     const biodata = getBiodataContent();
-    const featuredProjects = getProjects().slice(0, 2);
+    const featuredProjects = getFlagshipDossiers()
+        .slice(0, 2)
+        .map((project) => ({
+            title: project.title,
+            startDate: project.period,
+            endDate: project.year,
+            summary: project.summary,
+        }));
 
     return (
         <SectionFrame wide className="print:p-0">

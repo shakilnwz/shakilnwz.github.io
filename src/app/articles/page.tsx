@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { ArticleCard, getArticles } from '@/modules/writing';
+import { ArticleCard, getFieldNotes } from '@/modules/writing';
 import { SectionFrame } from '@/shared/ui';
 
 export const metadata: Metadata = {
@@ -7,7 +7,7 @@ export const metadata: Metadata = {
 };
 
 export default function ArticlesPage() {
-    const articles = getArticles();
+    const notes = getFieldNotes();
 
     return (
         <SectionFrame wide>
@@ -23,8 +23,8 @@ export default function ArticlesPage() {
                 </div>
 
                 <div className="space-y-6">
-                    {articles.map((article) => (
-                        <ArticleCard key={article.link} article={article} />
+                    {notes.map((note) => (
+                        <ArticleCard key={note.slug} article={note} />
                     ))}
                 </div>
             </div>

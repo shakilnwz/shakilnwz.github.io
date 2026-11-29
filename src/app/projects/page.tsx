@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { getProjects, ShowcaseGallery } from '@/modules/showcase';
+import { getWorkEntries, ShowcaseGallery } from '@/modules/showcase';
 import { SectionFrame } from '@/shared/ui';
 
 export const metadata: Metadata = {
@@ -7,7 +7,7 @@ export const metadata: Metadata = {
 };
 
 export default function ProjectsPage() {
-    const projects = getProjects();
+    const projects = getWorkEntries();
 
     return (
         <SectionFrame wide>

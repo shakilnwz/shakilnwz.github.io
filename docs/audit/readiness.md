@@ -102,7 +102,7 @@ None. All gates `G0`–`G4` are closed (`v2.0.0` released).
 
 | Item | Area | Note |
 | --- | --- | --- |
-| `DC1` (`10.17 MB` unused `src/assets/` binaries) | Dead code & weight | Retained on `nextjs-rethink` until owner confirms deleting legacy Vue image/style backups |
+| `DC1` (`10.17 MB` unused `src/assets/` binaries) | Dead code & weight | ✅ Closed `2026-11-29` (`ADR-0003`): migrated active assets to `src/shared/brand/logo.svg`, `public/images/avatar-formal.webp`, and `src/shared/ui/icons.json`; deleted legacy `src/assets/` |
 | `DC2` (`knip` unused internal/schema exports) | Dead code & weight | Low noise; does not enter `out/` |
 | `S1` / `S2` (`stage-hooks.ts`, `StageCanvasThree` effect split) | Simplification / Complexity | Low maintainability refactor; deferred to post-release maintenance unless touched |
 | `TC3` (`@axe-core/playwright` contrast automation) | Test coverage | Keyboard/ARIA/console verified in Playwright; axe-core package not added |

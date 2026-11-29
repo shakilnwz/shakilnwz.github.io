@@ -1,4 +1,4 @@
-import iconPaths from '@/assets/icons/icons.json';
+import iconPaths from './icons.json';
 
 export type IconName = keyof typeof iconPaths | 'arrow-up-right' | 'menu';
 

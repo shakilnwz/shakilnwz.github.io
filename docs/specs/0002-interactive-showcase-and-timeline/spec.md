@@ -1,6 +1,6 @@
 # 0002: Interactive Showcase and Skill Timeline
 
-- **Status:** Implemented
+- **Status:** Superseded by 0005
 - **Owner:** Shakil Nawaz
 - **App(s) / module(s):** Showcase Gallery, Skill Timeline
 - **Design:** [`design.md`](design.md)

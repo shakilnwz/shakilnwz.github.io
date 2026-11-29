@@ -6,7 +6,7 @@ import { GLTFExporter } from 'three/examples/jsm/exporters/GLTFExporter.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
-const svgPath = path.join(rootDir, 'src/assets/icons/logo.svg');
+const svgPath = path.join(rootDir, 'src/shared/brand/logo.svg');
 const outPath = path.join(rootDir, 'public/models/sn-logo.glb');
 
 // Minimal FileReader polyfill for Three.js GLTFExporter in Node.js

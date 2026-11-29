@@ -1,5 +1,4 @@
 import Image from 'next/image';
-import avatarFormal from '@/assets/images/avatar-formal.webp';
 import { splitHtmlLineBreaks } from '@/modules/profile/data';
 import type { BiodataContent, ResumeContent } from '@/modules/profile/schemas';
 import { sanitizeExternalHref } from '@/shared/lib/urls';
@@ -42,7 +41,7 @@ export function ResumeSheet({ resume, biodata, projects }: ResumeSheetProps) {
                         <div className="border-brand-y/35 bg-base-x relative h-36 w-36 overflow-hidden rounded-full border print:border-indigo-900/20 print:bg-slate-100">
                             <Image
                                 data-testid="formal-portrait"
-                                src={avatarFormal}
+                                src="/images/avatar-formal.webp"
                                 alt="Shakil Nawaz"
                                 fill
                                 priority

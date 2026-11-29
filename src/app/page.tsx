@@ -1,7 +1,6 @@
 import { FocusSelector, getFocusTracks } from '@/modules/profile';
-import { getProjects, ProjectCard } from '@/modules/showcase';
-import { getMilestones, SkillTimeline } from '@/modules/timeline';
-import { ArticleCard, getArticles } from '@/modules/writing';
+import { getWorkEntries, ProjectCard } from '@/modules/showcase';
+import { ArticleCard, getFeaturedFieldNotes } from '@/modules/writing';
 import { BaseButton, GlassPill, SectionFrame } from '@/shared/ui';
 import { HomeStageChoreography } from './_components/home-stage-choreography';
 
@@ -9,9 +8,8 @@ const STACK_PILLS = ['Next.js', 'TypeScript', 'WordPress', 'Laravel'] as const;
 
 export default function HomePage() {
     const focusTracks = getFocusTracks();
-    const featuredProjects = getProjects().slice(0, 4);
-    const milestones = getMilestones();
-    const articles = getArticles();
+    const featuredProjects = getWorkEntries().slice(0, 4);
+    const notes = getFeaturedFieldNotes(3);
 
     return (
         <HomeStageChoreography>
@@ -65,7 +63,7 @@ export default function HomePage() {
                 <div className="space-y-8">
                     <div className="grid grid-cols-1 gap-6 sm:gap-8 md:grid-cols-2">
                         {featuredProjects.map((project) => (
-                            <ProjectCard key={project.link} project={project} />
+                            <ProjectCard key={project.slug} project={project} />
                         ))}
                     </div>
                     <div className="flex justify-end">
@@ -77,19 +75,12 @@ export default function HomePage() {
             </SectionFrame>
 
             <SectionFrame
-                title="Skill Timeline"
-                subtitle="Chronological progression from fundamentals in 2023 to current web systems."
-            >
-                <SkillTimeline milestones={milestones} />
-            </SectionFrame>
-
-            <SectionFrame
                 title="Writing"
-                subtitle="Notes on tooling experiments, front-end builds, and things learned along the way."
+                subtitle="Notes on tooling experiments, front-end builds, and architecture."
             >
                 <div className="space-y-6">
-                    {articles.map((article) => (
-                        <ArticleCard key={article.link} article={article} />
+                    {notes.map((note) => (
+                        <ArticleCard key={note.slug} article={note} />
                     ))}
                     <div className="flex justify-end">
                         <BaseButton variant="glass" href="/articles">

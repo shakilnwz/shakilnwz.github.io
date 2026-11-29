@@ -1,5 +1,4 @@
 import Image from 'next/image';
-import avatarFormal from '@/assets/images/avatar-formal.webp';
 import type { BiodataContent } from '@/modules/profile/schemas';
 import { sanitizeExternalHref } from '@/shared/lib/urls';
 import { GlassPanel } from '@/shared/ui';
@@ -29,7 +28,7 @@ export function BiodataSheet({ biodata }: BiodataSheetProps) {
                     <div className="border-brand-y/35 bg-base-x relative h-32 w-32 shrink-0 overflow-hidden rounded-2xl border print:border-indigo-900/20 print:bg-slate-100">
                         <Image
                             data-testid="formal-portrait"
-                            src={avatarFormal}
+                            src="/images/avatar-formal.webp"
                             alt="Shakil Nawaz"
                             fill
                             priority

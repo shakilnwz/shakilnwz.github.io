@@ -12,7 +12,6 @@ function collectSourceFiles(dir: string): string[] {
     for (const entry of entries) {
         const fullPath = path.join(dir, entry.name);
         if (entry.isDirectory()) {
-            if (entry.name === 'assets') continue;
             files.push(...collectSourceFiles(fullPath));
         } else if (/\.(ts|tsx|css|js|jsx|vue)$/.test(entry.name)) {
             files.push(fullPath);
@@ -29,6 +28,19 @@ describe('architecture and formatting conventions', () => {
             filePath.endsWith('.vue')
         );
         expect(vueFiles).toEqual([]);
+    });
+
+    it('contains zero legacy fontsource, Inter, JetBrains, or @/assets imports in src', () => {
+        const sourceFiles = collectSourceFiles(SRC_ROOT);
+        const forbidden =
+            /\bInter\b|Inter Variable|JetBrains|@fontsource-variable|@\/assets/;
+        const offenders = sourceFiles
+            .filter((filePath) =>
+                forbidden.test(fs.readFileSync(filePath, 'utf8'))
+            )
+            .map((filePath) => path.relative(process.cwd(), filePath));
+
+        expect(offenders).toEqual([]);
     });
 
     it('enforces zero em-dashes and zero developer-portfolio phrasing in UI source files', () => {

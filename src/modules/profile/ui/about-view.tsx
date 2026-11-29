@@ -1,5 +1,4 @@
 import Image from 'next/image';
-import avatarFormal from '@/assets/images/avatar-formal.webp';
 import { splitHtmlLineBreaks } from '@/modules/profile/data';
 import type { BiodataContent, ResumeContent } from '@/modules/profile/schemas';
 import { BaseButton, GlassPanel, GlassPill } from '@/shared/ui';
@@ -17,7 +16,7 @@ export function AboutView({ biodata, resume }: AboutViewProps) {
                     <div className="relative h-56 w-56 overflow-hidden rounded-2xl border border-white/[0.14] bg-white/[0.04] sm:h-64 sm:w-64">
                         <Image
                             data-testid="formal-portrait"
-                            src={avatarFormal}
+                            src="/images/avatar-formal.webp"
                             alt="Shakil Nawaz"
                             fill
                             priority

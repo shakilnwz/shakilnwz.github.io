@@ -1,6 +1,6 @@
 # 0003: Profile, Printable Credentials, and Accessible Inquiry
 
-- **Status:** Implemented
+- **Status:** Superseded by 0006
 - **Owner:** Shakil Nawaz
 - **App(s) / module(s):** About Profile, Credential Sheets (Résumé & Bio-Data), Articles List, Inquiry Form
 - **Design:** [`design.md`](design.md)

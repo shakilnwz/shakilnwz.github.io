@@ -1,6 +1,6 @@
 # 0001: Interactive Stage and Landing Experience
 
-- **Status:** Implemented
+- **Status:** Superseded by 0004
 - **Owner:** Shakil Nawaz
 - **App(s) / module(s):** Landing Canvas, Identity Bar, Emblem & 3D Mark Stage
 - **Design:** [`design.md`](design.md)

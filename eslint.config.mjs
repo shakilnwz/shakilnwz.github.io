@@ -17,7 +17,6 @@ export default defineConfig([
     'test-results/**',
     'functions/**',
     'scripts/**',
-    'src/assets/**',
     'next-env.d.ts',
   ]),
   {
@@ -34,7 +33,6 @@ export default defineConfig([
           pattern: 'src/modules/*/**/*',
         },
         { type: 'shared', pattern: 'src/shared/**/*' },
-        { type: 'asset', pattern: 'src/assets/**/*' },
       ],
       'boundaries/files': [{ pattern: 'src/env.ts', category: 'env' }],
     },
@@ -52,7 +50,7 @@ export default defineConfig([
               from: { element: { type: 'app' } },
               allow: {
                 to: [
-                  { element: { types: ['app', 'shared', 'asset'] } },
+                  { element: { types: ['app', 'shared'] } },
                   { element: { type: 'module', internalPath: 'index.ts' } },
                   { file: { categories: 'env' } },
                 ],
@@ -62,7 +60,7 @@ export default defineConfig([
               from: { element: { type: 'module' } },
               allow: {
                 to: [
-                  { element: { types: ['shared', 'asset'] } },
+                  { element: { types: ['shared'] } },
                   {
                     element: {
                       type: 'module',
@@ -78,7 +76,7 @@ export default defineConfig([
               from: { element: { type: 'shared' } },
               allow: {
                 to: [
-                  { element: { types: ['shared', 'asset'] } },
+                  { element: { types: ['shared'] } },
                   { file: { categories: 'env' } },
                 ],
               },
